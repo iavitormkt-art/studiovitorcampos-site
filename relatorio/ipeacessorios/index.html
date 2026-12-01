@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Relatório da Black da Ipê · Studio Vitor Campos</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#021C26">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap">
+<style>
+/* Relatório da campanha Black da Ipê (24 a 30/11/2026). Dados: API da Meta, coletados em 01/12/2026. */
+:root{
+  --petroleo:#003346; --petroleo-escuro:#021C26; --ciano:#00FFF9; --ciano-texto:#0A8FA3;
+  --manteiga:#FFC94D; --coral:#FF6A3D; --creme:#F3EDE2; --cinza:#5A6E77; --lilas:#B48AC8;
+  --texto:#0b2430; --borda:#E1D8C8;
+  --font:'Montserrat', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);color:var(--texto);background:var(--creme);line-height:1.55;font-size:16px}
+h1,h2,h3{margin:0;font-weight:900;line-height:1.1;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:600px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+.selo{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ciano-texto)}
+.escuro{background:var(--petroleo);color:#fff}
+.escuro .selo{color:var(--ciano)}
+h2{font-size:clamp(26px,6.4vw,36px);margin:10px 0 14px}
+.sub{color:var(--cinza)}
+.escuro .sub{color:#bcd0d6}
+
+/* capa */
+.capa{background:var(--petroleo-escuro);color:#fff;padding:34px 0 60px;position:relative;overflow:hidden}
+.capa:after{content:"";position:absolute;right:-120px;top:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(0,255,249,.18),transparent 70%)}
+.topo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:46px}
+.vc{width:32px;height:32px;border-radius:9px;background:var(--ciano);color:var(--petroleo-escuro);display:grid;place-items:center;font-weight:900;font-size:14px}
+.capa .selo{color:var(--ciano)}
+.capa h1{font-size:clamp(34px,9vw,54px);margin:12px 0 18px}
+.capa h1 em{font-style:normal;color:var(--manteiga)}
+.capa .lead{font-size:18px;color:#d5e3e7;max-width:30em}
+.gigante{margin-top:40px;padding:26px 22px;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.gigante .n{font-size:clamp(56px,17vw,92px);font-weight:900;line-height:1;color:var(--ciano);letter-spacing:-.02em}
+.gigante p{font-size:17px;margin-top:8px}
+.gigante small{display:block;margin-top:10px;color:#9fb6bd;font-size:14px}
+
+/* o que fizemos */
+.entregas{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:24px}
+.ent{background:#fff;border:1px solid var(--borda);border-radius:18px;padding:18px}
+.ent b{display:block;font-size:34px;font-weight:900;color:var(--petroleo);line-height:1}
+.ent span{font-size:14px;color:var(--cinza);font-weight:600}
+.galeria{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:26px -20px 0;padding:0 20px 8px;scrollbar-width:none}
+.galeria::-webkit-scrollbar{display:none}
+.galeria figure{flex:none;width:58%;max-width:240px;margin:0;scroll-snap-align:start}
+.galeria img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block;box-shadow:0 8px 20px rgba(2,28,38,.12)}
+.galeria figcaption{font-size:12px;font-weight:700;color:var(--cinza);margin-top:6px}
+.dica{font-size:12px;color:var(--cinza);margin-top:4px}
+
+/* antes x durante */
+.comp{display:flex;flex-direction:column;gap:22px;margin-top:28px}
+.linha .rot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700;font-size:15px}
+.linha .mult{font-size:13px;font-weight:900;color:var(--petroleo-escuro);background:var(--ciano);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.barras{margin-top:8px;display:flex;flex-direction:column;gap:5px}
+.bar{display:flex;align-items:center;gap:10px;font-size:13px;color:#bcd0d6}
+.bar i{display:block;height:12px;border-radius:999px;background:rgba(255,255,255,.22);min-width:4px;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.bar.dur i{background:var(--ciano)}
+.bar.dur{color:#fff;font-weight:700}
+.bar em{font-style:normal;min-width:92px}
+
+/* site */
+.funil{margin-top:26px;display:flex;flex-direction:column;gap:10px}
+.etapa{border-radius:18px;padding:18px 20px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.etapa b{font-size:32px;font-weight:900;line-height:1}
+.etapa span{font-size:15px;font-weight:600;text-align:right}
+.e1{background:var(--petroleo)}
+.e2{background:#0A5A70;margin:0 4%}
+.e3{background:var(--ciano-texto);margin:0 8%}
+.custo{margin-top:22px;background:var(--manteiga);border-radius:18px;padding:18px 20px;font-weight:700}
+.custo b{font-size:26px;font-weight:900}
+
+/* aprendizados */
+.aprend{display:flex;flex-direction:column;gap:14px;margin-top:24px}
+.card{background:#fff;border:1px solid var(--borda);border-radius:18px;padding:20px}
+.card h3{font-size:18px;margin-bottom:6px}
+.card .tag{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:999px;margin-bottom:10px}
+.t-ok{background:#d9fbf9;color:#056b78}
+.t-at{background:#fff1cc;color:#8a5a00}
+.card p{color:#2c4652;font-size:15px}
+
+/* venda */
+.venda{background:#fff;border-left:6px solid var(--coral);border-radius:0 18px 18px 0;padding:20px 22px;margin-top:22px}
+.venda p+p{margin-top:10px}
+.pergunta{margin-top:18px;background:var(--petroleo-escuro);color:#fff;border-radius:18px;padding:20px 22px}
+.pergunta b{color:var(--manteiga)}
+
+/* próximos */
+.passos{counter-reset:p;display:flex;flex-direction:column;gap:12px;margin-top:24px;padding:0;list-style:none}
+.passos li{counter-increment:p;display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px}
+.passos li:before{content:counter(p);flex:none;width:34px;height:34px;border-radius:10px;background:var(--ciano);color:var(--petroleo-escuro);display:grid;place-items:center;font-weight:900}
+.passos b{display:block;color:#fff}
+.passos span{color:#bcd0d6;font-size:15px}
+
+.rodape{text-align:center;padding:40px 20px 50px;color:var(--cinza);font-size:13px}
+.rodape strong{display:block;font-size:18px;color:var(--petroleo);margin-bottom:6px}
+.fonte{font-size:12px;color:var(--cinza);margin-top:16px}
+.escuro .fonte{color:#8fa9b0}
+
+.rev{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.rev.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}.bar i{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="capa">
+  <div class="wrap">
+    <div class="topo"><span class="vc">VC</span> Studio Vitor Campos</div>
+    <span class="selo">Ipê Acessórios · 24 a 30 de novembro de 2026</span>
+    <h1>O que a <em>Black da Ipê</em> fez pela marca</h1>
+    <p class="lead">Thais, este é o resumo da campanha: o que foi feito, quem chegou até a Ipê e o que já fica pronto para o Natal.</p>
+    <div class="gigante rev">
+      <div class="n" data-num="15583">15.583</div>
+      <p><b>pessoas viram a Ipê no Instagram</b> em 7 dias.</p>
+      <small>Na semana anterior foram 40. Em uma semana, a Ipê saiu da bolha de quem já conhecia a marca.</small>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <span class="selo">O trabalho</span>
+    <h2>O que foi feito em uma semana</h2>
+    <p class="sub">Campanha completa: aquecimento, contagem regressiva, lançamento, vitrine por peça e último dia, todas com a mesma assinatura visual (a faixa em onda) e o cupom BLACKDAIPE.</p>
+    <div class="entregas rev">
+      <div class="ent"><b>11</b><span>posts no feed, com 1 reel (Instagram e Facebook)</span></div>
+      <div class="ent"><b>2</b><span>carrosséis com preço de/por</span></div>
+      <div class="ent"><b>12</b><span>stories, com cupom e contagem</span></div>
+      <div class="ent"><b>2</b><span>campanhas de anúncio, testadas e ajustadas todo dia</span></div>
+    </div>
+    <div class="galeria rev" aria-label="Algumas peças da campanha">
+      <figure><img src="/aprovacao/ipeacessorios/img/01-1.jpg" alt="Aquecimento: a Black da Ipê vem aí" loading="lazy"><figcaption>24/11 · Aquecimento</figcaption></figure>
+      <figure><img src="/aprovacao/ipeacessorios/img/02-1.jpg" alt="Carrossel: amanhã começa" loading="lazy"><figcaption>26/11 · Amanhã começa</figcaption></figure>
+      <figure><img src="/aprovacao/ipeacessorios/img/03-1.jpg" alt="Lançamento da Black" loading="lazy"><figcaption>27/11 · Abriu</figcaption></figure>
+      <figure><img src="/aprovacao/ipeacessorios/img/04-1.jpg" alt="Carrossel dos anéis" loading="lazy"><figcaption>27/11 · Anéis de/por</figcaption></figure>
+      <figure><img src="/aprovacao/ipeacessorios/img/05-1.jpg" alt="Carrossel de broches e brincos" loading="lazy"><figcaption>28/11 · Broches e brincos</figcaption></figure>
+      <figure><img src="/aprovacao/ipeacessorios/img/07-1.jpg" alt="Último dia" loading="lazy"><figcaption>30/11 · Último dia</figcaption></figure>
+    </div>
+    <p class="dica">Arraste para o lado →</p>
+  </div>
+</section>
+
+<section class="escuro">
+  <div class="wrap">
+    <span class="selo">Antes × durante</span>
+    <h2>A semana anterior e a semana da Black</h2>
+    <p class="sub">Mesmo período de 7 dias. A barra clara é a semana de 17 a 23/11; a azul é a Black.</p>
+    <div class="comp">
+      <div class="linha rev"><div class="rot">Pessoas alcançadas <span class="mult">389×</span></div>
+        <div class="barras"><div class="bar"><i data-w="40"></i><em>40</em></div><div class="bar dur"><i data-w="15583"></i><em>15.583</em></div></div></div>
+      <div class="linha rev"><div class="rot">Visualizações do conteúdo <span class="mult">167×</span></div>
+        <div class="barras"><div class="bar"><i data-w="182" data-max="30467"></i><em>182</em></div><div class="bar dur"><i data-w="30467" data-max="30467"></i><em>30.467</em></div></div></div>
+      <div class="linha rev"><div class="rot">Pessoas que interagiram <span class="mult">80×</span></div>
+        <div class="barras"><div class="bar"><i data-w="4" data-max="319"></i><em>4</em></div><div class="bar dur"><i data-w="319" data-max="319"></i><em>319</em></div></div></div>
+      <div class="linha rev"><div class="rot">Visitas ao perfil <span class="mult">3,5×</span></div>
+        <div class="barras"><div class="bar"><i data-w="14" data-max="49"></i><em>14</em></div><div class="bar dur"><i data-w="49" data-max="49"></i><em>49</em></div></div></div>
+      <div class="linha rev"><div class="rot">Toques no link da bio <span class="mult">7,5×</span></div>
+        <div class="barras"><div class="bar"><i data-w="2" data-max="15"></i><em>2</em></div><div class="bar dur"><i data-w="15" data-max="15"></i><em>15</em></div></div></div>
+    </div>
+    <p class="fonte">Fonte: Instagram da Ipê (dados da Meta), inclui anúncios.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="selo">Gente na porta da loja</span>
+    <h2>Quantas pessoas chegaram ao site</h2>
+    <p class="sub">Os anúncios da Black levaram pessoas direto para ipeacessorios.com.br, com o botão "Comprar agora".</p>
+    <div class="funil rev">
+      <div class="etapa e1"><b>25.517</b><span>vezes que os anúncios apareceram</span></div>
+      <div class="etapa e2"><b>587</b><span>cliques para o site</span></div>
+      <div class="etapa e3"><b>310</b><span>pessoas que abriram a loja virtual</span></div>
+    </div>
+    <div class="custo rev">Cada pessoa que entrou na loja custou cerca de <b>R$ 0,49</b>.<br><span style="font-weight:600">Investimento total em anúncios na semana: R$ 190,41.</span></div>
+    <p class="fonte">310 = cliques em que a página carregou de fato (a pessoa viu a loja, não só tocou no anúncio).</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="selo">O que aprendemos</span>
+    <h2>O que a campanha nos ensinou</h2>
+    <div class="aprend">
+      <div class="card rev"><span class="tag t-ok">Funcionou</span><h3>O Brasil todo respondeu melhor que só o DF</h3><p>Testamos os dois públicos lado a lado. Fora do DF, o clique saiu por R$ 0,22; no DF, por R$ 0,36. A verba foi passada para o público vencedor no sábado. A Ipê vende para o país inteiro.</p></div>
+      <div class="card rev"><span class="tag t-ok">Funcionou</span><h3>Preço de/por e anéis chamam clique</h3><p>O carrossel dos anéis com o preço de/por foi o anúncio da campanha: a cada 100 pessoas que o viram, mais de 2 clicaram para ver a loja, um bom índice para anúncio de moda.</p></div>
+      <div class="card rev"><span class="tag t-at">Ajustar</span><h3>Curtida não é cliente</h3><p>O anúncio do "comente QUERO" trouxe 283 curtidas, mas nenhum comentário. Para pedir uma ação, o anúncio precisa falar com quem já conhece a Ipê. Para conta nova, o melhor uso da verba é levar gente ao site.</p></div>
+      <div class="card rev"><span class="tag t-at">Ajustar</span><h3>A base de seguidores ainda é pequena</h3><p>Com 262 seguidores, cada post sozinho alcança entre 10 e 26 pessoas. Quase todo o alcance da semana veio dos anúncios. Crescer a base é o que vai baratear as próximas campanhas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="escuro">
+  <div class="wrap">
+    <span class="selo">E as vendas?</span>
+    <h2>Por que a venda pode não aparecer nesta semana</h2>
+    <div class="venda" style="background:rgba(255,255,255,.06);color:#fff">
+      <p>Semijoia de curadoria é <b>compra pensada</b>: a pessoa vê, salva, olha o site, volta depois. Muitas das 310 pessoas que conheceram a loja agora estão no momento certo de comprar o presente de Natal.</p>
+      <p>Hoje o site ainda não tem o <b>Pixel da Meta</b> (o "contador" que avisa ao Instagram quem comprou). Por isso os números acima param na entrada da loja: a Meta não enxerga o que aconteceu lá dentro.</p>
+    </div>
+    <div class="pergunta rev">Thais, para fecharmos a conta: <b>quantos pedidos e visitas o site registrou de 27 a 30/11?</b> Com esse número, calculamos quanto cada venda custou.</div>
+  </div>
+</section>
+
+<section class="escuro" style="padding-top:0">
+  <div class="wrap">
+    <span class="selo">Próximos passos</span>
+    <h2>A Black abriu a porta. O Natal colhe.</h2>
+    <ol class="passos">
+      <li><div><b>Instalar o Pixel no site</b><span>Para medir as vendas que vêm do Instagram e ensinar a Meta a achar compradoras.</span></div></li>
+      <li><div><b>Falar de novo com quem já visitou a loja</b><span>As 310 pessoas da Black viram a Ipê de perto: são o público mais quente para os anúncios de Natal.</span></div></li>
+      <li><div><b>Natal: presente que ninguém mais vai ter</b><span>Posts de 04 e 06/12 já prontos, com a curadoria como diferencial e prazos de entrega claros.</span></div></li>
+      <li><div><b>Crescer a base de seguidoras</b><span>Mais conteúdo de produto em uso (reels) para que cada post alcance mais sem depender só de anúncio.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<footer class="rodape">
+  <strong>O básico bem feito funciona.</strong>
+  Studio Vitor Campos · relatório gerado em 01/12/2026 com dados da Meta (24 a 30/11/2026).
+</footer>
+
+<script>
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('on');
+  e.target.querySelectorAll('.bar i').forEach(i => {
+    const max = +(i.dataset.max || 15583), w = +i.dataset.w;
+    i.style.width = Math.max(1.5, w / max * 72) + '%';
+  });
+  io.unobserve(e.target);
+}), {threshold: .25});
+document.querySelectorAll('.rev').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
