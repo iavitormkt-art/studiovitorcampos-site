@@ -98,6 +98,12 @@
   .confirma-nf { display: flex; gap: 12px; align-items: flex-start; background: var(--verde-claro); border: 2px solid #b7e7c8; border-radius: 14px; padding: 14px; margin-top: 16px; font-size: 14px; cursor: pointer; }
   .confirma-nf input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--verde); flex-shrink: 0; }
   .confirma-nf[hidden] { display: none; }
+  .aviso-total { background: #FFF6DE; border: 2px solid #F3D98A; border-radius: 14px; padding: 14px 16px; margin-top: 14px; font-size: 14px; line-height: 1.5; }
+  .aviso-total[hidden] { display: none; }
+  .aviso-total p { margin: 0 0 10px; }
+  .aviso-total label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; font-weight: 600; }
+  .aviso-total input { width: 20px; height: 20px; margin-top: 1px; flex-shrink: 0; }
+  .aviso-total button { margin-top: 10px; background: none; border: 0; padding: 0; color: var(--petroleo); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
   .nf-obs { font-size: 12px; color: var(--cinza); margin-top: 10px; }
   @media (max-width: 640px) { .campo.c1, .campo.c2, .campo.c3, .campo.c4 { grid-column: span 6; } .nf-tipo { grid-template-columns: 1fr; } }
 .opcoes.fixo { grid-template-columns: 1fr; max-width: 420px; }
@@ -147,6 +153,11 @@
           <p class="passo-titulo"><span class="num">3</span>Escolha a forma de pagamento <span class="ok">✓ escolhido</span></p>
           <p class="passo-ajuda" id="forma-ajuda">Escolha o plano e o prazo para ver os valores. <b>Obrigatório.</b></p>
           <div class="opcoes duas" id="formas"></div>
+          <div class="aviso-total" id="aviso-total" hidden>
+            <p id="aviso-texto"></p>
+            <label><input type="checkbox" id="total-ok"><span>Sim, quero pagar o valor total agora.</span></label>
+            <button type="button" id="ir-mensal" hidden>Prefiro o cartão mês a mês</button>
+          </div>
         </div>
         <div class="passo bloqueado" id="passo-nf">
           <p class="passo-titulo"><span class="num">4</span>Dados para a nota fiscal <span class="ok">✓ confirmado</span></p>
@@ -323,9 +334,9 @@
       ? opcao("forma", "pix", "Pix à vista", `<span class="det">com desconto</span>`) +
         opcao("forma", "cartao", "Cartão parcelado", `<span class="det">sem juros</span>`) +
         opcao("forma", "mensal", "Cartão mês a mês", `<span class="det">não compromete o limite</span>`)
-      : opcao("forma", "pix", "Pix à vista", `<span class="valor">${reais(pix(p, z))}</span><span class="eco">Economia de ${reais(cheio(p, z) - pix(p, z))}</span>`, `${z.desconto}% OFF`) +
-        opcao("forma", "cartao", "Cartão parcelado", `<span class="valor">${z.meses}x ${reais(p.mensal)}</span><span class="det">sem juros · total ${reais(cheio(p, z))} no limite do cartão</span>`) +
-        (temMensal ? opcao("forma", "mensal", "Cartão mês a mês", `<span class="valor">${reais(p.mensal)}<small>/mês</small></span><span class="det">cobrado 1 vez por mês, por ${z.meses} meses · usa só ${reais(p.mensal)} do limite</span>`, "MAIS LEVE") : "");
+      : (temMensal ? opcao("forma", "mensal", "Cartão mês a mês", `<span class="valor">${reais(p.mensal)}<small>/mês</small></span><span class="det">cobrado 1 vez por mês, por ${z.meses} meses · usa só ${reais(p.mensal)} do limite</span>`, "MAIS LEVE") : "") +
+        opcao("forma", "pix", "Pix à vista", `<span class="valor">${reais(pix(p, z))}</span><span class="eco">Economia de ${reais(cheio(p, z) - pix(p, z))}</span>`, `${z.desconto}% OFF`) +
+        opcao("forma", "cartao", "Cartão parcelado", `<span class="valor">${z.meses}x ${reais(p.mensal)}</span><span class="det">sem juros · total ${reais(cheio(p, z))} no limite do cartão</span>`);
     if (chave && marcada && (marcada !== "mensal" || temMensal)) form.forma.value = marcada;
   }
 
@@ -426,6 +437,7 @@
   }
   const docFmt = (d) => (d.tipo === "cnpj" ? "CNPJ " + mascara.cnpj(d.documento) : "CPF " + mascara.cpf(d.documento));
 
+  let formaAviso = "";
   function atualizar() {
     const { p, z } = escolha();
     desenharFormas(p, z);
@@ -455,8 +467,20 @@
     $("r-forma").textContent = !f ? "—" : f === "pix" ? `Pix à vista (${z.desconto}% off)` : f === "mensal" ? `${reais(p.mensal)} por mês no cartão` : `${z.meses}x ${reais(p.mensal)} no cartão`;
     $("r-impl").textContent = !p || !z ? "—" : z.meses === 3 ? `${reais(p.impl)}, depois da garantia` : "grátis";
     $("r-total").textContent = !f ? "—" : f === "mensal" ? `${z.meses}x ${reais(p.mensal)}/mês` : reais(f === "pix" ? pix(p, z) : cheio(p, z));
+    // pagamento do valor total (Pix à vista ou cartão parcelado): confirmação clara, sem susto no limite
+    const total = (f === "cartao" || f === "pix") && p && z;
+    if (formaAviso !== (total ? f + p.id + z.meses : "")) { formaAviso = total ? f + p.id + z.meses : ""; $("total-ok").checked = false; }
+    $("aviso-total").hidden = !total;
+    if (total) {
+      const mm = z.meses >= 6;
+      $("aviso-texto").innerHTML = f === "cartao"
+        ? `Nesta opção, o valor total de <b>${reais(cheio(p, z))}</b> (${z.meses}x ${reais(p.mensal)}) é lançado agora e <b>ocupa esse valor do limite do seu cartão</b>.` + (mm ? ` No <b>cartão mês a mês</b>, a cobrança é de ${reais(p.mensal)} por mês e usa só esse valor do limite.` : "")
+        : `Nesta opção, você paga os ${z.meses} meses de uma vez: <b>${reais(pix(p, z))}</b> no Pix, já com ${z.desconto}% de desconto.` + (mm ? ` Se preferir pagar mês a mês, o <b>cartão mês a mês</b> cobra ${reais(p.mensal)} por mês.` : "");
+      $("ir-mensal").hidden = !mm;
+    }
+    const totalOk = !total || $("total-ok").checked;
     const falta = [!p && "escolher o plano", !z && "escolher o prazo", !f && "escolher a forma de pagamento",
-      f && nf.falta.length ? "dados da nota (" + nf.falta.join(", ") + ")" : f && !$("nf-ok").checked && "confirmar o nome da nota", !$("aceite").checked && "aceitar o contrato"].filter(Boolean);
+      f && nf.falta.length ? "dados da nota (" + nf.falta.join(", ") + ")" : f && !$("nf-ok").checked && "confirmar o nome da nota", !totalOk && "confirmar o pagamento do valor total", !$("aceite").checked && "aceitar o contrato"].filter(Boolean);
     $("falta").textContent = falta.length ? "Falta: " + falta.join(" · ") : "";
     $("pagar").disabled = falta.length > 0;
     const link = f && LINKS[p.id][f][z.meses];
@@ -467,6 +491,7 @@
   }
 
   form.addEventListener("change", atualizar);
+  $("ir-mensal").addEventListener("click", () => { form.forma.value = "mensal"; atualizar(); $("formas").scrollIntoView({ behavior: "smooth", block: "center" }); });
 
   async function cobrancaNoServidor(dados) {
     const ctl = new AbortController();
@@ -483,6 +508,7 @@
     const { p, z, f } = escolha();
     const nf = dadosNF();
     if (!p || !z || !f || nf.falta.length || !$("nf-ok").checked || !$("aceite").checked) return;
+    if ((f === "cartao" || f === "pix") && !$("total-ok").checked) return;
     const dados = { plano: p.id, prazo: z.meses, forma: f, contrato: CONTRATO, nf: nf.d, em: new Date().toISOString() };
     // a página /bem-vindo/ usa isto para vir preenchida
     const guardar = (extra) => { try { localStorage.setItem("contratacao", JSON.stringify({ ...dados, ...extra })); } catch (e) {} };
