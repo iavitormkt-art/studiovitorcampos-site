@@ -124,8 +124,7 @@ document.getElementById("enviar").onclick = () => {
     const r = p.dataset.r, t = p.querySelector("textarea").value.trim();
     linhas.push(`${p.dataset.nome}: ` + (r === "ok" ? "✅ Aprovado" : r === "aj" ? "✏️ Ajustar: " + (t || "(sem detalhe)") : "— sem resposta"));
   });
-  window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(linhas.join("
-"))}`, "_blank");
+  window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(linhas.join(String.fromCharCode(10)))}`, "_blank");
 };
 </script>
 </body>
