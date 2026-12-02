@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aprovação das peças · Black da Ipê · Studio Vitor Campos</title>
+<title>Aprovação das peças · Ipê Acessórios · Studio Vitor Campos</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#021C26">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -65,6 +65,16 @@ main{padding:24px 16px}
 .enviar{appearance:none;border:0;border-radius:999px;padding:13px 20px;font:800 15px var(--font);background:#25D366;color:#063;cursor:pointer;white-space:nowrap}
 .enviar:disabled{background:#3a525b;color:#9fb1b7;cursor:not-allowed}
 .rodape{text-align:center;font-size:13px;color:var(--cinza);padding:8px 0 20px}
+/* abas (02/12/2026): Dezembro e Novembro (Black) */
+.abas{display:flex;gap:8px;margin-top:4px}
+.abas button{flex:1;appearance:none;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:999px;padding:11px 10px;font:800 14px var(--font);cursor:pointer}
+.abas button[aria-selected=true]{background:var(--ciano);color:var(--petroleo-escuro);border-color:var(--ciano)}
+.carrossel.story img{aspect-ratio:9/16;object-fit:contain;background:#efe9ec}
+.roteiro{padding:4px 16px 0;font-size:15px;color:var(--texto)}
+.roteiro b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ciano-texto);margin-bottom:4px}
+details.leg{padding:10px 16px 0;font-size:14px}
+details.leg summary{cursor:pointer;font-weight:700;color:var(--ciano-texto)}
+details.leg p{white-space:pre-line;margin-top:8px;color:var(--texto);background:#faf7f2;border-radius:12px;padding:10px 12px}
 </style>
 </head>
 <body>
@@ -72,19 +82,23 @@ main{padding:24px 16px}
 <header class="topo-wrap">
   <div class="wrap">
     <div class="topo"><span class="vc">VC</span> Studio Vitor Campos</div>
-    <span class="selo">Ipê Acessórios · Black + início de dezembro</span>
+    <span class="selo">Ipê Acessórios · campanha de dezembro</span>
     <h1>Aprovação das peças</h1>
-    <p class="lead">Thais, aqui estão as 10 peças da campanha, na ordem em que vão ao ar.</p>
+    <p class="lead" id="lead"></p>
+    <div class="abas" role="tablist">
+      <button role="tab" id="aba-dez" aria-selected="true">Dezembro</button>
+      <button role="tab" id="aba-nov" aria-selected="false">Novembro (Black)</button>
+    </div>
     <div class="como">
       Como funciona:
       <ol>
         <li>Nos carrosséis, passe a imagem para o lado para ver todas.</li>
         <li>Em cada peça, toque em <b>Aprovado</b> ou em <b>Ajustar</b>.</li>
-        <li>Em <b>Ajustar</b>, escreva o que precisa mudar: texto, preço ou informação da peça.</li>
+        <li>Em <b>Ajustar</b>, escreva o que precisa mudar: texto, preço, data ou informação da peça.</li>
         <li>No fim, toque em <b>Enviar</b> e mande a mensagem pronta no WhatsApp.</li>
       </ol>
     </div>
-    <p style="font-size:14px;opacity:.85">Os preços <b style="color:var(--manteiga)">"de" e "por"</b> já estão com a lista que você mandou.</p>
+    <p style="font-size:14px;opacity:.85" id="nota"></p>
   </div>
 </header>
 
@@ -97,7 +111,7 @@ main{padding:24px 16px}
 </div></div>
 
 <script>
-const PECAS = [
+const NOV = [
   { d: "24/11 · ter", t: "Aquecimento: a Black da Ipê vem aí", n: 1 },
   { d: "26/11 · qui", t: "Carrossel: amanhã começa", n: 5 },
   { d: "27/11 · sex", t: "Lançamento da Black", n: 1 },
@@ -109,48 +123,69 @@ const PECAS = [
   { d: "04/12 · sex", t: "Natal: o presente que ninguém mais vai ter", n: 1 },
   { d: "06/12 · dom", t: "Natal: look com broche", n: 1 },
 ];
-const CHAVE = "aprov-ipe-black-2026";
+const DEZ = [{"d": "03/12 · qui", "t": "Carrossel: presente de Natal com R$ 100", "n": 5, "leg": "Precisa dar um presente de Natal e o orçamento é de até R$ 100? A Ipê resolve.\n\nTrês broches escolhidos a dedo, para quem você quer surpreender: Primeiro Raio, Flor do Tempo e Flor do Amanhecer. Arrasta para ver cada um 👉\n\nSão peças de curadoria, em poucas unidades. Quando acaba, acabou. 💜\n\nGaranta o seu pelo link na bio.\n\n#ipeacessorios #presentedenatal #semijoias #broches #curadoria"}, {"d": "04/12 · sex", "t": "Teaser: algo do céu está chegando", "n": 1, "leg": "Algo do céu está chegando à Ipê. ✨\n\nUma coleção nascida da fé que passa de mãe para filha, feita para presentear e para carregar consigo.\n\nDia 8 de dezembro, você conhece. Ative o lembrete nos stories para não perder. 🤍\n\n#ipeacessorios #novacolecao #semijoias #nossasenhoradasgracas #curadoria"}, {"d": "05/12 · sáb", "t": "Carrossel: um presente para cada pessoa", "n": 4, "leg": "Um presente para cada pessoa da sua lista. 🎁\n\nPara a mãe: Brinco Florescer, delicado como uma flor que acabou de abrir.\nPara a amiga: Anel Botão, para quem tem personalidade.\nPara o amigo secreto: Broche Abelha do Ipê, um detalhe que ninguém esquece.\n\nArrasta para ver cada um 👉 Peças de curadoria, em poucas unidades.\n\nGaranta o seu pelo link na bio.\n\n#ipeacessorios #presentedenatal #semijoias #amigosecreto #curadoria"}, {"d": "06/12 · dom", "t": "Carrossel: a história da Medalha Milagrosa", "n": 6, "leg": "Você conhece a história da Medalha Milagrosa? 🤍\n\nEm 1830, em Paris, Santa Catarina Labouré relatou a visita de Nossa Senhora, que pediu que fosse cunhada uma medalha com a sua imagem. Desde então, a devoção atravessou quase dois séculos e ganhou o mundo.\n\nArrasta para ler 👉 e salve para mostrar a quem você ama.\n\nDia 8 de dezembro, dia da Imaculada Conceição, essa história chega à Ipê.\n\n#ipeacessorios #medalhamilagrosa #nossasenhoradasgracas #fe #devocao"}, {"d": "07/12 · seg", "t": "Story: amanhã", "n": 1, "s": 1}, {"d": "08/12 · ter", "t": "Lançamento Céu das Graças (carrossel)", "n": 10, "leg": "Chegou Céu das Graças. ✨\n\nA segunda coleção religiosa da Ipê nasce em homenagem a Nossa Senhora das Graças: o amor maternal, a intercessão e a proteção de Maria.\n\nSão 8 peças, 5 colares, 1 brinco e 2 pulseiras, com o brilho das zircônias, a delicadeza das pérolas e o banho de ouro 18K. Joias para presentear, carregar consigo e transmitir a quem se ama.\n\nHoje, dia da Imaculada Conceição, ela é sua. Arrasta para conhecer cada peça 👉\n\nDisponível no site, link na bio. 🤍\n\n#ipeacessorios #ceudasgracas #nossasenhoradasgracas #medalhamilagrosa #semijoias"}, {"d": "08/12 · ter", "t": "Story do lançamento", "n": 1, "s": 1}, {"d": "08/12 · ter", "t": "Reel 1: lançamento (roteiro)", "n": 0, "txt": "20 a 30 s: close do pingente do Colar Céu de Graças, trecho de um vídeo institucional seu (pasta Vídeos Institucionais) e as 8 peças em sequência. Editamos depois da aprovação."}, {"d": "09/12 · qua", "t": "Carrossel: para a sua mãe", "n": 4, "leg": "Para a sua mãe, um presente com fé. 🤍\n\nColar Céu de Graças: um céu de bênçãos, um manto de amor e proteção.\nColar Rainha do Céu: a majestade de Maria em um símbolo de amor e devoção.\nColar Fonte de Bênçãos: onde a fé floresce, as graças se multiplicam.\n\nArrasta para ver 👉 Coleção Céu das Graças, no site pelo link na bio.\n\n#ipeacessorios #ceudasgracas #presenteparamae #presentedenatal #semijoias"}, {"d": "10/12 · qui", "t": "Carrossel: para a madrinha", "n": 3, "leg": "Para a madrinha, que sempre cuidou de você. 🤍\n\nPulseira Aurora Celeste: pérolas shell e a medalha de Nossa Senhora das Graças.\nPulseira Graça Divina: a medalha cravejada de zircônias, pequenos sinais de fé.\n\nArrasta para ver 👉 Céu das Graças, link na bio.\n\n#ipeacessorios #ceudasgracas #presenteparamadrinha #presentedenatal #semijoias"}, {"d": "11/12 · sex", "t": "Carrossel: para a avó", "n": 4, "leg": "Para a avó, a fé que passa de geração em geração. 🤍\n\nColar Terço Nossa Senhora das Graças: a fé que se transforma em oração e presença.\nColar Graça Infinita: dupla face, com a imagem de Maria na frente e o nome de Nossa Senhora das Graças no verso.\nBrinco Luz Celeste: a luz de Maria que ilumina cada caminho.\n\nArrasta para ver 👉 Céu das Graças, link na bio.\n\n#ipeacessorios #ceudasgracas #presenteparaavo #presentedenatal #semijoias"}, {"d": "12/12 · sáb", "t": "Natal: o presente que ninguém mais vai ter", "n": 1, "leg": "Um presente que ninguém mais vai ter. ✨\n\nNa Ipê, cada peça é escolhida a dedo e chega em poucas unidades. O Anel Horizonte é peça única: quando sair, não volta.\n\nPeças de curadoria para o Natal, no link da bio.\n\n#ipeacessorios #presentedenatal #semijoias #curadoria #pecaunica"}, {"d": "13/12 · dom", "t": "Carrossel: qual colar combina com o seu decote?", "n": 5, "leg": "Qual colar combina com o seu decote? 💡\n\nDecote V: o colar em Y acompanha o desenho.\nDecote redondo: um pingente logo abaixo do decote.\nDecote quadrado: um pingente oval equilibra as linhas retas.\nOmbro a ombro: com o colo livre, o choker ganha destaque.\n\nSalve para a hora de montar o look das festas 👉 Todas as peças no link da bio.\n\n#ipeacessorios #dicadeestilo #colar #semijoias #lookdefesta"}, {"d": "14/12 · seg", "t": "Último prazo para o Natal", "n": 1, "leg": "Último prazo para receber antes do Natal: 15/12. 🎁\n\nPedidos feitos até essa data chegam a tempo para a ceia. Confira o prazo do seu CEP direto no site, antes de finalizar.\n\nNão deixe para a última hora: as peças são de curadoria, em poucas unidades.\n\nLink na bio.\n\n#ipeacessorios #presentedenatal #semijoias #natal2026 #curadoria"}, {"d": "14/12 · seg", "t": "Story: último prazo", "n": 1, "s": 1}, {"d": "15/12 · ter", "t": "Carrossel: um presente, quatro histórias", "n": 5, "leg": "Um presente, quatro histórias. ✨\n\nFlorescer, a primeira coleção da Ipê, com flores e formas orgânicas.\nTempo de Ipê, inspirada na floração dos ipês.\nRainha do Brasil, em homenagem a Nossa Senhora Aparecida.\nCéu das Graças, em homenagem a Nossa Senhora das Graças.\n\nQual delas tem a cara de quem você ama? Conta aqui nos comentários 👇\n\nTodas no link da bio.\n\n#ipeacessorios #colecoes #presentedenatal #semijoias #curadoria"}, {"d": "16/12 · qua", "t": "Natal: look com broche", "n": 1, "leg": "Look de Natal pede um detalhe. 🌸\n\nO Broche Flor do Tempo transforma uma camisa branca em look de festa: do jantar em família à confraternização.\n\nPeças de curadoria, em poucas unidades. Link na bio.\n\n#ipeacessorios #broche #lookdenatal #semijoias #curadoria"}, {"d": "17/12 · qui", "t": "Para quem já tem de tudo", "n": 1, "leg": "Para quem já tem de tudo. ✨\n\nO Ear Cuff Gotas no Ipê abraça a orelha com gotas lisas e uma gota cravejada no meio. Um presente que sai do comum.\n\nNo link da bio.\n\n#ipeacessorios #earcuff #presentedenatal #semijoias #curadoria"}, {"d": "18/12 · sex", "t": "Reel 2: institucional de Natal (roteiro)", "n": 0, "txt": "25 a 35 s: \"O presente que ninguém mais vai ter\", trecho de um vídeo institucional seu sobre a curadoria e 4 peças de presente, com o lembrete do prazo de entrega. Editamos depois da aprovação."}, {"d": "19/12 · sáb", "t": "Carrossel: prata para brilhar nas festas", "n": 4, "leg": "Prata para brilhar nas festas. ✨\n\nAnel Gotas no Ipê, Brinco Florescer e Colar Florescer: peças de curadoria em prata, para usar juntas ou separadas.\n\nArrasta para ver 👉 Link na bio.\n\n#ipeacessorios #prata #lookdefesta #semijoias #curadoria"}, {"d": "20/12 · dom", "t": "Carrossel: 3 jeitos de usar um broche", "n": 4, "leg": "3 jeitos de usar um broche (além da lapela). 💡\n\nNa gola da camisa: Broche Primeiro Raio.\nNo lenço ou no cabelo: Broche Flor do Amanhecer.\nNa alça da bolsa: Broche Brisa.\n\nSalve para testar nas festas 👉 Todos no link da bio.\n\n#ipeacessorios #broche #dicadeestilo #semijoias #curadoria"}, {"d": "24/12 · qui", "t": "Feliz Natal", "n": 1, "leg": "Feliz Natal. 🤍\n\nObrigada por fazer parte da história da Ipê neste ano. Que o seu Natal seja leve, cheio de afeto e de pequenos detalhes que ficam para sempre.\n\nCom carinho, Ipê Acessórios.\n\n#ipeacessorios #feliznatal #natal2026 #gratidao"}, {"d": "25/12 · sex", "t": "Story: Feliz Natal", "n": 1, "s": 1}, {"d": "27/12 · dom", "t": "Agora é a sua vez", "n": 1, "leg": "Agora é a sua vez. ✨\n\nDepois de presentear todo mundo, um mimo para você: Anel Botão e Brinco Florescer, uma peça marcante e outra delicada, que combinam com todos os estilos.\n\nNo link da bio.\n\n#ipeacessorios #presenteiese #semijoias #curadoria #prata"}, {"d": "29/12 · ter", "t": "Carrossel: dourado para a virada", "n": 4, "leg": "Dourado para a virada. ✨\n\nAnel Flor do Ipê, Brinco Florescer e Colar Florescer: brilho para começar 2027.\n\nArrasta para ver 👉 Link na bio.\n\n#ipeacessorios #anonovo #reveillon #semijoias #dourado"}, {"d": "31/12 · qui", "t": "Feliz 2027", "n": 1, "leg": "Feliz 2027. ✨\n\nQue o novo ano floresça como os ipês: no tempo certo e com toda a beleza.\n\nObrigada por estar com a gente. Até o ano que vem!\n\n#ipeacessorios #feliz2027 #anonovo #gratidao"}];
+const CAMP = {
+  dez: { pecas: DEZ, chave: "aprov-ipe-dez-2026", pasta: "img/dez/", titulo: "Campanha de dezembro da Ipê",
+         lead: "Thais, aqui está a campanha de dezembro, na ordem em que vai ao ar: o lançamento da Céu das Graças em 08/12, os presentes de Natal e a virada do ano.",
+         nota: 'Os preços são os do site sem a Black. A Céu das Graças ainda <b style="color:var(--manteiga)">não tem preço</b> nas artes: quando você mandar, a gente coloca. Toque em "ver legenda" para ler o texto de cada post.' },
+  nov: { pecas: NOV, chave: "aprov-ipe-black-2026", pasta: "img/", titulo: "Black da Ipê",
+         lead: "As peças da Black (novembro), para consulta.",
+         nota: 'Os preços <b style="color:var(--manteiga)">"de" e "por"</b> estão com a lista que você mandou. Os dois posts de Natal (04 e 06/12) passaram para 12 e 16/12, na aba Dezembro.' },
+};
 const WHATS = "5561992163078";
-let est = JSON.parse(localStorage.getItem(CHAVE) || "{}");
-const gravar = () => localStorage.setItem(CHAVE, JSON.stringify(est));
 const pad = (x) => String(x).padStart(2, "0");
-
+const esc = (x) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+let atual = "dez", est = {};
 const lista = document.getElementById("lista");
-PECAS.forEach((p, i) => {
-  const id = i + 1;
-  const imgs = Array.from({ length: p.n }, (_, k) => `<img src="img/${pad(id)}-${k + 1}.jpg?v=9" alt="${p.t}, imagem ${k + 1}" loading="${i < 2 ? "eager" : "lazy"}">`).join("");
-  const el = document.createElement("article");
-  el.className = "peca"; el.id = "p" + id;
-  el.innerHTML = `
-    <div class="cab"><div style="display:flex;gap:12px;align-items:center"><span class="num">${id}</span>
-      <div><small>${p.d}${p.n > 1 ? ` · ${p.n} imagens` : ""}</small><h2>${p.t}</h2></div></div>
-      <span class="estado"></span></div>
-    <div class="carrossel">${imgs}</div>
-    ${p.n > 1 ? `<div class="pontos">${"<i></i>".repeat(p.n)}</div><p class="dica-pass">passe para o lado →</p>` : ""}
-    <div class="acoes">
-      <button class="b-ok" aria-pressed="false">✓ Aprovado</button>
-      <button class="b-aj" aria-pressed="false">✎ Ajustar</button>
-    </div>
-    <div class="ajuste" hidden>
-      <label for="t${id}">O que precisa mudar nesta peça?</label>
-      <textarea id="t${id}" placeholder="Ex.: no anel Botão, trocar o nome para..."></textarea>
-    </div>`;
-  lista.appendChild(el);
+const gravar = () => localStorage.setItem(CAMP[atual].chave, JSON.stringify(est));
 
-  const car = el.querySelector(".carrossel"), pts = el.querySelectorAll(".pontos i");
-  const marcarPonto = () => { const k = Math.round(car.scrollLeft / car.clientWidth); pts.forEach((x, j) => x.classList.toggle("on", j === k)); };
-  if (pts.length) { marcarPonto(); car.addEventListener("scroll", marcarPonto, { passive: true }); }
-
-  const ta = el.querySelector("textarea");
-  el.querySelector(".b-ok").onclick = () => { est[id] = { s: "ok", t: est[id]?.t || "" }; gravar(); pintar(); };
-  el.querySelector(".b-aj").onclick = () => { est[id] = { s: "aj", t: est[id]?.t || "" }; gravar(); pintar(); ta.focus(); };
-  ta.oninput = () => { est[id] = { s: "aj", t: ta.value }; gravar(); pintar(false); };
-  ta.value = est[id]?.t || "";
-});
+function montar(qual) {
+  atual = qual; const C = CAMP[qual];
+  est = JSON.parse(localStorage.getItem(C.chave) || "{}");
+  document.getElementById("lead").textContent = C.lead;
+  document.getElementById("nota").innerHTML = C.nota;
+  document.getElementById("aba-dez").setAttribute("aria-selected", qual === "dez");
+  document.getElementById("aba-nov").setAttribute("aria-selected", qual === "nov");
+  lista.innerHTML = "";
+  C.pecas.forEach((p, i) => {
+    const id = i + 1;
+    const imgs = Array.from({ length: p.n }, (_, k) => `<img src="${C.pasta}${pad(id)}-${k + 1}.jpg?v=11" alt="${esc(p.t)}, imagem ${k + 1}" loading="${i < 2 ? "eager" : "lazy"}">`).join("");
+    const el = document.createElement("article");
+    el.className = "peca"; el.id = "p" + id;
+    el.innerHTML = `
+      <div class="cab"><div style="display:flex;gap:12px;align-items:center"><span class="num">${id}</span>
+        <div><small>${p.d}${p.n > 1 ? ` · ${p.n} imagens` : ""}</small><h2>${esc(p.t)}</h2></div></div>
+        <span class="estado"></span></div>
+      ${p.n ? `<div class="carrossel${p.s ? " story" : ""}">${imgs}</div>` : ""}
+      ${p.n > 1 ? `<div class="pontos">${"<i></i>".repeat(p.n)}</div><p class="dica-pass">passe para o lado →</p>` : ""}
+      ${p.txt ? `<div class="roteiro"><b>Roteiro do reel</b>${esc(p.txt)}</div>` : ""}
+      ${p.leg ? `<details class="leg"><summary>ver legenda</summary><p>${esc(p.leg)}</p></details>` : ""}
+      <div class="acoes">
+        <button class="b-ok" aria-pressed="false">✓ Aprovado</button>
+        <button class="b-aj" aria-pressed="false">✎ Ajustar</button>
+      </div>
+      <div class="ajuste" hidden>
+        <label for="t${id}">O que precisa mudar nesta peça?</label>
+        <textarea id="t${id}" placeholder="Ex.: trocar o preço para..."></textarea>
+      </div>`;
+    lista.appendChild(el);
+    const car = el.querySelector(".carrossel"), pts = el.querySelectorAll(".pontos i");
+    if (car && pts.length) {
+      const marcar = () => { const k = Math.round(car.scrollLeft / car.clientWidth); pts.forEach((x, j) => x.classList.toggle("on", j === k)); };
+      marcar(); car.addEventListener("scroll", marcar, { passive: true });
+    }
+    const ta = el.querySelector("textarea");
+    el.querySelector(".b-ok").onclick = () => { est[id] = { s: "ok", t: est[id]?.t || "" }; gravar(); pintar(); };
+    el.querySelector(".b-aj").onclick = () => { est[id] = { s: "aj", t: est[id]?.t || "" }; gravar(); pintar(); ta.focus(); };
+    ta.oninput = () => { est[id] = { s: "aj", t: ta.value }; gravar(); pintar(); };
+    ta.value = est[id]?.t || "";
+  });
+  pintar();
+}
 
 function pintar() {
-  let feitas = 0, pendAjuste = 0;
-  PECAS.forEach((_, i) => {
+  const P = CAMP[atual].pecas; let feitas = 0, pendAjuste = 0;
+  P.forEach((_, i) => {
     const id = i + 1, el = document.getElementById("p" + id), e = est[id];
     const ok = e?.s === "ok", aj = e?.s === "aj";
     el.classList.toggle("ok", ok); el.classList.toggle("aj", aj);
@@ -162,19 +197,21 @@ function pintar() {
     if (ok || (aj && e.t.trim())) feitas++;
     if (aj && !e.t.trim()) pendAjuste++;
   });
-  const btn = document.getElementById("enviar");
-  btn.disabled = feitas < PECAS.length;
-  document.getElementById("progresso").innerHTML = feitas === PECAS.length
+  document.getElementById("enviar").disabled = feitas < P.length;
+  document.getElementById("progresso").innerHTML = feitas === P.length
     ? "<b>Tudo respondido.</b> É só enviar."
-    : pendAjuste ? `<b>${feitas} de ${PECAS.length}</b> · escreva o ajuste pedido` : `<b>${feitas} de ${PECAS.length}</b> peças respondidas`;
+    : pendAjuste ? `<b>${feitas} de ${P.length}</b> · escreva o ajuste pedido` : `<b>${feitas} de ${P.length}</b> peças respondidas`;
 }
-pintar();
+
+document.getElementById("aba-dez").onclick = () => montar("dez");
+document.getElementById("aba-nov").onclick = () => montar("nov");
+montar("dez");
 
 document.getElementById("enviar").onclick = () => {
-  const ok = [], aj = [];
-  PECAS.forEach((p, i) => { const e = est[i + 1]; if (e.s === "ok") ok.push(i + 1); else aj.push(`• ${i + 1} (${p.d.split(" ")[0]} ${p.t}): ${e.t.trim()}`); });
-  const linhas = ["Aprovação das peças · Black da Ipê", ""];
-  linhas.push(aj.length ? `✓ Aprovadas: ${ok.join(", ") || "nenhuma"}` : "✓ Todas as 10 peças aprovadas!");
+  const C = CAMP[atual], ok = [], aj = [];
+  C.pecas.forEach((p, i) => { const e = est[i + 1]; if (e.s === "ok") ok.push(i + 1); else aj.push(`• ${i + 1} (${p.d.split(" ")[0]} ${p.t}): ${e.t.trim()}`); });
+  const linhas = [`Aprovação das peças · ${C.titulo}`, ""];
+  linhas.push(aj.length ? `✓ Aprovadas: ${ok.join(", ") || "nenhuma"}` : `✓ Todas as ${C.pecas.length} peças aprovadas!`);
   if (aj.length) { linhas.push("", "✎ Ajustes:", ...aj); }
   window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(linhas.join("\n"))}`, "_blank");
 };
