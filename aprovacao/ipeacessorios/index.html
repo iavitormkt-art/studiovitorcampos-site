@@ -149,7 +149,7 @@ function montar(qual) {
   lista.innerHTML = "";
   C.pecas.forEach((p, i) => {
     const id = i + 1;
-    const imgs = Array.from({ length: p.n }, (_, k) => `<img src="${C.pasta}${pad(id)}-${k + 1}.jpg?v=19" alt="${esc(p.t)}, imagem ${k + 1}" loading="${i < 2 ? "eager" : "lazy"}">`).join("");
+    const imgs = Array.from({ length: p.n }, (_, k) => `<img src="${C.pasta}${pad(id)}-${k + 1}.jpg?v=20" alt="${esc(p.t)}, imagem ${k + 1}" loading="${i < 2 ? "eager" : "lazy"}">`).join("");
     const el = document.createElement("article");
     el.className = "peca"; el.id = "p" + id;
     el.innerHTML = `
