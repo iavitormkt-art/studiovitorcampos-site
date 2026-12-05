@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Relatório do mês 1 da Moranguinho · Studio Vitor Campos</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#021C26">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap">
+<style>
+/* Relatório do mês 1 da Moranguinho (05/11 a 04/12/2026). Dados: API da Meta, coletados em 05/12/2026. */
+:root{
+  --petroleo:#003346; --petroleo-escuro:#021C26; --ciano:#00FFF9; --ciano-texto:#0A8FA3;
+  --manteiga:#FFC94D; --coral:#FF6A3D; --creme:#F3EDE2; --cinza:#5A6E77; --lilas:#B48AC8;
+  --texto:#0b2430; --borda:#E1D8C8;
+  --font:'Montserrat', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);color:var(--texto);background:var(--creme);line-height:1.55;font-size:16px}
+h1,h2,h3{margin:0;font-weight:900;line-height:1.1;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:600px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+.selo{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ciano-texto)}
+.escuro{background:var(--petroleo);color:#fff}
+.escuro .selo{color:var(--ciano)}
+h2{font-size:clamp(26px,6.4vw,36px);margin:10px 0 14px}
+.sub{color:var(--cinza)}
+.escuro .sub{color:#bcd0d6}
+
+/* capa */
+.capa{background:var(--petroleo-escuro);color:#fff;padding:34px 0 60px;position:relative;overflow:hidden}
+.capa:after{content:"";position:absolute;right:-120px;top:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(0,255,249,.18),transparent 70%)}
+.topo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:46px}
+.vc{width:32px;height:32px;border-radius:9px;background:var(--ciano);color:var(--petroleo-escuro);display:grid;place-items:center;font-weight:900;font-size:14px}
+.capa .selo{color:var(--ciano)}
+.capa h1{font-size:clamp(34px,9vw,54px);margin:12px 0 18px}
+.capa h1 em{font-style:normal;color:var(--manteiga)}
+.capa .lead{font-size:18px;color:#d5e3e7;max-width:30em}
+.gigante{margin-top:40px;padding:26px 22px;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.gigante .n{font-size:clamp(56px,17vw,92px);font-weight:900;line-height:1;color:var(--ciano);letter-spacing:-.02em}
+.gigante p{font-size:17px;margin-top:8px}
+.gigante small{display:block;margin-top:10px;color:#9fb6bd;font-size:14px}
+
+/* o que fizemos */
+.entregas{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:24px}
+.ent{background:#fff;border:1px solid var(--borda);border-radius:18px;padding:18px}
+.ent b{display:block;font-size:34px;font-weight:900;color:var(--petroleo);line-height:1}
+.ent span{font-size:14px;color:var(--cinza);font-weight:600}
+.galeria{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:26px -20px 0;padding:0 20px 8px;scrollbar-width:none}
+.galeria::-webkit-scrollbar{display:none}
+.galeria figure{flex:none;width:58%;max-width:240px;margin:0;scroll-snap-align:start}
+.galeria img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block;box-shadow:0 8px 20px rgba(2,28,38,.12)}
+.galeria figcaption{font-size:12px;font-weight:700;color:var(--cinza);margin-top:6px}
+.dica{font-size:12px;color:var(--cinza);margin-top:4px}
+
+/* antes x durante */
+.comp{display:flex;flex-direction:column;gap:22px;margin-top:28px}
+.linha .rot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700;font-size:15px}
+.linha .mult{font-size:13px;font-weight:900;color:var(--petroleo-escuro);background:var(--ciano);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.barras{margin-top:8px;display:flex;flex-direction:column;gap:5px}
+.bar{display:flex;align-items:center;gap:10px;font-size:13px;color:#bcd0d6}
+.bar i{display:block;height:12px;border-radius:999px;background:rgba(255,255,255,.22);min-width:4px;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.bar.dur i{background:var(--ciano)}
+.bar.dur{color:#fff;font-weight:700}
+.bar em{font-style:normal;min-width:92px}
+
+/* site */
+.funil{margin-top:26px;display:flex;flex-direction:column;gap:10px}
+.etapa{border-radius:18px;padding:18px 20px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.etapa b{font-size:32px;font-weight:900;line-height:1}
+.etapa span{font-size:15px;font-weight:600;text-align:right}
+.e1{background:var(--petroleo)}
+.e2{background:#0A5A70;margin:0 4%}
+.e3{background:var(--ciano-texto);margin:0 8%}
+.e4{background:#2f8f9c;margin:0 12%}
+.e5{background:var(--manteiga);color:var(--petroleo-escuro);margin:0 16%}
+.custo{margin-top:22px;background:var(--manteiga);border-radius:18px;padding:18px 20px;font-weight:700}
+.custo b{font-size:26px;font-weight:900}
+
+/* aprendizados */
+.aprend{display:flex;flex-direction:column;gap:14px;margin-top:24px}
+.card{background:#fff;border:1px solid var(--borda);border-radius:18px;padding:20px}
+.card h3{font-size:18px;margin-bottom:6px}
+.card .tag{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:999px;margin-bottom:10px}
+.t-ok{background:#d9fbf9;color:#056b78}
+.t-at{background:#fff1cc;color:#8a5a00}
+.card p{color:#2c4652;font-size:15px}
+
+/* venda */
+.venda{background:#fff;border-left:6px solid var(--coral);border-radius:0 18px 18px 0;padding:20px 22px;margin-top:22px}
+.venda p+p{margin-top:10px}
+.pergunta{margin-top:18px;background:var(--petroleo-escuro);color:#fff;border-radius:18px;padding:20px 22px}
+.pergunta b{color:var(--manteiga)}
+
+/* próximos */
+.passos{counter-reset:p;display:flex;flex-direction:column;gap:12px;margin-top:24px;padding:0;list-style:none}
+.passos li{counter-increment:p;display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px}
+.passos li:before{content:counter(p);flex:none;width:34px;height:34px;border-radius:10px;background:var(--ciano);color:var(--petroleo-escuro);display:grid;place-items:center;font-weight:900}
+.passos b{display:block;color:#fff}
+.passos span{color:#bcd0d6;font-size:15px}
+
+.rodape{text-align:center;padding:40px 20px 50px;color:var(--cinza);font-size:13px}
+.rodape strong{display:block;font-size:18px;color:var(--petroleo);margin-bottom:6px}
+.fonte{font-size:12px;color:var(--cinza);margin-top:16px}
+.escuro .fonte{color:#8fa9b0}
+.top{display:flex;flex-direction:column;gap:14px;margin-top:24px}
+.post{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--borda);border-radius:18px;padding:12px;color:inherit;text-decoration:none}
+.post img{width:92px;aspect-ratio:9/16;object-fit:cover;border-radius:12px;flex:none}
+.post .pos{font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--ciano-texto)}
+.post b{display:block;font-size:26px;font-weight:900;color:var(--petroleo);line-height:1.1}
+.post p{font-size:14px;color:#2c4652}
+.post small{display:block;font-size:12px;color:var(--cinza);margin-top:4px}
+.resp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.resp div{border-radius:18px;padding:20px}
+.resp .a{background:#fff;border:1px solid var(--borda)}
+.resp .d{background:var(--petroleo);color:#fff}
+.resp b{display:block;font-size:clamp(38px,11vw,56px);font-weight:900;line-height:1}
+.resp .a b{color:var(--coral)}
+.resp .d b{color:var(--ciano)}
+.resp span{font-size:14px;font-weight:600}
+.recl{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.recl div{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:16px 18px;font-size:15px;color:#2c4652}
+.recl b{color:var(--texto)}
+.recl .st{display:inline-block;margin-top:8px;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
+.ok{background:#d9fbf9;color:#056b78}.pend{background:#fff1cc;color:#8a5a00}
+.rev{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.rev.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}.bar i{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="capa">
+  <div class="wrap">
+    <div class="topo"><span class="vc">VC</span> Studio Vitor Campos</div>
+    <span class="selo">Moranguinho Confeitaria · 05/11 a 04/12/2026</span>
+    <h1>O primeiro mês da <em>Moranguinho</em> com o Studio</h1>
+    <p class="lead">Paulla, este é o resumo do mês 1: o que foi feito, o que os números mostram e o que vem para o Natal.</p>
+    <div class="gigante rev">
+      <div class="n">28</div>
+      <p><b>publicações no Instagram</b> em 28 dias.</p>
+      <small>Nos 28 dias antes do contrato, foi 1. O perfil voltou a aparecer todo dia para quem já segue a Moranguinho.</small>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <span class="selo">O trabalho</span>
+    <h2>O que foi feito no mês</h2>
+    <p class="sub">Primeiro a casa em ordem (acessos, identidade e atendimento), depois o calendário: confra de fim de ano, café colonial e Natal.</p>
+    <div class="entregas rev">
+      <div class="ent"><b>28</b><span>publicações no Instagram: 15 reels e 13 posts</span></div>
+      <div class="ent"><b>1</b><span>manual de identidade com cores, fontes e modelos de peça</span></div>
+      <div class="ent"><b>3</b><span>campanhas: confra de fim de ano, café colonial e Natal</span></div>
+      <div class="ent"><b>2</b><span>redes com atendimento automático: Messenger e Instagram</span></div>
+    </div>
+    <div class="galeria rev" aria-label="Algumas peças do mês">
+      <figure><img src="img/g1.jpg" alt="Comunicado da reforma da loja de Ceilândia" loading="lazy"><figcaption>09/11 · Comunicado Ceilândia</figcaption></figure>
+      <figure><img src="img/g2.jpg" alt="Campanha de confra: torta holandesa" loading="lazy"><figcaption>Confra · Torta holandesa</figcaption></figure>
+      <figure><img src="img/g3.jpg" alt="Campanha de confra: sobremesa" loading="lazy"><figcaption>Confra · Sobremesa</figcaption></figure>
+      <figure><img src="img/g4.jpg" alt="Natal: encomendas abertas" loading="lazy"><figcaption>02/12 · Encomendas de Natal</figcaption></figure>
+      <figure><img src="img/g5.jpg" alt="Guirlanda natalina" loading="lazy"><figcaption>03/12 · Guirlanda</figcaption></figure>
+      <figure><img src="img/g6.jpg" alt="Carrossel do café colonial: você recebeu uma foto" loading="lazy"><figcaption>04/12 · Café colonial</figcaption></figure>
+      <figure><img src="img/g7.jpg" alt="Carrossel das sobremesas de Natal" loading="lazy"><figcaption>Sobremesas de Natal</figcaption></figure>
+    </div>
+    <p class="dica">Arraste para o lado →</p>
+  </div>
+</section>
+
+<section class="escuro">
+  <div class="wrap">
+    <span class="selo">Antes × depois</span>
+    <h2>Os 28 dias antes do contrato e os 28 dias com o Studio</h2>
+    <p class="sub">A barra clara é de 08/10 a 04/11; a azul, de 07/11 a 04/12.</p>
+    <div class="comp">
+      <div class="linha rev"><div class="rot">Publicações no Instagram <span class="mult">28×</span></div>
+        <div class="barras"><div class="bar"><i data-w="1" data-max="28"></i><em>1</em></div><div class="bar dur"><i data-w="28" data-max="28"></i><em>28</em></div></div></div>
+      <div class="linha rev"><div class="rot">Pessoas que interagiram* <span class="mult">2,1×</span></div>
+        <div class="barras"><div class="bar"><i data-w="839" data-max="1795"></i><em>839</em></div><div class="bar dur"><i data-w="1795" data-max="1795"></i><em>1.795</em></div></div></div>
+      <div class="linha rev"><div class="rot">Alcance somado dos dias <span class="mult">+10%</span></div>
+        <div class="barras"><div class="bar"><i data-w="73573" data-max="81283"></i><em>73.573</em></div><div class="bar dur"><i data-w="81283" data-max="81283"></i><em>81.283</em></div></div></div>
+      <div class="linha rev"><div class="rot">Novos seguidores (saldo) <span class="mult">estável</span></div>
+        <div class="barras"><div class="bar"><i data-w="395" data-max="395"></i><em>+395</em></div><div class="bar dur"><i data-w="363" data-max="395"></i><em>+363</em></div></div></div>
+      <div class="linha rev"><div class="rot">Toques no link da bio <span class="mult">igual</span></div>
+        <div class="barras"><div class="bar"><i data-w="1283" data-max="1300"></i><em>1.283</em></div><div class="bar dur"><i data-w="1300" data-max="1300"></i><em>1.300</em></div></div></div>
+    </div>
+    <p class="fonte">Fonte: Instagram da Moranguinho (dados da Meta), sem anúncios. *Sem contar os dois dias do vídeo viral do collab de 21/10, que sozinho teve mais de 17 mil interações: um ponto fora da curva que não se repete todo mês.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="selo">Atendimento</span>
+    <h2>Quem chama a Moranguinho agora recebe resposta</h2>
+    <p class="sub">No mês zero, 2 em cada 3 mensagens no direct do Instagram ficavam sem resposta. Este era o primeiro ponto a resolver.</p>
+    <div class="resp rev">
+      <div class="a"><b>33,7%</b><span>das conversas respondidas antes do Studio</span></div>
+      <div class="d"><b>78,4%</b><span>das conversas respondidas neste mês</span></div>
+    </div>
+    <div class="entregas rev">
+      <div class="ent"><b>85</b><span>conversas iniciadas no direct do Instagram</span></div>
+      <div class="ent"><b>26 min</b><span>tempo médio até a primeira resposta</span></div>
+      <div class="ent"><b>100%</b><span>das mensagens do Facebook respondidas</span></div>
+      <div class="ent"><b>2,3×</b><span>mais conversas respondidas que no mês zero</span></div>
+    </div>
+    <p class="fonte">Fonte: Meta Business Suite, Insights de mensagens (07/11 a 04/12/2026 × 28 dias anteriores). Meta para dezembro: acima de 95%.</p>
+
+    <h3 style="font-size:22px;margin-top:40px">Reclamações</h3>
+    <p class="sub" style="margin-top:8px">Toda reclamação que chega no Instagram é registrada e repassada a você. A resposta sai em nome da Moranguinho; o que envolve a cozinha ou a equipe espera o seu ok.</p>
+    <div class="recl rev">
+      <div><b>Antes do Studio (out/2026) · comentário</b><br>Qualidade da torta e salgados com excesso de gordura (encomenda de 15/10, Samambaia).<br><span class="st pend">Resposta pronta, aguarda seu ok</span></div>
+      <div><b>07/11 · direct</b><br>Chantilly com gosto estranho e loja de Ceilândia encontrada fechada.<br><span class="st pend">Ceilândia respondida · chantilly aguarda seu ok</span></div>
+      <div><b>Dez/2026 · direct</b><br>Moscas sobre os pães do café colonial e atendimento com deboche no balcão.<br><span class="st ok">Respondida no mesmo dia · apurar com a equipe</span></div>
+    </div>
+    <p class="fonte">Nenhuma reclamação nos comentários públicos durante o mês. A do café colonial pede atenção na loja: higiene da mesa (proteção dos pães) e conversa com a equipe do balcão.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="selo">Os campeões</span>
+    <h2>Os 3 posts que mais alcançaram</h2>
+    <p class="sub">Os três são reels de desejo e humor, com o doce em close. É o formato que a gente vai repetir.</p>
+    <div class="top">
+      <a class="post rev" href="https://www.instagram.com/reel/Dfkkk6VgFhG/" target="_blank" rel="noopener"><img src="img/t1.jpg" alt="Reel do Bolo Nuvem" loading="lazy"><div><span class="pos">1º · 10/11 · Reel</span><b>11.915 pessoas</b><p>"Alface não cura tudo. Bolo Nuvem cura."</p><small>397 curtidas · 238 envios · 34 salvamentos</small></div></a>
+      <a class="post rev" href="https://www.instagram.com/reel/DgNRSoyyEhU/" target="_blank" rel="noopener"><img src="img/t2.jpg" alt="Reel do Bolo Nuvem" loading="lazy"><div><span class="pos">2º · 26/11 · Reel</span><b>6.949 pessoas</b><p>"Tem gente que só fala de amor. A gente só fala de bolo nuvem."</p><small>157 curtidas · 44 envios · 7 salvamentos</small></div></a>
+      <a class="post rev" href="https://www.instagram.com/reel/Dfp5EK1yUfs/" target="_blank" rel="noopener"><img src="img/t3.jpg" alt="Reel de colherada" loading="lazy"><div><span class="pos">3º · 12/11 · Reel</span><b>3.660 pessoas</b><p>"Atenção: este vídeo pode causar vontade imediata de colher."</p><small>70 curtidas · 25 envios</small></div></a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="selo">O que aprendemos</span>
+    <h2>O que o mês nos ensinou</h2>
+    <div class="aprend">
+      <div class="card rev"><span class="tag t-ok">Funcionou</span><h3>Reel alcança o dobro do post</h3><p>Os 15 reels alcançaram, em média, 2.388 pessoas cada; os 13 posts de foto, 1.147. O Bolo Nuvem apareceu duas vezes no topo: é o produto-vitrine da Moranguinho.</p></div>
+      <div class="card rev"><span class="tag t-ok">Funcionou</span><h3>Pergunta de preço agora tem resposta</h3><p>No mês zero, havia 8 comentários sem resposta, um deles "Valor?" com 11 pessoas perguntando. Neste mês, todas as perguntas de preço nos comentários foram respondidas.</p></div>
+      <div class="card rev"><span class="tag t-at">Ajustar</span><h3>Aviso de horário alcança pouco</h3><p>Os reels que só avisavam o café colonial ficaram entre 305 e 534 pessoas, os menores do mês. O café colonial vai entrar mostrando a mesa e o doce, e o horário fica na legenda e nos stories.</p></div>
+      <div class="card rev"><span class="tag t-at">Ajustar</span><h3>O Facebook ainda está parado</h3><p>O alcance no Facebook caiu 32% (de 42 mil para 29 mil) e o número de seguidores ficou igual. No Natal, vale levar as mesmas peças para lá com o link de encomenda.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="escuro">
+  <div class="wrap">
+    <span class="selo">Próximos passos</span>
+    <h2>Dezembro é o mês mais doce do ano</h2>
+    <ol class="passos">
+      <li><div><b>Natal em reel</b><span>Guirlanda, Charlotte e as sobremesas de Natal também em vídeo, com o doce em close, que é o formato que mais alcança.</span></div></li>
+      <li><div><b>Prazo de encomenda bem claro</b><span>Data-limite para encomendar e retirada nas duas lojas, repetida nos posts, nos stories e nas respostas automáticas.</span></div></li>
+      <li><div><b>Mais Bolo Nuvem</b><span>O campeão do mês ganha uma versão de Natal e volta ao feed.</span></div></li>
+      <li><div><b>Fechar as reclamações abertas</b><span>Com o seu ok, enviamos as respostas do chantilly e da encomenda de outubro, e damos o retorno prometido ao cliente do café colonial.</span></div></li>
+      <li><div><b>Reabertura de Ceilândia</b><span>Ainda há quem pergunte nos comentários. Assim que houver data, sai um post e todas as respostas são atualizadas.</span></div></li>
+      <li><div><b>Facebook com as mesmas peças</b><span>Cada post de Natal também na página do Facebook, para alcançar quem compra para a família.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<footer class="rodape">
+  <strong>O básico bem feito funciona.</strong>
+  Studio Vitor Campos · relatório gerado em 05/12/2026 com dados da Meta (08/10 a 04/12/2026).
+</footer>
+
+<script>
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('on');
+  e.target.querySelectorAll('.bar i').forEach(i => {
+    i.style.width = Math.max(1.5, +i.dataset.w / +i.dataset.max * 72) + '%';
+  });
+  io.unobserve(e.target);
+}), {threshold: .25});
+document.querySelectorAll('.rev').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
