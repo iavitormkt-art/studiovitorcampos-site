@@ -58,6 +58,10 @@
   .pontos b.on{width:20px;background:var(--ouro)}
   .dica{text-align:center;font-size:.75rem;color:#ffd9d2;opacity:.85;margin-top:8px}
 
+  .parcela{display:flex;align-items:center;gap:12px;margin-top:22px;padding:12px 16px;border-radius:14px;
+    background:rgba(243,199,107,.12);border:1px solid rgba(243,199,107,.45);font-size:.9rem;line-height:1.4;color:#fff3e6}
+  .parcela svg{flex:0 0 26px;width:26px;height:26px}
+  .parcela strong{color:var(--ouro);font-weight:700}
   /* botões */
   .links{display:grid;gap:12px;margin-top:26px}
   .bt{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--cacau);background:var(--creme);
@@ -138,6 +142,11 @@
     <div class="pontos" id="pontos"></div>
     <div class="dica">Arraste para o lado · toque para ampliar</div>
   </section>
+
+  <div class="parcela">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#f3c76b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6.5 15h4"/></svg>
+    <span><strong>Parcele em até 3x no cartão</strong><br>nas compras acima de R$ 150</span>
+  </div>
 
   <nav class="links">
     <a class="bt" href="https://wa.me/5561996093700" target="_blank" rel="noopener">
