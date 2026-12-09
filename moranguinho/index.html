@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moranguinho Confeitaria · Cardápio de Natal 2026</title>
+<meta name="description" content="Cardápio de Natal 2026 da Moranguinho Confeitaria. Encomendas pelo WhatsApp, retirada em Samambaia.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#5a1210">
+<meta property="og:title" content="Cardápio de Natal 2026 · Moranguinho Confeitaria">
+<meta property="og:description" content="Confira as delícias da ceia e encomende pelo WhatsApp.">
+<meta property="og:image" content="https://studiovitorcampos.com.br/moranguinho/img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/natal-1.webp">
+<style>
+  :root{
+    --vinho:#5a1210; --morango:#BD2B18; --cacau:#3F2524; --creme:#FFF8F3;
+    --rosa:#FCBFBF; --chantilly:#FED7D2; --pinheiro:#0f4d2c; --ouro:#f3c76b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{min-height:100svh;font-family:Montserrat,system-ui,sans-serif;color:var(--creme);background:#3a0d0b;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;
+    background:
+      radial-gradient(120% 60% at 50% -10%, rgba(255,214,150,.22), transparent 60%),
+      radial-gradient(90% 50% at 50% 110%, rgba(15,77,44,.55), transparent 70%),
+      linear-gradient(180deg,#7a1814 0%, var(--vinho) 45%, #3a0d0b 100%)}
+  /* neve */
+  .neve{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .neve i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.75;animation:cai linear infinite}
+  @keyframes cai{to{transform:translate3d(var(--dx),110vh,0)}}
+  @media (prefers-reduced-motion:reduce){.neve{display:none}.luzes span{animation:none!important}}
+
+  /* varal de luzes */
+  .luzes{position:relative;z-index:1;height:46px;overflow:hidden}
+  .luzes svg{position:absolute;inset:0;width:100%;height:46px}
+  .luzes span{position:absolute;width:9px;height:13px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+    animation:pisca 2.4s ease-in-out infinite}
+  @keyframes pisca{0%,100%{opacity:1;filter:brightness(1.15)}50%{opacity:.45;filter:brightness(.8)}}
+
+  main{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:4px 18px 40px}
+  header{text-align:center;padding:6px 0 18px}
+  .sobre{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--chantilly);opacity:.9}
+  h1{font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(2.1rem,9.5vw,2.8rem);line-height:1.02;margin:10px 0 8px}
+  h1 em{display:block;font-style:italic;font-weight:500;color:var(--ouro)}
+  .chamada{font-size:.95rem;line-height:1.5;color:#ffe9e4;max-width:30ch;margin:0 auto}
+
+  /* carrossel */
+  .carrossel{position:relative;margin:4px -18px 0}
+  .trilho{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 18px 4px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .trilho::-webkit-scrollbar{display:none}
+  .trilho button{flex:0 0 86%;scroll-snap-align:center;border:0;padding:0;background:none;cursor:zoom-in;
+    border-radius:16px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.4);aspect-ratio:4/5}
+  .trilho img{width:100%;height:100%;object-fit:cover;display:block}
+  .pontos{display:flex;justify-content:center;gap:7px;margin-top:12px}
+  .pontos b{width:7px;height:7px;border-radius:9px;background:rgba(255,255,255,.35);transition:.25s}
+  .pontos b.on{width:20px;background:var(--ouro)}
+  .dica{text-align:center;font-size:.75rem;color:#ffd9d2;opacity:.85;margin-top:8px}
+
+  /* botões */
+  .links{display:grid;gap:12px;margin-top:26px}
+  .bt{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--cacau);background:var(--creme);
+    border-radius:16px;padding:15px 18px;font-weight:600;font-size:1rem;box-shadow:0 6px 18px rgba(0,0,0,.22);
+    transition:transform .15s}
+  .bt:active{transform:scale(.98)}
+  .bt small{display:block;font-weight:500;font-size:.78rem;color:#7b5a57;margin-top:2px}
+  .bt .ic{flex:0 0 40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--chantilly)}
+  .bt .ic svg{width:22px;height:22px}
+  .bt.destaque{background:linear-gradient(135deg,#1f8f4a,#0f6a34);color:#fff}
+  .bt.destaque small{color:#d9f6e3}
+  .bt.destaque .ic{background:rgba(255,255,255,.18)}
+  .bt .seta{margin-left:auto;opacity:.5;font-size:1.2rem}
+
+  .info{margin-top:26px;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:16px 18px;
+    background:rgba(0,0,0,.16);font-size:.86rem;line-height:1.6}
+  .info h2{font-family:"Playfair Display",serif;font-style:italic;font-weight:500;font-size:1.2rem;color:var(--ouro);margin-bottom:6px}
+  .info ul{list-style:none}
+  .info li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed rgba(255,255,255,.14);padding:4px 0}
+  .info li:last-child{border:0}
+  .info p{margin-top:10px;color:#ffe2dc}
+
+  footer{text-align:center;margin-top:34px}
+  footer img{width:min(250px,64vw);height:auto;display:block;margin:0 auto}
+  footer p{font-family:"Playfair Display",serif;font-style:italic;font-size:1rem;color:var(--chantilly);margin-top:10px}
+  footer .desde{font-family:Montserrat,sans-serif;font-style:normal;font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;opacity:.7;margin-top:6px}
+
+  /* tela cheia */
+  .tela{position:fixed;inset:0;z-index:10;background:rgba(20,5,4,.96);display:none;flex-direction:column}
+  .tela.on{display:flex}
+  .tela .trilho{flex:1;align-items:center;padding:0;gap:0}
+  .tela .fig{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;height:100%;padding:12px}
+  .tela .fig img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:10px}
+  .fechar{position:absolute;top:max(12px,env(safe-area-inset-top));right:14px;z-index:2;width:44px;height:44px;border-radius:50%;
+    border:0;background:rgba(255,255,255,.15);color:#fff;font-size:1.5rem;cursor:pointer}
+  .tela .cont{position:absolute;top:max(22px,env(safe-area-inset-top));left:18px;font-size:.85rem;opacity:.8}
+</style>
+</head>
+<body>
+<div class="neve" aria-hidden="true"></div>
+<div class="luzes" aria-hidden="true"></div>
+
+<main>
+  <header>
+    <div class="sobre">Moranguinho Confeitaria</div>
+    <h1>Cardápio <em>de Natal 2026</em></h1>
+    <p class="chamada">As delícias que deixam a sua ceia com cara de casa de vó. Toque para ver cada página.</p>
+  </header>
+
+  <section class="carrossel" aria-label="Páginas do cardápio de Natal">
+    <div class="trilho" id="trilho"></div>
+    <div class="pontos" id="pontos"></div>
+    <div class="dica">Arraste para o lado · toque para ampliar</div>
+  </section>
+
+  <nav class="links">
+    <a class="bt destaque" href="https://wa.me/5561996093700?text=Ol%C3%A1!%20Vi%20o%20Card%C3%A1pio%20de%20Natal%20e%20quero%20fazer%20uma%20encomenda%20%F0%9F%8E%84" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></span>
+      <span>Encomendar pelo WhatsApp<small>Samambaia · (61) 99609-3700</small></span><span class="seta">›</span>
+    </a>
+    <a class="bt" href="https://wa.me/5561985003556" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="#BD2B18"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg></span>
+      <span>WhatsApp Ceilândia<small>(61) 98500-3556</small></span><span class="seta">›</span>
+    </a>
+    <a class="bt" href="https://drive.google.com/file/d/1gSG3ANlPtWUjWMOO8eU_sMgPKb1SEaeE/view?usp=drive_link" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#BD2B18" stroke-width="2" stroke-linecap="round"><path d="M4 21h16M6 21v-7h12v7M5 14c0-2 2-3 3-3h8c1 0 3 1 3 3M12 11V7M10 5c0-1 1-2 2-3 1 1 2 2 2 3a2 2 0 0 1-4 0Z"/></svg></span>
+      <span>Cardápio de Encomendas<small>Bolos e tortas o ano todo</small></span><span class="seta">›</span>
+    </a>
+    <a class="bt" href="https://drive.google.com/file/d/1JJfNr1cKcm880T0LZau0YhHlzTMlOKvL/view?usp=drive_link" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#BD2B18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1 11H5L4 9ZM8 9V7a4 4 0 0 1 8 0v2"/></svg></span>
+      <span>Cardápio da Loja<small>O que tem na vitrine</small></span><span class="seta">›</span>
+    </a>
+  </nav>
+
+  <section class="info">
+    <h2>Horários de fim de ano</h2>
+    <ul>
+      <li><span>24/12</span><span>até 16h30</span></li>
+      <li><span>25/12</span><span>fechado</span></li>
+      <li><span>31/12</span><span>até 16h30</span></li>
+      <li><span>01/01</span><span>fechado</span></li>
+    </ul>
+    <p>📍 Retirada em Samambaia Norte, QS 410 · aceitamos Pix</p>
+  </section>
+
+  <footer>
+    <img src="img/logo-branco.webp" alt="Moranguinho Confeitaria" width="620" height="247">
+    <p>O momento mais gostoso do dia.</p>
+    <div class="desde">Desde 1986</div>
+  </footer>
+</main>
+
+<div class="tela" id="tela" role="dialog" aria-modal="true" aria-label="Cardápio ampliado">
+  <span class="cont" id="cont"></span>
+  <button class="fechar" id="fechar" aria-label="Fechar">×</button>
+  <div class="trilho" id="trilhoTela"></div>
+</div>
+
+<script>
+  const N = 8, trilho = document.getElementById('trilho'), pontos = document.getElementById('pontos');
+  const tela = document.getElementById('tela'), tt = document.getElementById('trilhoTela'), cont = document.getElementById('cont');
+  for (let i = 1; i <= N; i++) {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', 'Ampliar página ' + i);
+    b.innerHTML = `<img src="img/natal-${i}.webp" alt="Cardápio de Natal, página ${i}" width="1080" height="1350" ${i > 2 ? 'loading="lazy"' : ''}>`;
+    b.onclick = () => abrir(i - 1);
+    trilho.appendChild(b);
+    pontos.appendChild(document.createElement('b'));
+    const f = document.createElement('div'); f.className = 'fig';
+    f.innerHTML = `<img src="img/natal-${i}.webp" alt="Página ${i}" loading="lazy">`;
+    tt.appendChild(f);
+  }
+  const ativo = (el, alvo) => Math.round(el.scrollLeft / (alvo.offsetWidth + (el === trilho ? 12 : 0)));
+  const marcar = () => { const k = ativo(trilho, trilho.children[0]); [...pontos.children].forEach((p, j) => p.classList.toggle('on', j === k)); };
+  trilho.addEventListener('scroll', marcar, { passive: true }); marcar();
+  const contar = () => cont.textContent = (ativo(tt, tt.children[0]) + 1) + ' / ' + N;
+  tt.addEventListener('scroll', contar, { passive: true });
+  function abrir(i) {
+    tela.classList.add('on'); document.body.style.overflow = 'hidden';
+    tt.scrollLeft = i * tt.clientWidth; contar();
+    history.pushState({ tela: 1 }, '');
+  }
+  function fechar() { tela.classList.remove('on'); document.body.style.overflow = ''; }
+  document.getElementById('fechar').onclick = () => history.back();
+  addEventListener('popstate', fechar);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && tela.classList.contains('on')) history.back(); });
+
+  // luzes
+  const luzes = document.querySelector('.luzes'), w = innerWidth, cores = ['#ff4d4d', '#f3c76b', '#4cd37c', '#ffffff', '#ff8fb1'];
+  let d = 'M0 6 ', q = Math.ceil(w / 60);
+  for (let i = 0; i < q; i++) d += `Q${i * 60 + 30} 30 ${(i + 1) * 60} 6 `;
+  luzes.innerHTML = `<svg viewBox="0 0 ${w} 46" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#2b1210" stroke-width="2"/></svg>`;
+  for (let i = 0; i < q * 2; i++) {
+    const x = i * 30 + 15, t = (x % 60) / 60, y = 6 + 24 * 4 * t * (1 - t) * 0.5 + 4;
+    const s = document.createElement('span');
+    const c = cores[i % cores.length];
+    s.style.cssText = `left:${x - 4}px;top:${y}px;background:${c};box-shadow:0 0 10px 2px ${c}99;animation-delay:${(i % 5) * .45}s`;
+    luzes.appendChild(s);
+  }
+  // neve
+  const neve = document.querySelector('.neve');
+  for (let i = 0; i < 38; i++) {
+    const f = document.createElement('i'), s = 2 + Math.random() * 4;
+    f.style.cssText = `left:${Math.random() * 100}%;width:${s}px;height:${s}px;opacity:${.35 + Math.random() * .5};--dx:${(Math.random() * 60 - 30)}px;animation-duration:${8 + Math.random() * 10}s;animation-delay:-${Math.random() * 18}s`;
+    neve.appendChild(f);
+  }
+</script>
+</body>
+</html>
