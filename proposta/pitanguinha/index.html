@@ -125,6 +125,21 @@
   .resultados .nums div { background:rgba(2,28,38,.72); backdrop-filter:blur(3px); }
   .resultados .fonte { color:#B9CDD3; }
   @media (min-width:720px) { .resultados .mosaico { grid-template-columns:repeat(6,1fr); } }
+  .selo-capa { display:inline-block; background:var(--laranja); color:#fff; font-weight:800; font-size:15px; padding:10px 18px; border-radius:99px; margin:0 0 22px; }
+  .trafego { background:linear-gradient(160deg,#021C26 0%,#003346 60%,#3a2a24 100%); color:#fff; border-top:6px solid var(--laranja); }
+  .trafego .rotulo { color:var(--laranja); }
+  .trafego .itens .n { color:var(--laranja); } .trafego .itens span { color:#B9CDD3; }
+  .brinde { background:var(--laranja); color:#fff; border-radius:20px; padding:20px 22px; margin:6px 0 22px; box-shadow:0 14px 34px rgba(255,106,61,.35); }
+  .brinde b { display:block; font-size:24px; font-weight:900; line-height:1.15; }
+  .brinde span { display:block; font-size:15px; font-weight:600; margin-top:6px; }
+  .funil { display:grid; gap:8px; margin:0 0 26px; }
+  .funil div { background:rgba(255,255,255,.07); border:2px solid rgba(255,106,61,.45); border-radius:14px; padding:12px 14px; }
+  .funil b { display:block; font-size:17px; font-weight:900; color:#fff; } .funil span { font-size:14px; color:#B9CDD3; font-weight:500; }
+  .funil i { font-style:normal; text-align:center; color:var(--laranja); font-weight:900; font-size:20px; line-height:1; transform:rotate(90deg); }
+  .plano.tr { border:3px solid var(--laranja); box-shadow:0 18px 44px rgba(255,106,61,.35); }
+  .plano.tr .preco { color:var(--laranja); }
+  .botao.cheio.lj { background:var(--laranja); border-color:var(--laranja); color:#fff; }
+  @media (min-width:720px) { .funil { grid-template-columns:1fr auto 1fr auto 1fr; align-items:center; } .funil i { transform:none; } }
 
 </style>
 </head>
@@ -136,6 +151,7 @@
   <p class="handle">@confeitariapitanguinha</p>
   <div class="linha"></div>
   <p class="sub">Uma agência cuidando de tudo: vídeos com trends, calendário de posts no padrão da marca, cardápio digital na bio, respostas rápidas, relatório todo mês e, se quiser, gestão de tráfego pago.</p>
+  <p class="selo-capa">🎁 1º mês de gestão de tráfego grátis</p>
   <p class="assina">Vitor Campos · Gestão e direção criativa · Dezembro de 2026</p>
 </header>
 
@@ -176,10 +192,12 @@
   </div>
 </section>
 
-<section class="bloco escuro">
+<section class="bloco trafego" id="trafego">
   <div class="miolo">
-    <p class="rotulo">Opcional: gestão de tráfego</p>
-    <h2>Anúncios que levam mais gente a encomendar</h2>
+    <p class="rotulo">Gestão de tráfego · 1º mês grátis</p>
+    <h2>Anúncios que levam <span class="co">mais gente a encomendar</span></h2>
+    <div class="brinde"><b>🎁 1º mês de gestão grátis</b><span>Os anúncios rodam desde o primeiro mês e você vê o resultado no relatório antes de pagar qualquer valor pela gestão.</span></div>
+    <div class="funil"><div><b>Anúncio</b><span>no Instagram e no Facebook, para quem está perto</span></div><i>→</i><div><b>Cardápio e site</b><span>a pessoa vê os produtos e os preços</span></div><i>→</i><div><b>WhatsApp</b><span>a encomenda chega direto para vocês</span></div></div>
     <ol class="itens">
       <li><span class="n">1</span><div><b>Estratégia por objetivo</b><span>Encomendas pelo WhatsApp, visitas ao site e pedidos no iFood, com alcance local na região das lojas.</span></div></li>
       <li><span class="n">2</span><div><b>Campanhas para as datas fortes</b><span>Páscoa, Natal, Dia das Mães, aniversários e kits festa, alinhadas ao cardápio digital temático de cada campanha.</span></div></li>
@@ -233,8 +251,8 @@
     <h2>Duas opções, as duas com o pacote completo</h2>
     <div class="assin"><b>Assinatura mensal no cartão</b><span>No Essencial+, cobramos só a mensalidade de cada mês e <b style="display:inline;font-size:15px">não ocupa o limite do cartão</b>. Contrato de 6 meses, com implantação grátis.</span></div>
     <div class="planos">
-      <div class="plano rec">
-        <span class="selo">Pacote completo</span>
+      <div class="plano">
+        <span class="selo" style="background:var(--teal)">Pacote completo</span>
         <h3>Essencial+</h3>
         <p class="preco">R$ 1.197<small>/mês</small></p>
         <p class="impl">Implantação R$ 497: <b>grátis no contrato de 6 meses</b></p>
@@ -250,8 +268,8 @@
         </ul>
         <a class="botao cheio" href="/contratar/?plano=essencial-mais&prazo=6">Contratar o Essencial+ por 6 meses</a>
       </div>
-      <div class="plano">
-        <span class="selo" style="background:var(--teal)">Com tráfego pago</span>
+      <div class="plano rec tr">
+        <span class="selo">Recomendado · 1º mês de gestão grátis</span>
         <h3>Essencial+ com Gestão de Tráfego</h3>
         <p class="preco">R$ 1.847<small>/mês</small></p>
         <p class="impl"><b>1º mês de gestão grátis</b> (R$ 1.197 no 1º mês); gestão de R$ 650 por mês a partir do 2º. Implantação grátis no contrato de 6 meses.</p>
@@ -278,6 +296,7 @@
 <section class="bloco escuro2 final">
   <div class="miolo">
     <h2>Contratar leva poucos minutos.<br><span class="cy">Sem reunião, sem ligação.</span></h2>
+    <a class="botao cheio lj" href="https://wa.me/5561992163078?text=Ol%C3%A1%20Vitor%2C%20quero%20o%20Essencial%2B%20com%20Gest%C3%A3o%20de%20Tr%C3%A1fego%20da%20Pitanguinha%20%281%C2%BA%20m%C3%AAs%20de%20gest%C3%A3o%20gr%C3%A1tis%29." target="_blank" rel="noopener">Quero com tráfego (1º mês de gestão grátis)</a>
     <a class="botao cheio" href="/contratar/?plano=essencial-mais&prazo=6">Contratar o Essencial+</a>
     <a class="botao" href="https://wa.me/5561992163078?text=Ol%C3%A1%20Vitor%2C%20vi%20a%20proposta%20da%20Pitanguinha%20e%20tenho%20uma%20d%C3%BAvida." target="_blank" rel="noopener">Tirar uma dúvida no WhatsApp</a>
     <p class="bordao">O básico bem feito <span class="cy">funciona.</span></p>
