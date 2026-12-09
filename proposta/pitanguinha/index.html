@@ -107,7 +107,9 @@
   .nums { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:18px 0; }
   .nums div { background:rgba(255,255,255,.07); border:2px solid rgba(0,255,249,.3); border-radius:16px; padding:14px; }
   .nums b { display:block; font-family:Anton,sans-serif; font-size:34px; color:var(--cian); font-weight:400; line-height:1; }
-  .nums span { font-size:13px; color:var(--claro); font-weight:600; }
+  .nums span { font-size:13px; color:var(--claro); font-weight:600; overflow-wrap:anywhere; }
+  .nums div { min-width:0; }
+  html, body { overflow-x:hidden; }
   .discreto { font-size:14px; color:var(--cinza); margin-top:18px; text-align:center; }
   .total { background:var(--branco); border:2px solid var(--verde); border-radius:16px; padding:14px 16px; font-size:15px; margin-top:16px; }
 
@@ -133,7 +135,7 @@
       <div><b>24,5 mil</b><span>seguidores: audiência de peso</span></div>
       <div><b>~1</b><span>comentário por post: pouca conversa</span></div>
       <div><b>~1</b><span>post por semana: ritmo baixo</span></div>
-      <div><b>1</b><span>link na bio: pitanguinhaconfeitaria.com.br</span></div>
+      <div><b>1</b><span>link na bio: o site pitanguinha&shy;confeitaria.com.br</span></div>
     </div>
     <div class="ponte" style="margin-top:26px">
       <div class="l"><div class="a">Para 24,5 mil seguidores, cerca de 1 comentário por post: o público existe, mas não conversa</div><div class="b">Conteúdo pensado para gerar conversa, com "Comente e receba no direct" e respostas rápidas</div></div>
