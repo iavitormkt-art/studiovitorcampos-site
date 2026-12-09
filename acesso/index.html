@@ -34,7 +34,7 @@ p{margin:0}
 .lead{font-size:18px;opacity:.92}
 .selo{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ciano)}
 .topo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
-.vc{width:34px;height:34px;border-radius:9px;background:var(--ciano);color:var(--petroleo-escuro);display:grid;place-items:center;font-weight:900;font-size:15px}
+.vc{width:34px;height:34px;flex:none;display:block}
 
 /* avisos */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
@@ -99,7 +99,7 @@ footer{padding:28px 20px;text-align:center;font-size:14px;color:var(--cinza)}
 
 <section class="mais-escuro">
   <div class="wrap">
-    <div class="topo"><span class="vc">VC</span> Studio Vitor Campos</div>
+    <div class="topo"><svg class="vc" viewBox="0 0 100 100" aria-label="Studio Vitor Campos" role="img"><defs><mask id="vcm"><circle cx="50" cy="51" r="44" fill="#fff"/><g fill="none" stroke="#000" stroke-width="3.5" stroke-linejoin="miter" stroke-miterlimit="20"><path d="M8.22 29.12 L31.73 87.06 L75.21 7.93"/><circle cx="71.53" cy="54.09" r="29"/></g></mask></defs><circle cx="50" cy="51" r="44" fill="#00fff9" mask="url(#vcm)"/></svg> Studio Vitor Campos</div>
     <span class="selo">Passo a passo · uns 10 minutos</span>
     <h1>Como dar acesso ao Studio no seu Instagram e Facebook</h1>
     <p class="lead">Você adiciona o Studio como <b>parceiro</b> no seu portfólio empresarial da Meta. Assim a gente cuida das publicações e dos anúncios <b>sem você precisar passar nenhuma senha</b>, e você pode tirar o acesso quando quiser.</p>

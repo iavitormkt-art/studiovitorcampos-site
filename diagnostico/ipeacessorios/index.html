@@ -54,7 +54,7 @@
 
   /* topo */
   .topo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 40px; color: var(--branco); }
-  .topo .vc { width: 34px; height: 34px; border-radius: 9px; background: var(--ciano); color: var(--petroleo-escuro); display: grid; place-items: center; font-weight: 900; font-size: 15px; letter-spacing: 0; }
+  .topo .vc { width: 34px; height: 34px; flex: none; display: block; }
   .nota-geral { display: flex; align-items: center; gap: 22px; margin: 34px 0 30px; }
   .anel { --p: 45; width: 128px; height: 128px; flex: none; border-radius: 50%; display: grid; place-items: center;
     background: conic-gradient(var(--ciano) calc(var(--p) * 1%), rgba(255,255,255,.12) 0); }
@@ -132,7 +132,7 @@
 <!-- 1. Abertura -->
 <section class="mais-escuro">
   <div class="wrap">
-    <div class="topo"><span class="vc">VC</span> Studio Vitor Campos</div>
+    <div class="topo"><svg class="vc" viewBox="0 0 100 100" aria-label="Studio Vitor Campos" role="img"><defs><mask id="vcm"><circle cx="50" cy="51" r="44" fill="#fff"/><g fill="none" stroke="#000" stroke-width="3.5" stroke-linejoin="miter" stroke-miterlimit="20"><path d="M8.22 29.12 L31.73 87.06 L75.21 7.93"/><circle cx="71.53" cy="54.09" r="29"/></g></mask></defs><circle cx="50" cy="51" r="44" fill="#00fff9" mask="url(#vcm)"/></svg> Studio Vitor Campos</div>
     <div class="tag">Diagnóstico gratuito · <span class="num">06/11/2026</span></div>
     <h1>Ipê Acessórios</h1>
     <p class="lead" style="margin-top:14px">Como o seu Instagram aparece hoje para quem ainda não é cliente, com foco no que você pediu: <b class="ciano">alcance</b>, <b class="ciano">vendas pelo perfil</b> e <b class="ciano">posicionamento de marca</b>.</p>

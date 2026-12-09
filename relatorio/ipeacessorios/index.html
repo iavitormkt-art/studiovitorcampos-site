@@ -34,7 +34,7 @@ h2{font-size:clamp(26px,6.4vw,36px);margin:10px 0 14px}
 .capa{background:var(--petroleo-escuro);color:#fff;padding:34px 0 60px;position:relative;overflow:hidden}
 .capa:after{content:"";position:absolute;right:-120px;top:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(0,255,249,.18),transparent 70%)}
 .topo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:46px}
-.vc{width:32px;height:32px;border-radius:9px;background:var(--ciano);color:var(--petroleo-escuro);display:grid;place-items:center;font-weight:900;font-size:14px}
+.vc{width:34px;height:34px;flex:none;display:block}
 .capa .selo{color:var(--ciano)}
 .capa h1{font-size:clamp(34px,9vw,54px);margin:12px 0 18px}
 .capa h1 em{font-style:normal;color:var(--manteiga)}
@@ -116,7 +116,7 @@ h2{font-size:clamp(26px,6.4vw,36px);margin:10px 0 14px}
 
 <header class="capa">
   <div class="wrap">
-    <div class="topo"><span class="vc">VC</span> Studio Vitor Campos</div>
+    <div class="topo"><svg class="vc" viewBox="0 0 100 100" aria-label="Studio Vitor Campos" role="img"><defs><mask id="vcm"><circle cx="50" cy="51" r="44" fill="#fff"/><g fill="none" stroke="#000" stroke-width="3.5" stroke-linejoin="miter" stroke-miterlimit="20"><path d="M8.22 29.12 L31.73 87.06 L75.21 7.93"/><circle cx="71.53" cy="54.09" r="29"/></g></mask></defs><circle cx="50" cy="51" r="44" fill="#00fff9" mask="url(#vcm)"/></svg> Studio Vitor Campos</div>
     <span class="selo">Ipê Acessórios · 24 a 30 de novembro de 2026</span>
     <h1>O que a <em>Black da Ipê</em> fez pela marca</h1>
     <p class="lead">Thais, este é o resumo da campanha: o que foi feito, quem chegou até a Ipê e o que já fica pronto para o Natal.</p>
