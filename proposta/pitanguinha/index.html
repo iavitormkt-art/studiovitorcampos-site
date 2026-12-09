@@ -82,7 +82,7 @@
   .prazos div { background:var(--branco); border:1px solid #E3DBCD; border-radius:14px; padding:12px 14px; font-size:14px; }
   .prazos div.eco { border:2px solid var(--verde); }
   .garantia { background:#ECFDF3; color:#14532d; border-radius:14px; padding:14px 16px; font-size:15px; font-weight:600; margin-top:14px; }
-  .assin { background:var(--laranja); color:#fff; border-radius:18px; padding:18px 20px; margin:6px 0 16px; }
+  .assin { background:var(--azul); color:#fff; border-radius:18px; padding:18px 20px; margin:6px 0 16px; }
   .assin b { display:block; font-size:19px; font-weight:900; } .assin span { font-size:15px; font-weight:500; }
   .tabela { overflow-x:auto; margin-top:24px; border-radius:14px; background:var(--branco); -webkit-overflow-scrolling:touch; }
   table { border-collapse:collapse; width:100%; min-width:560px; font-size:13px; }
@@ -136,8 +136,11 @@
   .funil div { background:rgba(255,255,255,.07); border:2px solid rgba(255,106,61,.45); border-radius:14px; padding:12px 14px; }
   .funil b { display:block; font-size:17px; font-weight:900; color:#fff; } .funil span { font-size:14px; color:#B9CDD3; font-weight:500; }
   .funil i { font-style:normal; text-align:center; color:var(--laranja); font-weight:900; font-size:20px; line-height:1; transform:rotate(90deg); }
-  .plano.tr { border:3px solid var(--laranja); box-shadow:0 18px 44px rgba(255,106,61,.35); }
-  .plano.tr .preco { color:var(--laranja); }
+  .plano.tr { background:var(--laranja); border-color:var(--laranja); color:#fff; box-shadow:0 18px 44px rgba(255,106,61,.4); }
+  .plano.tr .selo { background:var(--azul); color:#fff; }
+  .plano.tr .preco, .plano.tr .preco small, .plano.tr .impl { color:#fff; }
+  .plano.tr li::before { color:var(--azul); }
+  .plano.tr .botao.cheio { background:var(--azul); border-color:var(--azul); color:#fff; }
   .botao.cheio.lj { background:var(--laranja); border-color:var(--laranja); color:#fff; }
   @media (min-width:720px) { .funil { grid-template-columns:1fr auto 1fr auto 1fr; align-items:center; } .funil i { transform:none; } }
 
