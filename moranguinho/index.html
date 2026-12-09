@@ -32,16 +32,13 @@
   .neve{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
   .neve i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.75;animation:cai linear infinite}
   @keyframes cai{to{transform:translate3d(var(--dx),110vh,0)}}
-  @media (prefers-reduced-motion:reduce){.neve{display:none}.luzes span{animation:none!important}}
+  @media (prefers-reduced-motion:reduce){.neve{display:none}}
 
-  /* varal de luzes */
-  .luzes{position:relative;z-index:1;height:46px;overflow:hidden}
-  .luzes svg{position:absolute;inset:0;width:100%;height:46px}
-  .luzes span{position:absolute;width:9px;height:13px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
-    animation:pisca 2.4s ease-in-out infinite}
-  @keyframes pisca{0%,100%{opacity:1;filter:brightness(1.15)}50%{opacity:.45;filter:brightness(.8)}}
-
-  main{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:4px 18px 40px}
+  /* enfeites pendurados (mesmo estilo do modelo Aviso verde) */
+  .enfeites{position:absolute;top:0;left:0;right:0;height:300px;z-index:0;pointer-events:none;
+    -webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+  .enfeites svg{width:100%;height:100%;display:block}
+  main{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:40px 18px 40px}
   header{text-align:center;padding:6px 0 18px}
   .sobre{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--chantilly);opacity:.9}
   h1{font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(2.1rem,9.5vw,2.8rem);line-height:1.02;margin:10px 0 8px}
@@ -101,7 +98,22 @@
 </head>
 <body>
 <div class="neve" aria-hidden="true"></div>
-<div class="luzes" aria-hidden="true"></div>
+<div class="enfeites" aria-hidden="true">
+  <svg viewBox="0 0 390 300" preserveAspectRatio="xMidYMin slice" fill="#2e0806" stroke="#2e0806" opacity=".32">
+    <g stroke-width="1.2">
+      <line x1="22" y1="0" x2="22" y2="150"/><line x1="66" y1="0" x2="66" y2="205"/><line x1="116" y1="0" x2="116" y2="300"/>
+      <line x1="151" y1="0" x2="151" y2="180"/><line x1="195" y1="0" x2="195" y2="300"/><line x1="240" y1="0" x2="240" y2="120"/>
+      <line x1="276" y1="0" x2="276" y2="300"/><line x1="325" y1="0" x2="325" y2="168"/><line x1="370" y1="0" x2="370" y2="300"/>
+    </g>
+    <g stroke="none">
+      <rect x="18.5" y="148" width="7" height="6"/><circle cx="22" cy="166" r="13"/>
+      <polygon points="66,203 70,214 82,214 72.5,221 76,232 66,225.5 56,232 59.5,221 50,214 62,214"/>
+      <rect x="147" y="178" width="8" height="6"/><circle cx="151" cy="198" r="17"/>
+      <rect x="236" y="118" width="8" height="6"/><circle cx="240" cy="138" r="17"/>
+      <rect x="321.5" y="166" width="7" height="6"/><circle cx="325" cy="183" r="13"/>
+    </g>
+  </svg>
+</div>
 
 <main>
   <header>
@@ -188,18 +200,6 @@
   addEventListener('popstate', fechar);
   addEventListener('keydown', e => { if (e.key === 'Escape' && tela.classList.contains('on')) history.back(); });
 
-  // luzes
-  const luzes = document.querySelector('.luzes'), w = innerWidth, cores = ['#ff4d4d', '#f3c76b', '#4cd37c', '#ffffff', '#ff8fb1'];
-  let d = 'M0 6 ', q = Math.ceil(w / 60);
-  for (let i = 0; i < q; i++) d += `Q${i * 60 + 30} 30 ${(i + 1) * 60} 6 `;
-  luzes.innerHTML = `<svg viewBox="0 0 ${w} 46" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#2b1210" stroke-width="2"/></svg>`;
-  for (let i = 0; i < q * 2; i++) {
-    const x = i * 30 + 15, t = (x % 60) / 60, y = 6 + 24 * 4 * t * (1 - t) * 0.5 + 4;
-    const s = document.createElement('span');
-    const c = cores[i % cores.length];
-    s.style.cssText = `left:${x - 4}px;top:${y}px;background:${c};box-shadow:0 0 10px 2px ${c}99;animation-delay:${(i % 5) * .45}s`;
-    luzes.appendChild(s);
-  }
   // neve
   const neve = document.querySelector('.neve');
   for (let i = 0; i < 38; i++) {
