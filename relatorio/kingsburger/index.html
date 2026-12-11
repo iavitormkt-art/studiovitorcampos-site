@@ -82,6 +82,13 @@ figcaption{font-size:14px;font-weight:700;color:var(--cinza);margin-top:8px}
 .passos span{color:#bcd0d6;font-size:15px}
 .rodape{text-align:center;padding:40px 20px 50px;color:var(--cinza);font-size:13px}
 .rodape strong{display:block;font-size:18px;color:var(--petroleo);margin-bottom:6px}
+.resp{margin-top:14px;background:#fff;border:1px solid var(--borda);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.resp label{display:flex;flex-direction:column;gap:6px;font-weight:800;font-size:15px}
+.resp small{font-weight:500;color:var(--cinza)}
+.resp input,.resp textarea{width:100%;border:2px solid var(--borda);border-radius:12px;padding:11px 12px;font:15px var(--font);color:var(--texto);background:#fff;resize:vertical}
+.resp input:focus,.resp textarea:focus{outline:none;border-color:var(--ciano-texto)}
+.resp button{appearance:none;border:0;border-radius:14px;padding:15px;background:#25D366;color:#fff;font:900 16px var(--font);cursor:pointer}
+.dica-resp{font-size:13px;color:var(--cinza);text-align:center;margin-top:-6px}
 </style>
 </head>
 <body>
@@ -182,10 +189,18 @@ figcaption{font-size:14px;font-weight:700;color:var(--cinza);margin-top:8px}
       <li class="ok">Instagram, Página e conta de anúncios conectados e conferidos (11/12)</li>
     </ul>
     <p class="sub" style="margin-top:26px"><b>Só duas informações suas</b> para fechar as peças de delivery e de fim de ano:</p>
-    <ul class="check" style="margin-top:12px">
-      <li class="pend"><span><b>Taxas de entrega</b> e <b>link do iFood</b></span></li>
-      <li class="pend"><span><b>A loja abre em 25/12 e 01/01?</b></span></li>
-    </ul>
+    <form class="resp" id="resp" onsubmit="return enviarResp(event)">
+      <label>Taxas de entrega <small>(ex.: até 3 km R$ 5,00; por bairro…)</small>
+        <textarea name="Taxas de entrega" rows="3" placeholder="Escreva aqui as taxas"></textarea></label>
+      <label>Link do iFood <small>(ou "não estamos no iFood")</small>
+        <input name="Link do iFood" type="text" placeholder="Cole o link aqui"></label>
+      <label>25/12 (Natal): a loja abre? Em que horário?
+        <input name="Abre em 25/12" type="text" placeholder="Ex.: não abre / abre das 17h às 23h"></label>
+      <label>01/01 (Ano-Novo): a loja abre? Em que horário?
+        <input name="Abre em 01/01" type="text" placeholder="Ex.: não abre / abre das 17h às 23h"></label>
+      <button type="submit">Enviar respostas pelo WhatsApp</button>
+      <p class="dica-resp">Abre o WhatsApp com tudo já escrito. É só tocar em enviar.</p>
+    </form>
   </div>
 </section>
 
@@ -207,6 +222,10 @@ figcaption{font-size:14px;font-weight:700;color:var(--cinza);margin-top:8px}
 </footer>
 <script>
 document.querySelectorAll('.comp').forEach(c=>{const r=c.querySelector('input');const s=()=>c.style.setProperty('--x',r.value+'%');r.addEventListener('input',s);s();});
+function enviarResp(e){e.preventDefault();const f=document.getElementById('resp');const l=["Respostas da Kings Burger (relatório de 11/12):",""];let n=0;
+f.querySelectorAll('input,textarea').forEach(el=>{const v=el.value.trim();if(v){n++;}l.push("*"+el.name+":* "+(v||"(sem resposta)"));});
+if(!n){alert("Preencha pelo menos uma resposta.");return false;}
+window.open("https://wa.me/5561992163078?text="+encodeURIComponent(l.join("\n")),"_blank");return false;}
 </script>
 </body>
 </html>
