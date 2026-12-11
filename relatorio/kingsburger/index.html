@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kings Burger · o que já foi feito · Studio Vitor Campos</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#021C26">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap">
+<style>
+/* Relatório de implantação da Kings Burger (02 a 11/12/2026). Identidade do Studio. */
+:root{
+  --petroleo:#003346; --petroleo-escuro:#021C26; --ciano:#00FFF9; --ciano-texto:#0A8FA3;
+  --manteiga:#FFC94D; --coral:#FF6A3D; --creme:#F3EDE2; --cinza:#5A6E77; --verde:#16a34a;
+  --texto:#0b2430; --borda:#E1D8C8;
+  --font:'Montserrat', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);color:var(--texto);background:var(--creme);line-height:1.55;font-size:16px}
+h1,h2,h3{margin:0;font-weight:900;line-height:1.1;text-wrap:balance}
+p{margin:0}
+img{max-width:100%;display:block}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+section{padding:52px 0}
+.selo{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ciano-texto)}
+.escuro{background:var(--petroleo);color:#fff}
+.escuro .selo{color:var(--ciano)}
+h2{font-size:clamp(26px,6.4vw,36px);margin:10px 0 14px}
+.sub{color:var(--cinza)}
+.escuro .sub{color:#bcd0d6}
+.capa{background:var(--petroleo-escuro);color:#fff;padding:34px 0 56px;position:relative;overflow:hidden}
+.capa:after{content:"";position:absolute;right:-120px;top:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(0,255,249,.18),transparent 70%)}
+.topo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:42px}
+.vc{width:34px;height:34px;flex:none}
+.capa .selo{color:var(--ciano)}
+.capa h1{font-size:clamp(32px,8.6vw,52px);margin:12px 0 18px}
+.capa h1 em{font-style:normal;color:var(--manteiga)}
+.capa .lead{font-size:18px;color:#d5e3e7}
+.numeros{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:34px}
+.num{padding:20px 18px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.num b{display:block;font-size:clamp(40px,12vw,60px);font-weight:900;line-height:1;color:var(--ciano)}
+.num span{font-size:14px;color:#d5e3e7;font-weight:600}
+/* antes e depois */
+.ab{margin-top:26px;display:flex;flex-direction:column;gap:26px}
+.comp{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/2;background:#ddd;box-shadow:0 10px 26px rgba(2,28,38,.14);touch-action:pan-y}
+.comp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.comp .dep{clip-path:inset(0 0 0 var(--x,50%))}
+.comp .linha{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:#fff;transform:translateX(-50%);pointer-events:none}
+.comp .linha:after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:#fff;color:var(--petroleo);display:grid;place-items:center;font-weight:900;font-size:18px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.comp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.tag{position:absolute;top:12px;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;pointer-events:none}
+.t-a{left:12px;background:rgba(0,0,0,.55);color:#fff}
+.t-d{right:12px;background:var(--manteiga);color:var(--petroleo-escuro)}
+figure{margin:0}
+figcaption{font-size:14px;font-weight:700;color:var(--cinza);margin-top:8px}
+.close{border-radius:18px;overflow:hidden;margin-top:24px;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.leg2{display:flex;justify-content:space-between;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#bcd0d6;margin-top:8px}
+.lista{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-direction:column;gap:10px}
+.lista li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;font-size:15px}
+.lista b{color:var(--manteiga)}
+.mapa{border-radius:18px;overflow:hidden;margin-top:24px;box-shadow:0 10px 26px rgba(2,28,38,.14)}
+.previas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.previas img{border-radius:14px;box-shadow:0 8px 20px rgba(2,28,38,.14)}
+/* linha do tempo */
+.tempo{list-style:none;padding:0;margin:24px 0 0;border-left:3px solid var(--borda);display:flex;flex-direction:column;gap:18px}
+.tempo li{position:relative;padding-left:20px}
+.tempo li:before{content:"";position:absolute;left:-9px;top:4px;width:15px;height:15px;border-radius:50%;background:var(--ciano-texto);border:3px solid var(--creme)}
+.tempo .d{font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--ciano-texto)}
+.tempo b{display:block;font-size:16px}
+.tempo span{font-size:15px;color:#2c4652}
+.check{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-direction:column;gap:10px}
+.check li{background:#fff;border:1px solid var(--borda);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.check li:before{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:900;font-size:14px}
+.check .ok:before{content:"✓";background:#dcfce7;color:var(--verde)}
+.check .pend:before{content:"!";background:#fff1cc;color:#8a5a00}
+.passos{counter-reset:p;display:flex;flex-direction:column;gap:12px;margin-top:24px;padding:0;list-style:none}
+.passos li{counter-increment:p;display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px}
+.passos li:before{content:counter(p);flex:none;width:34px;height:34px;border-radius:10px;background:var(--ciano);color:var(--petroleo-escuro);display:grid;place-items:center;font-weight:900}
+.passos b{display:block;color:#fff}
+.passos span{color:#bcd0d6;font-size:15px}
+.rodape{text-align:center;padding:40px 20px 50px;color:var(--cinza);font-size:13px}
+.rodape strong{display:block;font-size:18px;color:var(--petroleo);margin-bottom:6px}
+</style>
+</head>
+<body>
+<header class="capa">
+  <div class="wrap">
+    <div class="topo"><svg class="vc" viewBox="0 0 100 100" aria-label="Studio Vitor Campos" role="img"><defs><mask id="vcm"><circle cx="50" cy="51" r="44" fill="#fff"/><g fill="none" stroke="#000" stroke-width="3.5" stroke-linejoin="miter" stroke-miterlimit="20"><path d="M8.22 29.12 L31.73 87.06 L75.21 7.93"/><circle cx="71.53" cy="54.09" r="29"/></g></mask></defs><circle cx="50" cy="51" r="44" fill="#00fff9" mask="url(#vcm)"/></svg> Studio Vitor Campos</div>
+    <span class="selo">Kings Burger · 02 a 11 de dezembro de 2026</span>
+    <h1>Levando a tradição da Kings <em>para o Instagram</em></h1>
+    <p class="lead">Gleyciane, antes do primeiro post, preparamos a base: contas organizadas, cardápio revisado e, principalmente, as fotos. Aqui está o que já foi feito até agora.</p>
+    <div class="numeros">
+      <div class="num"><b>43</b><span>fotos tratadas, uma a uma</span></div>
+      <div class="num"><b>42</b><span>fotos recortadas, sem fundo</span></div>
+      <div class="num"><b>6</b><span>peças de conceito criadas</span></div>
+      <div class="num"><b>1</b><span>cardápio completo revisado</span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <span class="selo">Antes e depois</span>
+    <h2>As suas fotos, agora com cara de campanha</h2>
+    <p class="sub">Cada foto que você mandou passou por um tratamento refinado: luz, cor, textura e brilho, sem mudar o lanche. Ele continua sendo o lanche real da Kings, só que com mais apetite. <b>Arraste a barra</b> para comparar.</p>
+    <div class="ab">
+      <figure><div class="comp"><img src="img/burger12-antes.jpg" alt="Hambúrguer de frango, foto original"><img class="dep" src="img/burger12-depois.jpg" alt="Hambúrguer de frango, foto tratada"><span class="tag t-a">Antes</span><span class="tag t-d">Depois</span><div class="linha"></div><input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois"></div><figcaption>Hambúrguer de frango com bacon e ovo</figcaption></figure>
+      <figure><div class="comp"><img src="img/burger17-antes.jpg" alt="Lanche com fritas, foto original" loading="lazy"><img class="dep" src="img/burger17-depois.jpg" alt="Lanche com fritas, foto tratada" loading="lazy"><span class="tag t-a">Antes</span><span class="tag t-d">Depois</span><div class="linha"></div><input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois"></div><figcaption>Lanche com fritas</figcaption></figure>
+      <figure><div class="comp"><img src="img/parmegiana-antes.jpg" alt="Parmegiana, foto original" loading="lazy"><img class="dep" src="img/parmegiana-depois.jpg" alt="Parmegiana, foto tratada" loading="lazy"><span class="tag t-a">Antes</span><span class="tag t-d">Depois</span><div class="linha"></div><input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois"></div><figcaption>Prato feito: parmegiana</figcaption></figure>
+      <figure><div class="comp"><img src="img/banana-antes.jpg" alt="Banana split, foto original" loading="lazy"><img class="dep" src="img/banana-depois.jpg" alt="Banana split, foto tratada" loading="lazy"><span class="tag t-a">Antes</span><span class="tag t-d">Depois</span><div class="linha"></div><input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois"></div><figcaption>Banana split</figcaption></figure>
+      <figure><div class="comp"><img src="img/acai-antes.jpg" alt="Açaí, foto original" loading="lazy"><img class="dep" src="img/acai-depois.jpg" alt="Açaí, foto tratada" loading="lazy"><span class="tag t-a">Antes</span><span class="tag t-d">Depois</span><div class="linha"></div><input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois"></div><figcaption>Açaí com banana e granola</figcaption></figure>
+      <figure><div class="comp"><img src="img/prato-antes.jpg" alt="Prato com bife, foto original" loading="lazy"><img class="dep" src="img/prato-depois.jpg" alt="Prato com bife, foto tratada" loading="lazy"><span class="tag t-a">Antes</span><span class="tag t-d">Depois</span><div class="linha"></div><input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois"></div><figcaption>Prato feito: bife</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="escuro">
+  <div class="wrap">
+    <span class="selo">De perto</span>
+    <h2>Por que está levando um pouco mais de tempo</h2>
+    <p class="sub">A King's Burger está no mercado desde 1996. Quem vai à loja sente essa tradição no ambiente. O objetivo é que o Instagram transmita o mesmo e leve a marca a um novo patamar, com cara bem mais profissional, começando pela imagem.</p>
+    <p class="sub" style="margin-top:12px">Por isso, no meio do caminho, testamos um processo novo de tratamento. O resultado ficou muito mais realista e desperta mais vontade de pedir. Como é muito processamento de máquina e cada foto passa por refinamento (algumas precisam ser refeitas), levou mais tempo do que o previsto. Valeu a pena: são essas fotos que vão para o cardápio digital e para todas as peças.</p>
+    <div class="close"><img src="img/close12.jpg" alt="Close do hambúrguer: à esquerda a foto original, à direita a tratada" loading="lazy"></div>
+    <div class="leg2"><span>Antes</span><span>Depois</span></div>
+    <ul class="lista">
+      <li><b>Textura:</b> o pão, o frango grelhado e o bacon ganham relevo e brilho de verdade.</li>
+      <li><b>Frescor:</b> gotinhas no tomate e na alface, cor viva sem exagero.</li>
+      <li><b>Fidelidade:</b> nada é inventado. É o mesmo lanche que sai da sua cozinha.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="selo">Banco de imagens</span>
+    <h2>42 produtos recortados, prontos para qualquer arte</h2>
+    <p class="sub">Além de tratar, tiramos o fundo de cada foto. Esse é o material base da Kings daqui para frente: vai para o <b>novo cardápio digital</b> e entra em qualquer peça (promoção, combo, delivery, data comemorativa), sempre no mesmo padrão. O verde abaixo é só para mostrar o recorte.</p>
+    <div class="mapa"><img src="img/mapa-recortes.jpg" alt="Mapa com os 42 produtos da Kings recortados sobre fundo verde" loading="lazy"></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="selo">Conceito</span>
+    <h2>A cara das peças</h2>
+    <p class="sub">As duas prévias que você já viu em 10/12. As fotos tratadas entram agora nelas e nas próximas.</p>
+    <div class="previas">
+      <img src="img/01.jpg" alt="Prévia: aberto todos os dias" loading="lazy">
+      <img src="img/02.jpg" alt="Prévia: lanche com refri" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="selo">Implantação</span>
+    <h2>Dia a dia, desde a contratação</h2>
+    <ol class="tempo">
+      <li><span class="d">02/12</span><b>Contratação</b><span>Início do Marketing Essencial+.</span></li>
+      <li><span class="d">03/12</span><b>Cardápio revisado</b><span>Cardápio completo digitado, com preços atualizados e as mudanças que você pediu.</span></li>
+      <li><span class="d">07/12</span><b>Informações da loja</b><span>Horários (inclusive fim de ano), WhatsApp e formas de pagamento registrados para o atendimento.</span></li>
+      <li><span class="d">08/12</span><b>Identidade visual</b><span>Logo recebido e a direção de arte das peças definida, com as cores oficiais da Kings.</span></li>
+      <li><span class="d">09/12</span><b>Instagram organizado</b><span>O Instagram da Kings saiu da sua conta pessoal e ganhou conta própria, com o e-mail da loja.</span></li>
+      <li><span class="d">10/12</span><b>Conceito</b><span>As primeiras prévias das peças, aprovadas por você.</span></li>
+      <li><span class="d">11/12</span><b>Fotos prontas</b><span>43 fotos tratadas, 42 recortadas e o convite de acesso aceito.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="selo">Conexões</span>
+    <h2>O que já está ligado e o que falta</h2>
+    <p class="sub">É a parte burocrática do Facebook, que costuma demorar: tirar o Instagram da sua conta pessoal, criar o portfólio da empresa, convites e permissões. Já está resolvida.</p>
+    <ul class="check">
+      <li class="ok">Instagram da Kings em conta própria, separado do seu pessoal</li>
+      <li class="ok">Página do Facebook da Kings liberada para o Studio</li>
+      <li class="ok">Instagram readicionado ao seu portfólio de negócios</li>
+      <li class="ok"><span><b>Convite de administrador recebido e aceito (11/12).</b> Obrigado! É ele que libera a programação dos posts e os anúncios.</span></li>
+      <li class="ok">Instagram, Página e conta de anúncios conectados e conferidos (11/12)</li>
+      <li class="pend"><span><b>Taxas de entrega</b> e <b>link do iFood</b>, para usarmos nas peças de delivery.</span></li>
+      <li class="pend"><span><b>Abre em 25/12 e 01/01?</b> Para fechar a peça de horário de fim de ano.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="escuro">
+  <div class="wrap">
+    <span class="selo">Próximos passos</span>
+    <h2>Agora começa a parte que aparece</h2>
+    <ol class="passos">
+      <li><span><b>Terça, 15/12: primeiros posts para aprovar</b>As peças finais, já com as fotos tratadas, chegam para você aprovar e começarmos a postar.</span></li>
+      <li><span><b>Posts programados</b>Com tudo conectado, as postagens aprovadas ficam agendadas no Instagram e no Facebook.</span></li>
+      <li><span><b>Calendário de publicações</b>Posts da Kings com frequência, todos no padrão das prévias.</span></li>
+    </ol>
+  </div>
+</section>
+
+<footer class="rodape">
+  <strong>Studio Vitor Campos</strong>
+  Marketing Essencial · O básico bem feito funciona.
+</footer>
+<script>
+document.querySelectorAll('.comp').forEach(c=>{const r=c.querySelector('input');const s=()=>c.style.setProperty('--x',r.value+'%');r.addEventListener('input',s);s();});
+</script>
+</body>
+</html>
