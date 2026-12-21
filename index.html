@@ -55,6 +55,11 @@
   .botao-coral { background: var(--coral-forte); color: var(--branco); box-shadow: 0 10px 30px rgba(255, 106, 61, .3); }
   .botao-contorno { background: transparent; color: var(--petroleo); border: 2px solid var(--petroleo); }
   .topo .botao { padding: 10px 20px; font-size: 14px; }
+  .hamburguer { display: none; width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; color: var(--branco); cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+  .hamburguer span { display: block; width: 24px; height: 2.5px; border-radius: 2px; background: currentColor; transition: transform .2s, opacity .2s; }
+  .hamburguer[aria-expanded="true"] span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+  .hamburguer[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .hamburguer[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
 
   /* ---------------------------------------------------------------- banner */
   .banner { position: relative; overflow: hidden; color: var(--branco); background: radial-gradient(120% 90% at 85% 10%, #0a5a73 0%, var(--petroleo) 45%, var(--petroleo-escuro) 100%); padding: 72px 0 96px; }
@@ -273,8 +278,11 @@
     .planos { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 960px) {
-    .menu a:not(.botao):not(.m-planos) { display: none; }
-    .menu { gap: 14px; }
+    .hamburguer { display: flex; }
+    .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 16px 20px; background: var(--petroleo-escuro); font-size: 17px; box-shadow: 0 18px 30px rgba(0, 0, 0, .3); }
+    .menu.aberto { display: flex; }
+    .menu a:not(.botao) { padding: 14px 4px; border-bottom: 1px solid rgba(255, 255, 255, .1); opacity: 1; }
+    .menu a.botao { margin-top: 16px; text-align: center; justify-content: center; padding: 14px 20px; font-size: 16px; }
     .contratos, .prazos { grid-template-columns: 1fr; }
     .banner { padding: 48px 0 72px; }
     .banner .container, .grade-2 { grid-template-columns: 1fr; gap: 40px; }
@@ -291,7 +299,6 @@
     .marca small { display: none; }
     .marca strong { font-size: 15px; }
     .topo .botao { padding: 9px 14px; font-size: 13px; }
-    .menu { gap: 10px; font-size: 13px; }
     .logo { width: 34px; height: 34px; }
     .campos { grid-template-columns: 1fr; }
     .cartao-form { padding: 24px 20px; }
@@ -315,10 +322,11 @@
       <svg class="logo" style="color:var(--ciano)"><use href="#vc"/></svg>
       <span><small>STUDIO</small><strong>VITOR CAMPOS</strong></span>
     </a>
-    <nav class="menu">
+    <button class="hamburguer" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav class="menu" id="menu">
       <a href="#inclui">O que inclui</a>
       <a href="#como">Como funciona</a>
-      <a class="m-planos" href="#planos">Planos</a>
+      <a href="#planos">Planos</a>
       <a href="#perguntas">Dúvidas</a>
       <a href="/blog/">Blog</a>
       <a class="botao botao-ciano" href="#form-diagnostico">Diagnóstico grátis</a>
@@ -695,6 +703,15 @@
 <a class="whats-flutuante" href="https://wa.me/5561992163078?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20o%20Marketing%20Essencial." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg><use href="#whats"/></svg></a>
 
 <script>
+  (function () {
+    var b = document.querySelector(".hamburguer"), m = document.getElementById("menu");
+    if (!b || !m) return;
+    function fechar() { m.classList.remove("aberto"); b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-label", "Abrir menu"); }
+    b.addEventListener("click", function () { var a = m.classList.toggle("aberto"); b.setAttribute("aria-expanded", a); b.setAttribute("aria-label", a ? "Fechar menu" : "Abrir menu"); });
+    m.addEventListener("click", function (e) { if (e.target.closest("a")) fechar(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") fechar(); });
+  })();
+
   // Formulário em 2 etapas: sem servidor, o pedido vai pronto para o WhatsApp do Studio
   const WHATS = "5561992163078";
   const form = document.getElementById("form-diagnostico");
