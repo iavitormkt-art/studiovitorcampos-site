@@ -18,8 +18,9 @@
     --petroleo: #003346;
     --petroleo-escuro: #021c26;
     --ciano: #00fff9;
-    --ciano-texto: #0a8fa3;
+    --ciano-texto: #087a8c;
     --coral: #ff6a3d;
+    --coral-forte: #c8431a;
     --manteiga: #ffc94d;
     --creme: #f3ede2;
     --branco: #ffffff;
@@ -51,7 +52,7 @@
   .botao { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 0; border-radius: 99px; padding: 14px 26px; font: 700 16px "Montserrat", sans-serif; text-decoration: none; cursor: pointer; transition: transform .15s, box-shadow .15s; }
   .botao:hover { transform: translateY(-2px); }
   .botao-ciano { background: var(--ciano); color: var(--petroleo); box-shadow: 0 10px 30px rgba(0, 255, 249, .25); }
-  .botao-coral { background: var(--coral); color: var(--branco); box-shadow: 0 10px 30px rgba(255, 106, 61, .3); }
+  .botao-coral { background: var(--coral-forte); color: var(--branco); box-shadow: 0 10px 30px rgba(255, 106, 61, .3); }
   .botao-contorno { background: transparent; color: var(--petroleo); border: 2px solid var(--petroleo); }
   .topo .botao { padding: 10px 20px; font-size: 14px; }
 
@@ -80,7 +81,7 @@
   .campo.inteiro { grid-column: 1 / -1; }
   .campo label { font-size: 13px; font-weight: 700; }
   .campo label span { font-weight: 500; color: var(--cinza); }
-  .campo input, .campo select { font: 500 15px "Montserrat", sans-serif; color: var(--texto); border: 1.5px solid var(--linha); border-radius: 12px; padding: 12px 14px; background: #f8fbfc; outline: none; transition: border-color .15s; width: 100%; }
+  .campo input, .campo select { font: 500 16px "Montserrat", sans-serif; color: var(--texto); border: 1.5px solid var(--linha); border-radius: 12px; padding: 12px 14px; background: #f8fbfc; outline: none; transition: border-color .15s; width: 100%; }
   .campo input:focus, .campo select:focus { border-color: var(--ciano-texto); background: var(--branco); }
   .opcoes { display: flex; flex-wrap: wrap; gap: 8px; }
   .opcoes label { cursor: pointer; }
@@ -90,6 +91,10 @@
   .acoes-form { display: flex; gap: 10px; margin-top: 22px; }
   .acoes-form .botao { flex: 1; }
   .botao-voltar { background: #eef4f6; color: var(--petroleo); flex: 0 0 auto !important; }
+  .ilustrativa { font-size: 12px; color: var(--cinza); text-align: center; margin: -36px 0 40px; }
+  .condicoes { max-width: 560px; margin: 0 auto 14px; font-size: 14px; color: var(--cinza); text-align: left; }
+  .condicoes summary { justify-content: center; font-size: 14px; font-weight: 700; color: var(--ciano-texto); }
+  .condicoes ul { margin: 8px 0 0 18px; display: grid; gap: 4px; }
   .garantia { margin-top: 14px; font-size: 12.5px; color: var(--cinza); text-align: center; }
   .erro { color: #c0392b; font-size: 13px; font-weight: 600; margin-top: 10px; display: none; }
   .etapa[hidden] { display: none; }
@@ -136,7 +141,7 @@
   .b-petroleo { background: var(--petroleo); color: var(--branco); }
   .b-petroleo .num { color: var(--ciano); }
   .b-petroleo p { color: #b9d3db; }
-  .b-coral { background: var(--coral); color: var(--branco); }
+  .b-coral { background: var(--coral-forte); color: var(--branco); }
   .b-manteiga { background: var(--manteiga); color: var(--petroleo); }
   .b-ciano { background: var(--ciano); color: var(--petroleo); }
   .bonus { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 2px; background: var(--petroleo); color: var(--ciano); padding: 5px 10px; border-radius: 99px; margin-bottom: 12px; }
@@ -196,7 +201,7 @@
   .plano li { display: flex; gap: 10px; }
   .plano li::before { content: "✓"; font-weight: 800; color: var(--ciano-texto); }
   .plano.destaque li::before { color: var(--ciano); }
-  .plano li.nao { opacity: .45; }
+  .plano li.nao { color: var(--cinza); }
   .plano li.nao::before { content: "–"; }
   .link-diag { text-align: center; font-size: 13px; font-weight: 600; margin-top: 10px; opacity: .75; }
   .link-diag:hover { opacity: 1; }
@@ -246,7 +251,7 @@
   details p { color: var(--cinza); margin-top: 12px; }
 
   /* chamada final */
-  .chamada { background: var(--coral); color: var(--branco); text-align: center; border-radius: 34px; padding: 64px 32px; position: relative; overflow: hidden; }
+  .chamada { background: var(--coral-forte); color: var(--branco); text-align: center; border-radius: 34px; padding: 64px 32px; position: relative; overflow: hidden; }
   .chamada h2 { font-size: clamp(30px, 4vw, 50px); font-weight: 900; line-height: 1.05; letter-spacing: -1px; }
   .chamada p { font-size: 18px; margin: 16px auto 30px; max-width: 600px; }
   .chamada .botao { background: var(--petroleo); color: var(--ciano); }
@@ -268,7 +273,8 @@
     .planos { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 960px) {
-    .menu a:not(.botao) { display: none; }
+    .menu a:not(.botao):not(.m-planos) { display: none; }
+    .menu { gap: 14px; }
     .contratos, .prazos { grid-template-columns: 1fr; }
     .banner { padding: 48px 0 72px; }
     .banner .container, .grade-2 { grid-template-columns: 1fr; gap: 40px; }
@@ -310,7 +316,7 @@
     <nav class="menu">
       <a href="#inclui">O que inclui</a>
       <a href="#como">Como funciona</a>
-      <a href="#planos">Planos</a>
+      <a class="m-planos" href="#planos">Planos</a>
       <a href="#perguntas">Dúvidas</a>
       <a href="/blog/">Blog</a>
       <a class="botao botao-ciano" href="#form-diagnostico">Diagnóstico grátis</a>
@@ -374,7 +380,7 @@
           <button class="botao botao-coral" type="submit">Quero meu diagnóstico</button>
         </div>
       </div>
-      <p class="garantia">Grátis e sem compromisso. Você recebe o resultado pelo WhatsApp.</p>
+      <p class="garantia">Grátis e sem compromisso. Usamos seu WhatsApp só para enviar o diagnóstico. Veja a <a href="/privacidade/">Política de Privacidade</a>.</p>
     </form>
   </div>
 </section>
@@ -405,6 +411,7 @@
     <picture>
       <source media="(max-width: 700px)" srcset="assets/manifesto-mobile-720.webp 720w, assets/manifesto-mobile-1080.webp 1080w" sizes="100vw" width="1080" height="2550">
       <img class="manifesto-arte" src="assets/manifesto-1200.webp" srcset="assets/manifesto-1200.webp 1200w, assets/manifesto-2400.webp 2400w" sizes="(min-width: 1240px) 1180px, 100vw" alt="" width="2400" height="1126" loading="lazy">
+      <p class="ilustrativa">Imagem ilustrativa. Os números não são de um cliente real.</p>
     </picture>
     <div class="manifesto-lados">
       <div><b>Sem loucura mirabolante</b><p>Conteúdo que conversa com o seu cliente, não com o algoritmo do momento.</p></div>
@@ -460,7 +467,7 @@
     <div>
       <div class="celular">
         <div class="tela">
-          <div class="tela-topo"><svg><use href="#vc"/></svg>Marketing Essencial</div>
+          <div class="tela-topo"><svg><use href="#vc"/></svg>Marketing Essencial · exemplo ilustrativo</div>
           <div class="abas"><span>Hoje</span><span class="ativa">Semana</span><span>Mês</span></div>
           <div class="numeros">
             <div class="num-cartao"><small>Seguidores</small><div><b>12.480</b><i>+86 na semana</i></div></div>
@@ -523,7 +530,8 @@
       <p>Todos os planos incluem diagnóstico, planejamento, publicação, relatório, atendimento automático e Ajuste Expresso.</p>
     </div>
     <p class="selo-garantia" style="margin-bottom:10px">🛡️ Garantia de 10 dias: não gostou, devolvemos tudo o que você pagou.</p>
-    <p style="text-align:center;font-size:17px;font-weight:700;margin:0 auto 32px;max-width:560px">Você não fica com a gente por contrato. Fica porque dá resultado.</p>
+    <details class="condicoes"><summary>Ver condições da garantia e do cancelamento</summary><ul><li>A garantia vale uma vez por CPF ou CNPJ.</li><li>Para valer, você libera os acessos e responde ao planejamento do mês nos primeiros 7 dias.</li><li>O pedido é feito por escrito, por e-mail ou WhatsApp, dentro dos 10 dias.</li><li>Prazo mínimo de 3 meses. Depois da garantia, cancelar antes do fim do prazo tem multa de 20% sobre as mensalidades que faltam.</li><li>Terminado o prazo, você cancela quando quiser, com 10 dias de aviso. Detalhes no <a href="/contrato/">contrato</a>.</li></ul></details>
+    <p style="text-align:center;font-size:17px;font-weight:700;margin:0 auto 32px;max-width:560px">Prazo mínimo de 3 meses, com garantia de 10 dias sem multa.</p>
     <!-- Ancoragem: do mais caro para o mais barato, com o Essencial+ em destaque -->
     <div class="planos">
       <div class="plano">
@@ -643,7 +651,7 @@
     <div class="perguntas">
       <details open><summary>O diagnóstico é mesmo gratuito?</summary><p>Sim. Analisamos o seu perfil de fora, como um cliente veria, sem pedir senha nem acesso. Você recebe o resultado pelo WhatsApp e decide se quer seguir.</p></details>
       <details><summary>Posso contratar pelo site?</summary><p>Pode. Escolha o plano e o prazo e pague o período de uma vez: no Pix à vista, com até 15% de desconto, ou no cartão de crédito, parcelado sem juros. E tem garantia: se em 10 dias você não gostar, cancela e recebe de volta tudo o que pagou, sem multa.</p></details>
-      <details><summary>Qual é o tempo mínimo de contrato?</summary><p>3 meses, que é o tempo para a sua marca ganhar constância e os resultados aparecerem. No contrato de 6 meses a implantação sai de graça, e no de 12 meses você ganha também a primeira captação de fotos e vídeos no local (para empresas de Brasília/DF e entorno).</p></details>
+      <details><summary>Qual é o tempo mínimo de contrato?</summary><p>3 meses, que é o tempo para a sua marca ganhar constância e os resultados aparecerem. Se cancelar depois dos 10 dias de garantia e antes do fim do prazo, há multa de 20% sobre as mensalidades que faltam; terminado o prazo, você cancela quando quiser, com 10 dias de aviso. No contrato de 6 meses a implantação sai de graça, e no de 12 meses você ganha também a primeira captação de fotos e vídeos no local (para empresas de Brasília/DF e entorno).</p></details>
       <details><summary>E se eu precisar de um aviso de última hora?</summary><p>É para isso que existe o Ajuste Expresso. Comunicados de extrema urgência vão ao ar em até 30 minutos, comunicados urgentes em até 2 horas, e mudanças nas respostas automáticas, como "dia tal não vamos abrir", são feitas em até 24 horas.</p></details>
       <details><summary>Quem aprova o que vai ser postado?</summary><p>Você. Todo mês eu apresento o calendário e as peças, e nada vai ao ar sem a sua aprovação.</p></details>
       <details><summary>Vocês atendem fora de Brasília?</summary><p>Sim. O Studio é 100% digital, então atendemos empresas de todo o Brasil. Por enquanto, a captação de fotos e vídeos no local é só para empresas de Brasília/DF e entorno.</p></details>
