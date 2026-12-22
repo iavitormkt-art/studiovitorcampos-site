@@ -123,7 +123,7 @@
   <div class="container">
     <a class="voltar" href="/">← Voltar ao site</a>
     <h1>Contratar: Don Pizzas</h1>
-    <p class="sub">Condições combinadas em 12/12/2026: plano Presença ajustado, com 3 posts e 1 vídeo por semana, por R$ 397/mês, sendo R$ 257 no cartão e R$ 140 em pizzas. Mês a mês, sem fidelidade e sem taxa de implantação. Informe os dados para a nota fiscal, aceite o contrato e cadastre o cartão.</p>
+    <p class="sub">Condições combinadas em 22/12/2026: plano Presença ajustado, com 3 posts e 1 vídeo por semana, por R$ 397/mês, sendo R$ 257 no cartão e R$ 140 em pizzas. Mês a mês, sem fidelidade e sem taxa de implantação. Informe os dados para a nota fiscal, aceite o contrato e cadastre o cartão.</p>
     <ol class="etapas" aria-label="Etapas da contratação">
       <li class="atual" id="et1"><span>1</span>Plano e prazo</li>
       <li id="et2"><span>2</span>Dados para a nota fiscal</li>
@@ -214,7 +214,7 @@
   // Links de pagamento (Asaas): Pix à vista com desconto, cartão parcelado sem juros e
   // cartão mês a mês (assinatura mensal, só 6 e 12 meses), um por plano, forma e prazo.
   // Vazio: a contratação segue pelo WhatsApp.
-  // Don Pizzas (12/12/2026): assinatura mensal de R$ 257 no cartão, sem fidelidade (R$ 140 do plano em permuta).
+  // Don Pizzas (22/12/2026): assinatura mensal de R$ 257 no cartão, sem fidelidade (R$ 140 do plano em permuta).
   // Com o servidor ligado, os links abaixo só valem se ele falhar.
   const LINKS = {
     "donpizzas": {
@@ -228,7 +228,7 @@
   const SERVIDOR = (SERVIDOR_LIGADO || new URLSearchParams(location.search).has("teste-servidor"))
     ? "https://marketing-essencial-asaas.studiovitorcampos.workers.dev" : null;
   const WHATS = "5561992163078";
-  const CONTRATO = "contrato Presença Don Pizzas de 12/12/2026";
+  const CONTRATO = "contrato Presença Don Pizzas de 22/12/2026";
 
   const PLANOS = [
     { id: "donpizzas", nome: "Presença Don Pizzas", mensal: 257, impl: 0, det: "R$ 397/mês: R$ 257 no cartão + R$ 140 em pizzas",
@@ -277,7 +277,7 @@
       });
     }
     document.querySelectorAll("#planos, #prazos").forEach((g) => g.classList.add("fixo"));
-    document.querySelectorAll(".passo-ajuda")[0].innerHTML = "Condições combinadas em 12/12/2026.";
+    document.querySelectorAll(".passo-ajuda")[0].innerHTML = "Condições combinadas em 22/12/2026.";
   }
 
   function escolha() {
