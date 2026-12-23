@@ -1,0 +1,545 @@
+<title>Atratto site v1</title>
+<meta name="claude:search" content="Primeira versão do site de uma marca de mobiliário planejado de alto padrão em Brasília. Página única com abertura fotográfica, manifesto, ambientes, pilares, área para arquitetos com cadastro, repertório, qualidade, estúdio, fundadores e contato. Visual editorial em carvão, areia e bronze, fonte geométrica fina, como site de marcenaria de luxo.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,200;0,300;0,400;0,500;1,200&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--carvao:#161413;--carvao2:#1F1C1A;--areia:#F1ECE5;--areia2:#E6DED3;--bronze:#BD957F;--bronze2:#8A6450;--ink:#161413;--mut:#5b524b;--rule:#d3c8ba}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--areia);color:var(--ink);font:300 17px/1.65 "Jost",Arial,sans-serif;margin:0;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:200;margin:0;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.4vw,52px);max-width:20ch}
+h3{font-size:24px;font-weight:300}
+p{margin:0}
+.in{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(56px,8vw,120px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.dark{background:var(--carvao);color:var(--areia)}
+.dark2{background:var(--carvao2);color:var(--areia)}
+.s2{background:var(--areia2)}
+.olho{font-size:13px;font-weight:400;letter-spacing:.28em;text-transform:uppercase;color:var(--bronze2);margin-bottom:22px;display:block}
+.dark .olho,.dark2 .olho{color:var(--bronze)}
+.lead{font-size:clamp(18px,1.6vw,21px);max-width:58ch;margin-top:24px;color:var(--mut)}
+.dark .lead,.dark2 .lead{color:#cfc4b6}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border:1px solid var(--bronze);color:var(--bronze);text-decoration:none;font-size:13px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;background:none;font-family:inherit;cursor:pointer}
+.btn{position:relative;overflow:hidden;isolation:isolate;transition:color .6s cubic-bezier(.2,.7,.2,1),letter-spacing .6s cubic-bezier(.2,.7,.2,1),border-color .6s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--bronze);transform:scaleX(0);transform-origin:right;transition:transform .7s cubic-bezier(.7,0,.2,1);z-index:-1}
+.btn:hover::before,.btn:focus-visible::before{transform:scaleX(1);transform-origin:left}
+.btn:hover{color:var(--carvao);letter-spacing:.26em}
+.btn.f{background:var(--bronze);color:var(--carvao)}
+.btn.f::before{background:var(--areia)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+
+/* topo */
+.topo{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(22,20,19,.94);backdrop-filter:blur(8px);color:var(--areia);padding-block:14px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--carvao);z-index:10}
+.topo .in{display:flex;align-items:center;gap:24px}
+.logo{display:block;width:150px;color:var(--bronze)}
+.logo svg{display:block;width:100%;height:auto}
+nav{margin-left:auto;display:flex;gap:26px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:400}
+nav a{text-decoration:none;color:#d8cfc4}
+nav a:hover{color:var(--bronze)}
+.mnu{display:none;margin-left:auto}
+@media(max-width:900px){nav{display:none}.mnu{display:inline-flex}nav.on{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--carvao);padding:8px max(5vw,16px) 20px}nav.on a{padding:14px 0;border-bottom:1px solid #2e2a27}}
+
+/* hero: filme em tela cheia, camadas entram com a rolagem */
+.hero{position:relative;height:100svh;margin-top:calc(-1 * var(--th,64px));background:#0d0c0b;color:var(--areia)}
+html.cine .hero{height:230svh}
+.hero .palco{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:flex-end}
+.hero .cena{position:absolute;inset:0;transform-origin:50% 45%;will-change:transform}
+.hero .cena img,.hero .cena video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .cena video{opacity:0;transition:opacity 1.2s ease}
+.hero .cena video.ok{opacity:1}
+.hero .veu{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(13,12,11,.6),rgba(13,12,11,0) 20%,rgba(13,12,11,.1) 40%,rgba(13,12,11,.9))}
+.hero .veu2{position:absolute;inset:0;pointer-events:none;background:rgba(13,12,11,.45);opacity:var(--veu,1)}
+.hero .tx{position:relative;z-index:1;width:100%;max-width:1240px;margin:0 auto;padding-top:calc(var(--th,64px) + 28px);padding-bottom:calc(clamp(56px,10vh,120px) + env(safe-area-inset-bottom,0px));padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.hero h1{font-size:clamp(40px,5.6vw,76px);max-width:13ch}
+.hero .lead{color:#d8cfc4}
+.hero .olho{color:var(--bronze)}
+.hero .sig{margin-top:28px;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--bronze);font-weight:400}
+.hero .role{position:absolute;z-index:1;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:none;flex-direction:column;align-items:center;gap:12px;font-size:11px;font-weight:400;letter-spacing:.34em;text-transform:uppercase;color:#cfc4b6;pointer-events:none}
+html.cine .hero .role{display:flex}
+.hero .role i{display:block;width:1px;height:46px;background:linear-gradient(var(--bronze),transparent);transform-origin:top;animation:role 2.4s cubic-bezier(.7,0,.2,1) infinite}
+@keyframes role{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}50.1%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.topo.vid,.topo.vid.min{background:transparent;backdrop-filter:none}
+@media(max-width:640px){.hero .tx{padding-bottom:calc(36px + env(safe-area-inset-bottom,0px))}.hero .olho{font-size:11px;letter-spacing:.24em;margin-bottom:14px}.hero h1{font-size:clamp(32px,9.4vw,44px)}.hero .lead{font-size:16px;line-height:1.55;margin-top:16px}.hero .sig{margin-top:16px;font-size:11px;letter-spacing:.24em}.hero .ctas{margin-top:24px;gap:10px}.hero .ctas .btn{min-height:44px;padding:0 16px;font-size:11px;letter-spacing:.14em}}
+.hero.aperta .lead{display:none}
+.hero.aperta2 .sig{display:none}
+
+/* grids */
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px);margin-top:56px}
+@media(max-width:820px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+.pil{border-top:1px solid var(--rule);padding-top:26px}
+.pil .n{font-size:52px;font-weight:200;color:var(--bronze2);line-height:1;margin-bottom:18px;display:block}
+.pil p{color:var(--mut);margin-top:12px}
+
+/* ambientes */
+.amb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px}
+@media(max-width:820px){.amb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.amb figure{margin:0;position:relative;aspect-ratio:4/5;overflow:hidden;color:var(--areia)}
+.amb figure svg{position:absolute;inset:0;width:100%;height:100%}
+.amb figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 20px;font-size:14px;letter-spacing:.2em;text-transform:uppercase;font-weight:400;background:linear-gradient(transparent,rgba(22,20,19,.6))}
+.obs{font-size:13px;color:var(--mut);margin-top:16px}
+
+/* arquitetos */
+.lista{list-style:none;padding:0;margin:0}
+.lista li{padding:16px 0;border-top:1px solid #34302c;display:flex;gap:16px}
+.lista li::before{content:"";flex:none;width:18px;height:1px;background:var(--bronze);margin-top:14px}
+.etapas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-top:72px;border-top:1px solid #34302c}
+.etapas div{padding:24px 18px 0 0}
+.etapas b{display:block;font-weight:200;font-size:40px;color:var(--bronze);line-height:1;margin-bottom:14px}
+.etapas h3{font-size:19px;font-weight:400;margin-bottom:8px}
+.etapas p{font-size:15px;color:#b9aea3}
+@media(max-width:980px){.etapas{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}}
+@media(max-width:560px){.etapas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:32px}
+form .w{grid-column:1/-1}
+label{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#b9aea3;margin-bottom:8px;font-weight:400}
+input,select{width:100%;min-height:50px;font:300 16px "Jost",sans-serif;background:transparent;color:var(--areia);border:0;border-bottom:1px solid #5a514a;padding:8px 0;border-radius:0}
+select option{color:var(--ink)}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
+.ok{grid-column:1/-1;color:var(--bronze);font-size:15px}
+
+/* repertorio */
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+.tags span{border:1px solid var(--rule);padding:10px 18px;font-size:15px}
+
+/* qualidade */
+.ql{list-style:none;padding:0;margin:0;counter-reset:q}
+.ql li{padding:18px 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:48px minmax(0,1fr)}
+.ql li::before{counter-increment:q;content:counter(q,upper-roman);color:var(--bronze2);font-weight:400}
+
+/* projetos */
+.proj{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;margin-top:48px}
+.proj div{background:var(--carvao2);min-height:320px;display:flex;align-items:flex-end;padding:28px;color:#b9aea3;position:relative;overflow:hidden}
+.proj div:first-child{grid-row:span 2;min-height:520px}
+.proj div svg{position:absolute;inset:0;width:100%;height:100%}
+.proj span{position:relative;font-size:14px;letter-spacing:.16em;text-transform:uppercase}
+@media(max-width:820px){.proj{grid-template-columns:minmax(0,1fr)}.proj div:first-child{min-height:340px}}
+
+/* fundadores */
+.pes{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;align-items:start;padding-top:28px;border-top:1px solid var(--rule)}
+.pes .rt{aspect-ratio:3/4;background:var(--areia2);display:grid;place-items:center;color:var(--bronze2);font-size:28px;font-weight:200}
+.pes h3{margin-bottom:4px}
+.pes small{display:block;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--bronze2);margin-bottom:12px;font-weight:400}
+.pes p{color:var(--mut)}
+
+/* contato e rodape */
+.ct{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:56px;border-top:1px solid #34302c;padding-top:28px}
+.ct b{display:block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--bronze);font-weight:400;margin-bottom:8px}
+.ct span{color:#8f857c}
+@media(max-width:820px){.ct{grid-template-columns:repeat(2,minmax(0,1fr))}}
+footer{background:#0f0e0d;color:#8f857c;font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
+footer .logo{width:120px}
+
+/* fotos */
+/* preloader: o A enche de cor e a gente entra nele */
+html.pre{overflow:hidden}
+#pre{position:fixed;inset:0;z-index:50;display:grid;place-items:center;pointer-events:none}
+#pre[hidden]{display:none}
+#pre .fundo{position:absolute;inset:0;background:#0d0c0b;transition:opacity 1.5s cubic-bezier(.5,0,.2,1) .35s}
+#pre .a{position:relative;width:min(22vw,120px);height:auto;overflow:visible;transform-origin:50% 66%;transition:transform 1.7s cubic-bezier(.7,0,.25,1),filter 1.5s ease,opacity 1.3s ease .35s}
+#pre .pct{position:absolute;left:0;right:0;top:calc(50% + min(15vw,82px));text-align:center;font-size:11px;font-weight:400;letter-spacing:.4em;color:#7d736a;font-variant-numeric:tabular-nums;transition:opacity .5s}
+#pre .fumaca{position:absolute;inset:-20%;opacity:0;background:radial-gradient(closest-side at 50% 58%,rgba(189,149,127,.32),transparent),radial-gradient(closest-side at 38% 46%,rgba(241,236,229,.14),transparent 70%),radial-gradient(closest-side at 64% 40%,rgba(241,236,229,.12),transparent 70%);filter:blur(40px);transform:scale(.3)}
+#pre.entra .fundo{opacity:0}
+#pre.entra .a{transform:scale(26);filter:blur(16px);opacity:0}
+#pre.entra .pct{opacity:0}
+#pre.entra .fumaca{animation:fumaca 2.2s cubic-bezier(.3,0,.2,1) forwards}
+@keyframes fumaca{0%{opacity:0;transform:scale(.3)}35%{opacity:1}100%{opacity:0;transform:scale(2.4)}}
+html.pre .hero .cena{transform:scale(1.18);filter:blur(14px)}
+.hero .cena.chega{transition:transform 2.4s cubic-bezier(.2,.7,.2,1),filter 2s ease}
+.amb figure img,.proj div img,.gal figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ind{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:stretch}
+.ind-img{position:relative;overflow:hidden;min-height:520px}
+.ind-img img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover}
+.ind-tx{display:flex;align-items:center}
+@media(max-width:860px){.ind{grid-template-columns:minmax(0,1fr)}.ind-img{min-height:62vw}}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px}
+.gal figure{margin:0;position:relative;aspect-ratio:3/4;overflow:hidden;color:var(--areia)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 20px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;background:linear-gradient(transparent,rgba(22,20,19,.65))}
+@media(max-width:700px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gal figure:hover img{transform:scale(1.07);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.qimg,.eimg{margin:40px 0 0;aspect-ratio:4/5;overflow:hidden;position:relative;max-width:460px}
+.qimg img,.eimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.proj div{min-height:340px}
+.proj span{z-index:1}
+
+.pbimg{margin:48px 0 0;aspect-ratio:4/5;overflow:hidden;position:relative;max-width:440px}
+.pbimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frase{position:relative;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden;color:#F1ECE5;background:#161413}
+.frase>img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover}
+.frase::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,20,19,0) 40%,rgba(22,20,19,.72))}
+.frase .band{position:relative;z-index:1;width:100%}
+.frase h2{font-size:clamp(34px,5vw,68px);max-width:17ch}
+#contato{position:relative;overflow:hidden}
+#contato .ctbg{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;opacity:.28}
+#contato .in{position:relative}
+
+/* movimento */
+.topo{transition:padding .6s cubic-bezier(.2,.7,.2,1),background .6s}
+.topo.min{padding-block:8px;background:rgba(22,20,19,.98)}
+.logo svg{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.topo.min .logo svg{transform:scale(.88);transform-origin:left center}
+nav a{position:relative;transition:color .5s}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--bronze);transform:scaleX(0);transition:transform .6s cubic-bezier(.7,0,.2,1)}
+nav a:hover::after{transform:scaleX(1)}
+.mv .rv{opacity:0;transform:translateY(34px);transition:opacity 1.4s cubic-bezier(.2,.7,.2,1),transform 1.4s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.mv .rv.on{opacity:1;transform:none}
+.mv .tt .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.mv .tt .w>span{display:inline-block;transform:translateY(105%);opacity:0;transition:transform 1.3s cubic-bezier(.2,.7,.2,1),opacity 1.3s;transition-delay:var(--d,0s)}
+.mv .tt.on .w>span{transform:none;opacity:1}
+.mv .rvi{clip-path:inset(14% 0 0 0);transition:clip-path 1.8s cubic-bezier(.7,0,.2,1);transition-delay:var(--d,0s)}
+.mv .rvi>svg,.mv .rvi>img{transform:scale(1.14);transition:transform 2.4s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.mv .rvi.on{clip-path:inset(0 0 0 0)}
+.mv .rvi.on>svg,.mv .rvi.on>img{transform:scale(1.04)}
+.amb figure>img,.proj div>img{will-change:transform}
+.amb figure:hover>img{transform:scale(1.09);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.tags span{transition:background .5s,color .5s,border-color .5s}
+.tags span:hover{background:var(--carvao);color:var(--areia);border-color:var(--carvao)}
+input{transition:border-color .5s}
+input:focus{outline:none;border-bottom-color:var(--bronze)}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <clipPath id="lc"><rect x="-40" y="0" width="2000" height="232"/></clipPath>
+  <symbol id="atratto" viewBox="0 0 1760 280">
+   <g fill="currentColor">
+    <g clip-path="url(#lc)">
+     <polygon points="204.17 253.32 128 73.77 51.83 253.32 36.17 246.68 128 30.24 219.83 246.68 204.17 253.32"/>
+     <polygon points="968.17 253.32 892 73.77 815.83 253.32 800.17 246.68 892 30.24 983.83 246.68 968.17 253.32"/>
+     <rect x="562" y="42" width="20" height="190"/>
+     <path d="M626,150h-54v-18h54c19.85,0,36-16.15,36-36s-16.150-36-36-36h-54v-18h54c29.78,0,54,24.22,54,54s-24.22,54-54,54Z"/>
+     <rect x="644" y="128.64" width="20" height="118.73" transform="translate(1.81 382.19) rotate(-32.62)"/>
+    </g>
+    <path d="M1607,233.5c-52.66,0-95.5-42.84-95.5-95.5s42.84-95.5,95.5-95.5,95.5,42.84,95.5,95.5-42.840,95.5-95.5,95.5ZM1607,61.5c-42.18,0-76.5,34.32-76.5,76.5s34.32,76.5,76.5,76.5,76.5-34.32,76.5-76.5-34.32-76.5-76.5-76.5Z"/>
+    <polygon points="362 42 308 42 308 60 362 60 362 232 382 232 382 60 438 60 438 42 382 42 362 42"/>
+    <polygon points="1112 42 1058 42 1058 60 1112 60 1112 232 1132 232 1132 60 1185 60 1185 42 1132 42 1112 42"/>
+    <polygon points="1416 42 1362 42 1342 42 1288 42 1288 60 1342 60 1342 232 1362 232 1362 60 1416 60 1416 42"/>
+   </g>
+  </symbol>
+  <linearGradient id="madeira" x1="0" x2="1"><stop offset="0" stop-color="#6b4c3a"/><stop offset="1" stop-color="#8a6450"/></linearGradient>
+  <linearGradient id="pedra" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#e6ded3"/><stop offset="1" stop-color="#cfc4b6"/></linearGradient>
+  <linearGradient id="luz" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3a322d"/><stop offset="1" stop-color="#211d1a"/></linearGradient>
+ </defs>
+</svg>
+
+<div id="pre" hidden aria-hidden="true">
+ <i class="fundo"></i>
+ <svg class="a" viewBox="30 24 196 214">
+  <defs><clipPath id="enche"><rect id="nivel" x="0" y="232" width="260" height="260"/></clipPath><clipPath id="cortaA"><rect x="0" y="0" width="260" height="232"/></clipPath></defs>
+  <g clip-path="url(#cortaA)">
+   <polygon fill="#3a3531" points="204.17 253.32 128 73.77 51.83 253.32 36.17 246.68 128 30.24 219.83 246.68 204.17 253.32"/>
+   <polygon fill="#BD957F" clip-path="url(#enche)" points="204.17 253.32 128 73.77 51.83 253.32 36.17 246.68 128 30.24 219.83 246.68 204.17 253.32"/>
+  </g>
+ </svg>
+ <span class="pct">0</span>
+ <i class="fumaca"></i>
+</div>
+
+<header class="topo">
+<meta name="robots" content="noindex, nofollow">
+ <div class="in">
+  <a class="logo" href="#inicio" aria-label="Atratto, início"><svg viewBox="0 0 1760 280"><use href="#atratto"/></svg></a>
+  <nav id="nav">
+   <a href="#atratto-sec">A Atratto</a><a href="galeria.html">Galeria</a><a href="acabamentos.html">Acabamentos</a><a href="#arquitetos">Para arquitetos</a><a href="#estudio">Estúdio</a><a href="#contato">Contato</a>
+  </nav>
+  <button class="btn mnu" id="mnu" aria-expanded="false" aria-controls="nav">Menu</button>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+ <div class="palco">
+  <div class="cena"><img src="img/hero.jpg" alt="Cozinha em madeira com ilha de pedra e bancada"></div>
+  <i class="veu"></i><i class="veu2"></i>
+  <div class="tx">
+   <span class="olho">Mobiliário planejado de alto padrão · Brasília</span>
+   <h1>Marcenaria pensada junto com a arquitetura.</h1>
+   <p class="lead">Cozinhas, closets, dormitórios, salas e banheiros desenvolvidos projeto a projeto, com capacidade industrial e acompanhamento até a instalação.</p>
+   <p class="sig">Design, praticidade e permanência</p>
+   <div class="ctas"><a class="btn f" href="#estudio">Agende uma visita</a><a class="btn" href="#arquitetos">Sou arquiteto</a></div>
+  </div>
+  <span class="role" aria-hidden="true">Role<i></i></span>
+ </div>
+</section>
+
+<section class="band" id="atratto-sec">
+ <div class="in g2">
+  <div><span class="olho">A Atratto</span><h2>A marca é nova. Seus fundadores, não.</h2><figure class="pbimg"><img src="img/maos-pb.jpg" alt="Mãos de marceneiro ajustando uma peça de madeira" loading="lazy"></figure></div>
+  <div>
+   <p class="lead" style="margin-top:0">Felipe Vaz e Bruno Vaz somam mais de 18 anos no mercado de móveis planejados de alto padrão. A Atratto nasce em Brasília para aproximar design, personalização e capacidade produtiva, em diálogo com quem projeta.</p>
+   <p class="lead">Uma operação enxuta, integrada a fábricas parceiras no Rio Grande do Sul. A Atratto conduz o projeto do primeiro estudo à instalação e responde pela experiência completa.</p>
+  </div>
+ </div>
+ <div class="in g3" id="pilares"></div>
+</section>
+
+<section class="ind dark" id="industria">
+ <div class="ind-img"><img src="img/fabrica-pb.jpg" alt="Vista aérea do parque fabril parceiro"></div>
+ <div class="band ind-tx"><div class="in">
+  <span class="olho">Capacidade produtiva</span>
+  <h2>Escala industrial, precisão de ateliê.</h2>
+  <p class="lead">Tecnologia, precisão e escala industrial das fábricas parceiras no Rio Grande do Sul, conduzidas pela sensibilidade do projeto personalizado.</p>
+ </div></div>
+</section>
+
+<section class="band s2" id="ambientes">
+ <div class="in">
+  <span class="olho">Ambientes</span>
+  <h2>Cada cômodo resolvido como parte do projeto.</h2>
+  <div class="amb" id="amb"></div>
+  <div class="ctas"><a class="btn" href="galeria.html">Ver galeria completa</a></div>
+ </div>
+</section>
+
+<section class="frase" aria-label="A capacidade da indústria a serviço da liberdade de criação">
+ <img src="img/arvore.jpg" alt="Mesa árvore em ripas de madeira com iluminação" loading="lazy">
+ <div class="band"><div class="in"><h2>A capacidade da indústria a serviço da liberdade de criação.</h2></div></div>
+</section>
+
+<section class="band dark" id="arquitetos">
+ <div class="in g2">
+  <div>
+   <span class="olho">Para arquitetos e designers de interiores</span>
+   <h2>O arquiteto é parceiro, não canal de indicação.</h2>
+   <p class="lead">Você não precisa de mais um fornecedor com catálogo. Precisa de quem entenda o projeto, respeite a autoria, antecipe questões e conduza o mobiliário com responsabilidade.</p>
+   <figure class="pbimg"><img src="img/toque-pb.jpg" alt="Mão tocando um painel em muxarabi de madeira" loading="lazy"></figure>
+  </div>
+  <ul class="lista" id="parc"></ul>
+ </div>
+ <div class="in etapas" id="etapas"></div>
+</section>
+
+<section class="band dark2" id="cadastro">
+ <div class="in g2">
+  <div>
+   <span class="olho">Cadastro de parceiro</span>
+   <h2>Apresente seu escritório.</h2>
+   <p class="lead">Recebemos seu contato, enviamos a apresentação da Atratto e marcamos uma conversa no estúdio para conhecer seus projetos.</p>
+  </div>
+  <form id="f" novalidate>
+   <div><label for="f-nome">Nome</label><input id="f-nome" autocomplete="name" required></div>
+   <div><label for="f-esc">Escritório</label><input id="f-esc" autocomplete="organization"></div>
+   <div><label for="f-tel">WhatsApp</label><input id="f-tel" type="tel" autocomplete="tel" inputmode="tel"></div>
+   <div><label for="f-mail">E-mail</label><input id="f-mail" type="email" autocomplete="email"></div>
+   <div class="w"><label for="f-tipo">Tipo de projeto</label><select id="f-tipo"><option>Residencial</option><option>Corporativo</option><option>Os dois</option></select></div>
+   <div class="w"><button class="btn f" type="submit">Quero conversar</button></div>
+   <p class="ok" id="ok" hidden>Recebido. Nesta prévia o formulário ainda não envia; na versão final ele vai direto para o WhatsApp da Atratto.</p>
+  </form>
+ </div>
+</section>
+
+<section class="band" id="repertorio">
+ <div class="in g2">
+  <div><span class="olho">Personalização</span><h2>Um repertório para ir além do planejado convencional.</h2></div>
+  <div>
+   <p class="lead" style="margin-top:0">Cada possibilidade é estudada caso a caso, com viabilidade técnica, produtiva, de prazo e de custo confirmada antes da aprovação.</p>
+   <div class="tags" id="tags"></div>
+  </div>
+ </div>
+ <div class="in gal" id="gal"></div>
+ <div class="in ctas"><a class="btn" href="acabamentos.html">Conhecer os acabamentos</a></div>
+</section>
+
+<section class="band s2" id="qualidade">
+ <div class="in g2">
+  <div><span class="olho">Qualidade construtiva</span><h2>A qualidade não está só no que se vê.</h2><p class="lead">Está nas escolhas, nos materiais e na precisão de cada etapa, inclusive nos detalhes que não viram fotografia.</p><figure class="qimg"><img src="img/gaveta-pb.jpg" alt="Gaveta com divisórias internas em madeira"></figure></div>
+  <ul class="ql" id="ql"></ul>
+ </div>
+</section>
+
+<section class="band dark" id="projetos">
+ <div class="in">
+  <span class="olho">Repertório executado</span>
+  <h2>Do desenho especial à peça instalada.</h2>
+  <p class="lead">Projetos executados pelos parceiros industriais da Atratto. Os projetos assinados com arquitetos de Brasília entram aqui, com o nome de cada escritório.</p>
+  <div class="proj" id="proj"></div>
+ </div>
+</section>
+
+<section class="band" id="estudio">
+ <div class="in g2">
+  <div>
+   <span class="olho">Estúdio Atratto · Brasília</span>
+   <h2>Um estúdio boutique, com hora marcada.</h2>
+   <p class="lead">Não é uma loja de fluxo aberto. É um espaço de conversa, apresentação de materiais e desenvolvimento de ideias com arquitetos e clientes.</p>
+   <div class="ctas"><a class="btn f" href="#contato">Agendar visita</a></div>
+   <figure class="eimg"><img src="img/estudio.jpg" alt="Painel em muxarabi de madeira com mesa lateral"></figure>
+  </div>
+  <div id="fund"></div>
+ </div>
+</section>
+
+<section class="band dark" id="contato">
+ <img class="ctbg" src="img/contato-pb.jpg" alt="" loading="lazy">
+ <div class="in">
+  <span class="olho">Contato</span>
+  <h2>Se fizer sentido para o seu projeto, estudamos as possibilidades juntos.</h2>
+  <div class="ct">
+   <div><b>WhatsApp</b><span>a definir</span></div>
+   <div><b>E-mail</b><span>a definir</span></div>
+   <div><b>Instagram</b><span>a definir</span></div>
+   <div><b>Estúdio</b><span>Brasília, com hora marcada (endereço a definir)</span></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:36px">
+ <div class="in">
+  <span class="logo"><svg viewBox="0 0 1760 280" aria-label="Atratto"><use href="#atratto"/></svg></span>
+  <span>Mobiliário planejado de alto padrão · Brasília/DF</span>
+  <span>© 2026 Atratto</span>
+ </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const pil=[["I","Design","Transformar intenção em solução: proporção, materialidade, ergonomia e integração com a arquitetura. Raciocínio desde o início, não decoração no fim."],["II","Personalização","Soluções desenvolvidas para cada projeto, em vez de combinações de catálogo. Com método, estudo de alternativas e validação técnica."],["III","Permanência","Escolhas criteriosas, qualidade construtiva e estética que não depende de tendência. Ambientes que continuam fazendo sentido com o tempo."]];
+$('pilares').innerHTML=pil.map(p=>`<div class="pil"><span class="n">${p[0]}</span><h3>${p[1]}</h3><p>${p[2]}</p></div>`).join('');
+
+const amb=[["Cozinhas","cozinhas","Cozinha em madeira com mesa de jantar integrada"],["Closets","closets","Armários claros com cristaleira iluminada"],["Dormitórios","dormitorios","Dormitório com cabeceira estofada e iluminação embutida"],["Salas","salas","Sala com painel ripado escuro e estantes"],["Home office","home-office","Armário branco com bancada de trabalho junto à janela"],["Peças especiais","especiais","Cômoda curva em laca clara"]];
+$('amb').innerHTML=amb.map(([n,f,a])=>`<figure><img src="img/${f}.jpg" alt="${a}" loading="lazy"><figcaption>${n}</figcaption></figure>`).join('');
+const gal=[["Muxarabi","muxarabi","Mão tocando painel em muxarabi de madeira"],["Paramétrico","parametrico","Painel paramétrico de ripas de madeira com banco"],["Curvos","curvo","Parede curva ripada com iluminação indireta"],["Porta mimetizada","mimetizada","Detalhe de dobradiça oculta em porta mimetizada"],["Puxador com tela","telinha","Puxador usinado com tela trançada em madeira"],["Vidro canelado","canelado","Porta de vidro canelado em cozinha clara"]];
+$('gal').innerHTML=gal.map(([n,f,a])=>`<figure><img src="img/${f}.jpg" alt="${a}" loading="lazy"><figcaption>${n}</figcaption></figure>`).join('');
+
+$('parc').innerHTML=["Respeito à autoria e à intenção do projeto","Diálogo técnico, sem impor linguagem","Transparência sobre viabilidade, custos e prazos","Comunicação organizada e retorno em cada etapa","Compromisso com o que foi acordado","Responsabilidade quando algo exige correção"].map(t=>`<li>${t}</li>`).join('');
+
+$('etapas').innerHTML=[["Escuta","Necessidades do cliente, intenção do arquiteto e cronograma."],["Estudo","Desenvolvimento inicial, alternativas e orçamento."],["Projeto","Levantamento técnico e projeto executivo validado."],["Produção","Liberação com aprovação clara e prazos acompanhados."],["Entrega","Logística, instalação cuidadosa e conferência final."],["Depois","Orientação de uso, assistência e relacionamento."]].map((e,i)=>`<div><b>${i+1}</b><h3>${e[0]}</h3><p>${e[1]}</p></div>`).join('');
+
+$('tags').innerHTML=["Elementos curvos","Entalhes e desenhos especiais","Pinturas e acabamentos personalizados","Vidros","Lâminas","Estruturas metálicas","Painéis e portas especiais","Elementos vazados","Aplicações têxteis"].map(t=>`<span>${t}</span>`).join('');
+
+$('ql').innerHTML=["Especificação e espessura dos painéis","Revestimentos, bordas e encontros","Esquadro, estabilidade e acabamento de frentes e laterais","Ferragens, corrediças e fechamento suave","Componentes metálicos e facilidade de manutenção","Adequação de cada solução ao uso previsto"].map(t=>`<li><span>${t}</span></li>`).join('');
+
+const pj=[["torralba","Ilha de closet com gavetas e iluminação","Closet com ilha"],["curvo-bar","Bar com parede curva ripada e banquetas","Parede curva ripada"],["ilha","Cozinha com ilha curva em madeira clara","Ilha com canto curvo"]];
+$('proj').innerHTML=pj.map(([f,a,n])=>`<div><img src="img/${f}.jpg" alt="${a}" loading="lazy"><span>${n}</span></div>`).join('');
+
+$('fund').innerHTML=[["Felipe Vaz","Coordenação comercial","Relacionamento com arquitetos e clientes, desenvolvimento comercial e atendimento consultivo."],["Bruno Vaz","Coordenação operacional","Projeto técnico, interface com os parceiros industriais, produção, logística e instalação."]].map(p=>`<div class="pes" style="margin-bottom:28px"><div class="rt">${p[0][0]}</div><div><h3>${p[0]}</h3><small>${p[1]}</small><p>${p[2]}</p></div></div>`).join('');
+
+const nav=$('nav'),m=$('mnu');
+m.addEventListener('click',()=>{const on=nav.classList.toggle('on');m.setAttribute('aria-expanded',on)});
+nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('on');m.setAttribute('aria-expanded','false')}});
+$('f').addEventListener('submit',e=>{e.preventDefault();$('ok').hidden=false});
+
+/* movimento: só com JS e sem 'reduzir movimento' */
+const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const topo=document.querySelector('.topo');
+addEventListener('scroll',()=>topo.classList.toggle('min',scrollY>40),{passive:true});
+const html=document.documentElement;
+const vert=innerWidth<innerHeight; /* decide uma vez: celular em pé = vídeo vertical, sem trocar depois */
+const arq='video/abertura-'+(vert?'v':'h');
+let comeca=()=>{};
+const hero=$('inicio'),cena=hero.querySelector('.cena');
+let hv=null;
+const tx=hero.querySelector('.tx');
+const th=()=>{html.style.setProperty('--th',topo.offsetHeight+'px');hero.classList.remove('aperta','aperta2');if(tx.offsetHeight>innerHeight)hero.classList.add('aperta');if(tx.offsetHeight>innerHeight)hero.classList.add('aperta2')};th();addEventListener('resize',th);addEventListener('load',th);
+if(!calmo){
+ html.classList.add('cine');
+ hv=document.createElement('video');
+ hv.muted=true;hv.loop=true;hv.playsInline=true;hv.setAttribute('playsinline','');hv.setAttribute('aria-hidden','true');hv.preload='auto';hv.poster=arq+'.jpg';
+ cena.appendChild(hv);
+ hv.addEventListener('playing',()=>hv.classList.add('ok'),{once:true});
+ if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{if(!hv.src)return;e.isIntersecting?hv.play().catch(()=>{}):hv.pause()})).observe(hero);
+ /* camadas do hero entram e saem conforme a rolagem (volta também) */
+ const cam=[...hero.querySelectorAll('.tx>*')],role=hero.querySelector('.role'),veu=hero.querySelector('.veu2');
+ const cl=(x)=>x<0?0:x>1?1:x;
+ let pend=false;
+ const rola=()=>{
+  pend=false;
+  const r=hero.getBoundingClientRect(),vh=innerHeight,p=cl(-r.top/Math.max(1,r.height-vh));
+  cena.style.transform=`scale(${(1+p*.07).toFixed(4)})`;
+  veu.style.setProperty('--veu',cl((p-.04)/.3).toFixed(3));
+  role.style.opacity=(1-cl(p/.06)).toFixed(3);
+  cam.forEach((el,i)=>{
+   const a=cl((p-(.07+i*.065))/.2);
+   el.style.opacity=a.toFixed(3);
+   el.style.transform=`translateY(${((1-a)*30).toFixed(1)}px)`;
+   el.style.filter=a<1?`blur(${((1-a)*6).toFixed(1)}px)`:'';
+   el.style.pointerEvents=a>.5?'':'none';
+  });
+  topo.classList.toggle('vid',r.bottom>vh+2);
+ };
+ addEventListener('scroll',()=>{if(!pend){pend=true;requestAnimationFrame(rola)}},{passive:true});
+ addEventListener('resize',rola);
+ rola();
+ /* teclado: ao focar um botão do hero, rola até as camadas aparecerem */
+ hero.querySelector('.tx').addEventListener('focusin',()=>{const r=hero.getBoundingClientRect(),alvo=scrollY+r.top+.7*(r.height-innerHeight);if(scrollY<alvo-4)scrollTo({top:alvo,behavior:'auto'})});
+}
+if(!calmo&&'IntersectionObserver' in window){
+ document.documentElement.classList.add('mv');
+ const alvo=[];
+ document.querySelectorAll('h2').forEach(h=>{
+  const ws=h.textContent.trim().split(/\s+/);
+  h.innerHTML=ws.map((w,i)=>`<span class="w"><span style="--d:${(i*0.07).toFixed(2)}s">${w}</span></span>`).join(' ');
+  h.classList.add('tt');alvo.push(h);
+ });
+ const sel='.olho,.lead,.sig,.ctas,.pil,.lista li,.etapas>div,.tags span,.ql li,.pes,.ct>div,form>div,.obs,.proj span,footer .in>*';
+ document.querySelectorAll(sel).forEach(el=>{
+  if(el.closest('.hero'))return;
+  const irm=[...el.parentElement.children].filter(c=>c.matches(sel));
+  el.style.setProperty('--d',(Math.min(irm.indexOf(el),8)*0.09+0.15).toFixed(2)+'s');
+  el.classList.add('rv');alvo.push(el);
+ });
+ document.querySelectorAll('.amb figure,.proj>div,.gal figure,.qimg,.eimg,.ind-img,.pbimg').forEach((el,i,a)=>{
+  const irm=[...el.parentElement.children];
+  el.style.setProperty('--d',(irm.indexOf(el)%3*0.15).toFixed(2)+'s');
+  el.classList.add('rvi');alvo.push(el);
+ });
+ const io=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('on',e.isIntersecting)}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+ comeca=()=>alvo.forEach(el=>io.observe(el));
+ /* parallax suave nas imagens */
+ const par=[...document.querySelectorAll('.proj>div>img,.ind-img>img,.eimg>img,.frase>img,.ctbg')];
+ let pend=false;
+ const mexe=()=>{pend=false;const vh=innerHeight;par.forEach(s=>{const r=s.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const k=((r.top+r.height/2)-vh/2)/vh;s.style.translate=`0 ${(k*-40).toFixed(1)}px`})};
+ addEventListener('scroll',()=>{if(!pend){pend=true;requestAnimationFrame(mexe)}},{passive:true});
+ mexe();
+}
+/* preloader: o A enche de cor conforme o filme carrega; depois entramos nele */
+let visto=false;try{visto=sessionStorage.getItem('atr-intro')==='1'}catch(e){}
+const pre=$('pre');
+const toca=src=>{hv.src=src;hv.play().catch(()=>{})};
+if(!calmo&&!visto&&!location.hash){
+ pre.hidden=false;html.classList.add('pre');
+ const nivel=$('nivel'),pct=pre.querySelector('.pct');
+ let real=0,mostra=0,ult=performance.now(),pronto=null,fim=false;
+ const t0=ult;
+ fetch(arq+'.mp4').then(r=>{
+  if(!r.ok||!r.body)throw 0;
+  const tot=+r.headers.get('content-length')||0,ler=r.body.getReader(),partes=[];let n=0;
+  const passo=()=>ler.read().then(({done,value})=>{
+   if(done){real=1;pronto=URL.createObjectURL(new Blob(partes,{type:'video/mp4'}));return}
+   partes.push(value);n+=value.length;if(tot)real=Math.min(.99,n/tot);return passo();
+  });
+  return passo();
+ }).catch(()=>{pronto=arq+'.mp4';real=1});
+ const entra=()=>{
+  fim=true;
+  try{sessionStorage.setItem('atr-intro','1')}catch(e){}
+  toca(pronto||arq+'.mp4');
+  cena.classList.add('chega');
+  pre.classList.add('entra');html.classList.remove('pre');
+  setTimeout(comeca,600);
+  setTimeout(()=>{pre.hidden=true;cena.classList.remove('chega')},2600);
+ };
+ const anda=agora=>{
+  if(fim)return;
+  const dt=(agora-ult)/1000;ult=agora;
+  if(!pronto&&agora-t0>1200)real=Math.max(real,Math.min(.9,(agora-t0)/9000)); /* sem tamanho: avança devagar */
+  if(agora-t0>8000&&!pronto)pronto=arq+'.mp4',real=1; /* rede lenta: não segura o visitante */
+  mostra=Math.min(real,mostra+dt/1.9); /* enche em no mínimo ~1,9 s */
+  nivel.setAttribute('y',(232-mostra*204).toFixed(1));
+  pct.textContent=Math.round(mostra*100);
+  if(mostra>=1&&pronto){setTimeout(entra,280);return}
+  requestAnimationFrame(anda);
+ };
+ requestAnimationFrame(anda);
+}else{if(hv)toca(arq+'.mp4');comeca()}
+}
+</script>

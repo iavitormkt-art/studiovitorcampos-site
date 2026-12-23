@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Atratto galeria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+/* filtros */
+.filtros{position:sticky;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:15;background:rgba(241,236,229,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.filtros .in{display:flex;gap:clamp(18px,3vw,40px);overflow-x:auto;scrollbar-width:none;position:relative}
+.filtros .in::-webkit-scrollbar{display:none}
+.filtros button{flex:none;background:none;border:0;padding:20px 0 18px;font:400 13px "Jost",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);cursor:pointer;transition:color .5s}
+.filtros button:hover,.filtros button[aria-pressed=true]{color:var(--ink)}
+.filtros button sup{font-size:10px;letter-spacing:.05em;color:var(--bronze2);margin-left:4px}
+.marca{position:absolute;bottom:0;left:0;height:1px;background:var(--bronze2);width:0;transition:transform .7s var(--ease2),width .7s var(--ease2)}
+
+/* mosaico */
+.mos{display:flex;gap:clamp(10px,1.2vw,16px);align-items:flex-start;margin-top:clamp(28px,4vw,48px);transition:opacity .5s var(--ease)}
+.mos.sai{opacity:0}
+.col{flex:1;display:flex;flex-direction:column;gap:clamp(10px,1.2vw,16px)}
+.peca{margin:0;position:relative;overflow:hidden;background:var(--areia2);cursor:zoom-in;display:block;padding:0;border:0;width:100%;text-align:left;font:inherit;color:var(--areia)}
+.peca img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:0;transition:opacity 1s var(--ease),transform 1.6s var(--ease)}
+.peca img.ok{opacity:1}
+.peca span{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:400;background:linear-gradient(transparent,rgba(22,20,19,.62));opacity:0;transform:translateY(8px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.peca:hover img{transform:scale(1.06)}
+.peca:hover span,.peca:focus-visible span{opacity:1;transform:none}
+@media(hover:none){.peca span{opacity:1;transform:none;font-size:11px;padding:28px 12px 10px}}
+/* montagem: a foto se constrói ao entrar na tela */
+.mv .peca{background:transparent}
+.mv .peca img{clip-path:inset(100% 0 0 0);transform:scale(1.18);transition:clip-path 1.5s var(--ease2) var(--d,0s),opacity 1s var(--ease) var(--d,0s),transform 2.2s var(--ease) var(--d,0s)}
+.mv .peca.on img{clip-path:inset(0 0 0 0);transform:scale(1)}
+.mv .peca.on:hover img{transform:scale(1.06);transition:transform 1.6s var(--ease)}
+.ponte{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.ponte figure{margin:0;aspect-ratio:4/3;position:relative;overflow:hidden}
+.ponte figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:820px){.ponte{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <clipPath id="lc"><rect x="-40" y="0" width="2000" height="232"/></clipPath>
+ <symbol id="atratto" viewBox="0 0 1760 280"><g fill="currentColor"><g clip-path="url(#lc)"><polygon points="204.17 253.32 128 73.77 51.83 253.32 36.17 246.68 128 30.24 219.83 246.68 204.17 253.32"/><polygon points="968.17 253.32 892 73.77 815.83 253.32 800.17 246.68 892 30.24 983.83 246.68 968.17 253.32"/><rect x="562" y="42" width="20" height="190"/><path d="M626,150h-54v-18h54c19.85,0,36-16.15,36-36s-16.150-36-36-36h-54v-18h54c29.78,0,54,24.22,54,54s-24.22,54-54,54Z"/><rect x="644" y="128.64" width="20" height="118.73" transform="translate(1.81 382.19) rotate(-32.62)"/></g><path d="M1607,233.5c-52.66,0-95.5-42.84-95.5-95.5s42.84-95.5,95.5-95.5,95.5,42.84,95.5,95.5-42.840,95.5-95.5,95.5ZM1607,61.5c-42.18,0-76.5,34.32-76.5,76.5s34.32,76.5,76.5,76.5,76.5-34.32,76.5-76.5-34.320-76.5-76.5-76.5Z"/><polygon points="362 42 308 42 308 60 362 60 362 232 382 232 382 60 438 60 438 42 382 42 362 42"/><polygon points="1112 42 1058 42 1058 60 1112 60 1112 232 1132 232 1132 60 1185 60 1185 42 1132 42 1112 42"/><polygon points="1416 42 1362 42 1342 42 1288 42 1288 60 1342 60 1342 232 1362 232 1362 60 1416 60 1416 42"/></g></symbol>
+</defs></svg>
+
+<header class="topo"><div class="in">
+ <a class="logo" href="./" aria-label="Atratto, início"><svg viewBox="0 0 1760 280"><use href="#atratto"/></svg></a>
+ <nav id="nav"><a href="./">Início</a><a href="galeria.html" aria-current="page">Galeria</a><a href="acabamentos.html">Acabamentos</a><a href="./#arquitetos">Para arquitetos</a><a href="./#estudio">Estúdio</a><a href="./#contato">Contato</a></nav>
+ <button class="btn mnu" id="mnu" aria-expanded="false" aria-controls="nav">Menu</button>
+</div></header>
+
+<main>
+<section class="band cab"><div class="in">
+ <span class="olho">Galeria</span>
+ <h1>Ambientes que começam no projeto.</h1>
+ <p class="lead">Cozinhas, livings, dormitórios, closets e peças autorais executados pelos parceiros industriais da Atratto. Toque em qualquer foto para ver em tela cheia.</p>
+</div></section>
+
+<div class="filtros" role="toolbar" aria-label="Filtrar por ambiente"><div class="in" id="fil"><span class="marca" id="marca"></span></div></div>
+
+<section class="band" style="padding-top:0" aria-live="polite">
+ <div class="in"><div class="mos" id="mos"></div></div>
+</section>
+
+<section class="band s2"><div class="in ponte">
+ <div>
+  <span class="olho">Acabamentos</span>
+  <h2>Por trás de cada ambiente, uma escolha de material.</h2>
+  <p class="lead">Lacas, frisos, telas, vidros, puxadores usinados e madeiras. Veja o repertório de acabamentos que a Atratto apresenta no estúdio.</p>
+  <div class="ctas"><a class="btn" href="acabamentos.html">Ver acabamentos</a></div>
+ </div>
+ <figure><img src="img/g/raffia-4-p.jpg" alt="Detalhe da tela Raffia em frente de madeira" loading="lazy"></figure>
+</div></section>
+
+<section class="band dark fim"><div class="in">
+ <span class="olho">Estúdio Atratto · Brasília</span>
+ <h2>Viu um ambiente que tem a ver com o seu projeto?</h2>
+ <p class="lead" style="margin-inline:auto">Traga a referência para o estúdio. Estudamos as possibilidades juntos, com viabilidade, prazo e custo confirmados antes da aprovação.</p>
+ <div class="ctas"><a class="btn f" href="./#contato">Agendar visita</a><a class="btn" href="./#arquitetos">Sou arquiteto</a></div>
+</div></section>
+</main>
+
+<footer class="band" style="padding-block:36px"><div class="in">
+ <span class="logo"><svg viewBox="0 0 1760 280" aria-label="Atratto"><use href="#atratto"/></svg></span>
+ <span>Mobiliário planejado de alto padrão · Brasília/DF</span><span>© 2026 Atratto</span>
+</div></footer>
+
+<script src="base.js"></script>
+<script>
+{
+const D=[["ludwig-10", "cozinhas", "Cozinha em madeira com ilha de pedra", 1080, 1349], ["cozinhas-7-p", "cozinhas", "Cozinha verde com armários em laca", 1280, 854], ["laca-ambiente-4", "cozinhas", "Cozinha com frentes verdes em laca", 933, 1400], ["ludwig-9", "cozinhas", "Cozinha em madeira integrada à mesa de jantar", 1080, 1349], ["curvo-6", "cozinhas", "Ilha de canto curvo com banquetas", 1050, 1400], ["fdsfsd-p", "cozinhas", "Bancada em madeira com luz natural", 1080, 1350], ["vecchio-6-p", "cozinhas", "Cozinha verde com cuba de pedra escura", 1080, 1080], ["laca-ambiente-5", "cozinhas", "Gavetas verdes com puxador concha", 933, 1400], ["provence-1", "cozinhas", "Cristaleira iluminada com frentes Provence", 933, 1400], ["ludwig-2", "cozinhas", "Gaveta com divisórias internas em madeira", 1050, 1400], ["euronobre-1", "cozinhas", "Cristaleira de vidro com perfil preto", 960, 1280], ["livings-2-p", "salas", "Living com painel ripado escuro", 933, 1400], ["ripado-1", "salas", "Sala com painel ripado e estante", 1400, 933], ["metal-house-1", "salas", "Estante metálica com nichos em madeira", 1400, 933], ["livings-5-p", "salas", "Painel de TV com bancada suspensa", 1400, 933], ["frisou-1", "salas", "Painel em madeira com prateleiras iluminadas", 1050, 1400], ["ludwig-13-p", "salas", "Aparador com portas circulares em madeira", 1120, 1400], ["usinagem-passantes", "salas", "Painel usinado com furos passantes", 787, 1400], ["salas-ludwig-detalhes-25", "salas", "Nicho curvo em madeira com vasos", 1050, 1400], ["fronti-tela-sling-movel-curvo", "salas", "Móvel curvo com frente em tela", 1400, 1291], ["dormitorios-6-p", "dormitorios", "Dormitório com cabeceira estofada e luz embutida", 1400, 933], ["dormitorios-5-p", "dormitorios", "Dormitório com cabeceira em arcos", 1400, 933], ["geometrico-1", "dormitorios", "Cabeceira geométrica verde", 1400, 933], ["raffia-2", "dormitorios", "Dormitório com armário em palhinha", 1400, 933], ["vecchio-2", "dormitorios", "Suíte com armário cinza e bancada", 1400, 933], ["negativo-1", "dormitorios", "Quarto infantil com marcenaria clara", 1400, 933], ["curve-1", "dormitorios", "Penteadeira curva em madeira", 1080, 1350], ["ludwig-16-p", "dormitorios", "Cômoda curva em laca clara", 1120, 1400], ["salento-p", "dormitorios", "Armário branco com bancada junto à janela", 1048, 1400], ["torralba-2", "closets", "Closet com ilha de gavetas", 1400, 817], ["vidro-liso-1", "closets", "Armário claro com vitrine iluminada", 1050, 1400], ["banheiros-4-p", "closets", "Banheiro claro com bancada suspensa", 750, 437], ["ludwig-19", "closets", "Armário com portas de vidro e luz interna", 1050, 1400], ["porta-de-passagem", "closets", "Portas de passagem brancas", 1050, 1400], ["moon-1", "closets", "Armário com puxador Moon", 1080, 1350], ["cavitta-1", "closets", "Corredor com frentes em madeira escura", 787, 1400], ["ripado-4", "closets", "Corredor com ripado iluminado", 600, 900], ["curvo-1", "autoral", "Bar com parede curva ripada", 1400, 933], ["mesa-arvore-2", "autoral", "Mesa árvore em ripas com iluminação", 1400, 1050], ["muxarabi-4", "autoral", "Painel em muxarabi com mesa lateral", 1050, 1400], ["ludwig-14", "autoral", "Painel paramétrico com banco integrado", 933, 1400], ["curvo-4", "autoral", "Parede curva ripada com iluminação indireta", 933, 1400], ["mesa-arvore-1", "autoral", "Mesa árvore vista de baixo", 1050, 1400], ["muxarabi-15", "autoral", "Painel em muxarabi de madeira", 933, 1400], ["ludwig-5", "autoral", "Mesa com tampo em grelha de madeira", 1120, 1400], ["curvo-5", "autoral", "Parede curva ripada em ambiente corporativo", 933, 1400], ["muxarabi-16", "autoral", "Mão tocando painel em muxarabi", 1050, 1400], ["mesa-arvore-4", "autoral", "Ripas da mesa árvore com luz", 1400, 933], ["ludwig-17-p", "autoral", "Madeira usinada com vazados", 1120, 1400], ["muxarabi-9", "autoral", "Detalhe do muxarabi em perspectiva", 1050, 1400]];
+const CAT=[["todos","Todos"],["cozinhas","Cozinhas"],["salas","Livings"],["dormitorios","Dormitórios"],["closets","Closets e banhos"],["autoral","Marcenaria autoral"]];
+/* "Todos" mistura as categorias, para o mosaico não ficar em blocos */
+const porCat={};D.forEach(d=>(porCat[d[1]]=porCat[d[1]]||[]).push(d));
+const mistura=[];for(let k=0;mistura.length<D.length;k++)Object.values(porCat).forEach(l=>{if(l[k])mistura.push(l[k])});
+
+const fil=document.getElementById('fil'),marca=document.getElementById('marca'),mos=document.getElementById('mos');
+CAT.forEach(([c,n])=>{const b=document.createElement('button');b.dataset.c=c;b.setAttribute('aria-pressed',c==='todos');
+ b.innerHTML=`${n}<sup>${c==='todos'?D.length:porCat[c].length}</sup>`;fil.appendChild(b)});
+const moveMarca=b=>{marca.style.width=b.offsetWidth+'px';marca.style.transform=`translateX(${b.offsetLeft}px)`};
+
+let atual='todos',cols=0,obs=null;
+const nCols=()=>innerWidth<560?2:innerWidth<1000?3:4;
+const monta=()=>{
+ const itens=atual==='todos'?mistura:porCat[atual];
+ cols=nCols();
+ const cs=Array.from({length:cols},()=>({el:Object.assign(document.createElement('div'),{className:'col'}),h:0}));
+ itens.forEach((d,k)=>{
+  const [s,c,alt,w,h]=d;
+  const b=document.createElement('button');b.className='peca';b.type='button';
+  b.style.aspectRatio=`${w}/${h}`;b.setAttribute('aria-label',`Ampliar: ${alt}`);
+  b.innerHTML=`<img src="img/g/${s}.jpg" alt="${alt}" loading="${k<8?'eager':'lazy'}" decoding="async"><span>${alt}</span>`;
+  const im=b.querySelector('img');const ok=()=>im.classList.add('ok');im.complete?ok():im.addEventListener('load',ok);
+  b.onclick=()=>AT.abre(itens.map(x=>({src:`img/g/${x[0]}.jpg`,alt:x[2]})),k);
+  const alvo=cs.reduce((a,b)=>b.h<a.h?b:a);alvo.el.appendChild(b);alvo.h+=h/w;
+ });
+ mos.replaceChildren(...cs.map(c=>c.el));
+ if(AT.mv){
+  obs&&obs.disconnect();
+  obs=new IntersectionObserver(es=>{let n=0;es.forEach(e=>{if(e.isIntersecting){e.target.style.setProperty('--d',(n++*0.09).toFixed(2)+'s');e.target.classList.add('on');obs.unobserve(e.target)}})},{rootMargin:'0px 0px -4% 0px',threshold:.08});
+  mos.querySelectorAll('.peca').forEach(p=>obs.observe(p));
+ }
+};
+fil.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.dataset.c===atual)return;
+ atual=b.dataset.c;fil.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));moveMarca(b);
+ b.scrollIntoView({inline:'center',block:'nearest',behavior:AT.mv?'smooth':'auto'});
+ const topo=mos.getBoundingClientRect().top+scrollY-140;
+ if(!AT.mv){monta();return}
+ mos.classList.add('sai');
+ setTimeout(()=>{monta();if(scrollY>topo)scrollTo({top:topo,behavior:'smooth'});mos.classList.remove('sai')},450);
+});
+addEventListener('resize',()=>{if(nCols()!==cols)monta();moveMarca(fil.querySelector('[aria-pressed=true]'))});
+monta();
+document.fonts.ready.then(()=>moveMarca(fil.querySelector('[aria-pressed=true]')));
+AT.revela('.cab .olho,.cab .lead,.ponte .olho,.ponte .lead,.ponte .ctas,.fim .olho,.fim .lead,.fim .ctas,footer .in>*');
+}
+</script>
+</body>
+</html>

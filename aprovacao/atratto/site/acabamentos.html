@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Atratto acabamentos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.ac-wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.ind{position:sticky;top:110px;list-style:none;margin:0;padding:0;border-left:1px solid var(--rule)}
+.ind a{display:flex;gap:14px;padding:9px 0 9px 18px;text-decoration:none;font-size:14px;color:var(--mut);position:relative;transition:color .5s}
+.ind a b{font-weight:400;color:var(--bronze2);width:26px;flex:none}
+.ind a::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:1px;background:var(--bronze2);transform:scaleY(0);transition:transform .6s var(--ease2)}
+.ind a.on{color:var(--ink)}.ind a.on::before{transform:scaleY(1)}
+@media(max-width:900px){.ac-wrap{grid-template-columns:minmax(0,1fr)}.ind{display:none}}
+.fam{padding-block:clamp(40px,6vw,88px);border-top:1px solid var(--rule)}
+.fam:first-child{border-top:0;padding-top:0}
+.fam-cab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.fam-cab .n{font-size:13px;letter-spacing:.28em;color:var(--bronze2);font-weight:400;display:block;margin-bottom:16px}
+.fam-cab p{color:var(--mut);font-size:18px;max-width:46ch}
+@media(max-width:700px){.fam-cab{grid-template-columns:minmax(0,1fr)}}
+.trilho{position:relative;margin-top:32px}
+.faixa{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px;cursor:grab}
+.faixa::-webkit-scrollbar{display:none}
+.faixa.arr{cursor:grabbing;scroll-snap-type:none}
+.am{flex:none;width:clamp(220px,26vw,320px);scroll-snap-align:start;margin:0;padding:0;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:zoom-in}
+.am .f{display:block;aspect-ratio:4/5;overflow:hidden;position:relative;background:var(--areia2)}
+.am img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
+.am:hover img{transform:scale(1.07)}
+.am .l{display:block;margin-top:12px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:400}
+.setas{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.setas button{width:44px;height:44px;border:1px solid var(--rule);background:none;cursor:pointer;font:300 20px "Jost",sans-serif;color:var(--ink);transition:border-color .4s,color .4s}
+.setas button:hover{border-color:var(--bronze2);color:var(--bronze2)}
+.mv .am{opacity:0;transform:translateX(40px);transition:opacity 1.2s var(--ease),transform 1.4s var(--ease);transition-delay:var(--d,0s)}
+.mv .trilho.on .am{opacity:1;transform:none}
+.nota{font-size:14px;color:var(--mut);margin-top:40px;max-width:60ch}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <clipPath id="lc"><rect x="-40" y="0" width="2000" height="232"/></clipPath>
+ <symbol id="atratto" viewBox="0 0 1760 280"><g fill="currentColor"><g clip-path="url(#lc)"><polygon points="204.17 253.32 128 73.77 51.83 253.32 36.17 246.68 128 30.24 219.83 246.68 204.17 253.32"/><polygon points="968.17 253.32 892 73.77 815.83 253.32 800.17 246.68 892 30.24 983.83 246.68 968.17 253.32"/><rect x="562" y="42" width="20" height="190"/><path d="M626,150h-54v-18h54c19.85,0,36-16.15,36-36s-16.150-36-36-36h-54v-18h54c29.78,0,54,24.22,54,54s-24.22,54-54,54Z"/><rect x="644" y="128.64" width="20" height="118.73" transform="translate(1.81 382.19) rotate(-32.62)"/></g><path d="M1607,233.5c-52.66,0-95.5-42.84-95.5-95.5s42.84-95.5,95.5-95.5,95.5,42.84,95.5,95.5-42.840,95.5-95.5,95.5ZM1607,61.5c-42.18,0-76.5,34.32-76.5,76.5s34.32,76.5,76.5,76.5,76.5-34.32,76.5-76.5-34.320-76.5-76.5-76.5Z"/><polygon points="362 42 308 42 308 60 362 60 362 232 382 232 382 60 438 60 438 42 382 42 362 42"/><polygon points="1112 42 1058 42 1058 60 1112 60 1112 232 1132 232 1132 60 1185 60 1185 42 1132 42 1112 42"/><polygon points="1416 42 1362 42 1342 42 1288 42 1288 60 1342 60 1342 232 1362 232 1362 60 1416 60 1416 42"/></g></symbol>
+</defs></svg>
+
+<header class="topo"><div class="in">
+ <a class="logo" href="./" aria-label="Atratto, início"><svg viewBox="0 0 1760 280"><use href="#atratto"/></svg></a>
+ <nav id="nav"><a href="./">Início</a><a href="galeria.html">Galeria</a><a href="acabamentos.html" aria-current="page">Acabamentos</a><a href="./#arquitetos">Para arquitetos</a><a href="./#estudio">Estúdio</a><a href="./#contato">Contato</a></nav>
+ <button class="btn mnu" id="mnu" aria-expanded="false" aria-controls="nav">Menu</button>
+</div></header>
+
+<main>
+<section class="band cab"><div class="in">
+ <span class="olho">Acabamentos</span>
+ <h1>O detalhe que se sente no toque.</h1>
+ <p class="lead">Um repertório de materiais e soluções para ir além do planejado convencional. No estúdio, cada amostra é apresentada ao vivo, para ver a cor na luz certa e sentir a textura na mão.</p>
+</div></section>
+<section class="band" style="padding-top:0"><div class="in ac-wrap">
+ <ul class="ind" id="ind"></ul>
+ <div id="fams"></div>
+</div>
+<div class="in"><p class="nota">Imagens de referência de acabamentos dos parceiros industriais. Cores, padrões e disponibilidade são confirmados caso a caso no projeto.</p></div>
+</section>
+<section class="band dark fim"><div class="in">
+ <span class="olho">Estúdio Atratto · Brasília</span>
+ <h2>Amostra boa é a que você segura.</h2>
+ <p class="lead" style="margin-inline:auto">Agende uma visita para ver os acabamentos pessoalmente e combinar materiais com o seu projeto.</p>
+ <div class="ctas"><a class="btn f" href="./#contato">Agendar visita</a><a class="btn" href="galeria.html">Ver galeria</a></div>
+</div></section>
+</main>
+
+<footer class="band" style="padding-block:36px"><div class="in">
+ <span class="logo"><svg viewBox="0 0 1760 280" aria-label="Atratto"><use href="#atratto"/></svg></span>
+ <span>Mobiliário planejado de alto padrão · Brasília/DF</span><span>© 2026 Atratto</span>
+</div></footer>
+
+<script src="base.js"></script>
+<script>
+{
+const D=[["antiqua-2", "lacas", "Antiqua", 1400, 907], ["antiqua-laca", "lacas", "Antiqua em laca", 933, 1400], ["laca-4", "lacas", "Laca alto brilho", 1050, 1400], ["laca-11", "lacas", "Laca com usinagem", 1050, 1400], ["laca-10", "lacas", "Laca texturizada", 1050, 1400], ["laca-3", "lacas", "Laca branca", 1050, 1400], ["friso-u", "frisos", "Friso U", 933, 1400], ["friso-u-em-melamina", "frisos", "Friso U em melamina", 933, 1400], ["painel-com-negativo-em-laca", "frisos", "Painel com negativo em laca", 1050, 1400], ["painel-com-negativo-melamina", "frisos", "Painel com negativo em melamina", 1120, 1400], ["laca-7", "frisos", "Relevo ripado", 1050, 1400], ["dsc09062", "telas", "Telas e vazados", 1400, 933], ["fronti-metal-2", "telas", "Fronti Metal", 1400, 1287], ["raffia-4-p", "telas", "Raffia", 1080, 1350], ["raffia-3-p", "telas", "Raffia com perfil", 787, 1400], ["puxador-lavoratti-com-telinha-1", "telas", "Lavoratti com telinha", 933, 1400], ["raffia-1", "telas", "Raffia em ambiente", 1050, 1400], ["linha-fronti-vidro-canelado-puxador-moon", "vidros", "Vidro canelado", 1082, 1400], ["vidro-canelado-1", "vidros", "Canelado em ambiente", 1050, 1400], ["vidro-liso-1", "vidros", "Vidro liso", 1050, 1400], ["euronobre-1", "vidros", "Perfil Euronobre", 960, 1280], ["canvas", "puxadores", "Canvas", 1400, 933], ["moon-2", "puxadores", "Moon", 1400, 933], ["salento", "puxadores", "Salento", 1400, 933], ["cavita-mdf-2", "puxadores", "Cavittá", 787, 1400], ["usinado-e-puxador-lavoratti", "puxadores", "Lavoratti usinado", 1082, 1400], ["moon-1", "puxadores", "Moon em ambiente", 1080, 1350], ["porta-mimetizada-de-giro-33", "portas", "Dobradiça oculta", 1050, 1400], ["porta-mimetizada-de-giro-25", "portas", "Porta mimetizada", 1050, 1400], ["porta-mimetizada-de-giro-12", "portas", "Puxador embutido", 1050, 1400], ["puxador-total-1", "portas", "Puxador total", 1050, 1400], ["hafele-1", "portas", "Ferragens Häfele", 893, 1339], ["ripado-4", "madeiras", "Ripado", 600, 900], ["muxarabi-10", "madeiras", "Muxarabi", 787, 1400], ["visages-1", "madeiras", "Visages", 1050, 1400], ["ludwig-1", "madeiras", "Organizadores em madeira", 1050, 1400]];
+const F=[["lacas","Lacas e frentes clássicas","Pintura em laca fosca ou alto brilho, na cor do projeto, com frentes lisas, usinadas ou almofadadas como a Antiqua."],
+["frisos","Frisos e relevos","Frisos, negativos e relevos usinados que desenham a superfície e brincam com a luz ao longo do dia."],
+["telas","Telas, palhinha e metal","Raffia, telas metálicas e trançados que dão textura, leveza e ventilação às frentes."],
+["vidros","Vidros e perfis","Vidro liso ou canelado em perfis finos de alumínio, para cristaleiras, closets e portas que mostram sem expor."],
+["puxadores","Puxadores usinados","Puxadores cavados na própria peça, como Moon, Canvas, Salento e Cavittá, para um desenho limpo e sem ruído."],
+["portas","Portas mimetizadas e ferragens","Portas que desaparecem na parede, dobradiças ocultas e ferragens de fechamento suave, que ninguém vê e todo mundo sente."],
+["madeiras","Madeiras, ripados e vazados","Lâminas naturais, ripados e muxarabis que trazem calor, ritmo e sombra ao ambiente."]];
+const R=["I","II","III","IV","V","VI","VII"];
+const grupo=c=>D.filter(d=>d[1]===c);
+document.getElementById('ind').innerHTML=F.map((f,k)=>`<li><a href="#${f[0]}"><b>${R[k]}</b>${f[1]}</a></li>`).join('');
+document.getElementById('fams').innerHTML=F.map((f,k)=>`<article class="fam" id="${f[0]}">
+ <div class="fam-cab"><div><span class="n">${R[k]} · ${grupo(f[0]).length} referências</span><h2>${f[1]}</h2></div><p>${f[2]}</p></div>
+ <div class="trilho"><div class="faixa">${grupo(f[0]).map((d,i)=>`<button class="am" type="button" data-f="${f[0]}" data-i="${i}" style="--d:${(i*0.1).toFixed(1)}s" aria-label="Ampliar: ${d[2]}"><span class="f"><img src="img/g/${d[0]}.jpg" alt="${d[2]}" loading="lazy" decoding="async"></span><span class="l">${d[2]}</span></button>`).join('')}</div>
+ <div class="setas"><button type="button" data-d="-1" aria-label="Anterior">‹</button><button type="button" data-d="1" aria-label="Próximo">›</button></div></div>
+</article>`).join('');
+
+document.querySelectorAll('.trilho').forEach(t=>{
+ const fx=t.querySelector('.faixa');let arrastou=false;
+ t.querySelectorAll('.setas button').forEach(b=>b.onclick=()=>fx.scrollBy({left:+b.dataset.d*fx.clientWidth*.8,behavior:AT.mv?'smooth':'auto'}));
+ /* arrastar com o mouse */
+ let x0=null,s0=0;
+ fx.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;x0=e.clientX;s0=fx.scrollLeft;arrastou=false});
+ addEventListener('pointermove',e=>{if(x0===null)return;const dx=e.clientX-x0;if(Math.abs(dx)>5){arrastou=true;fx.classList.add('arr')}fx.scrollLeft=s0-dx});
+ addEventListener('pointerup',()=>{if(x0===null)return;x0=null;fx.classList.remove('arr')});
+ fx.addEventListener('click',e=>{const b=e.target.closest('.am');if(!b)return;if(arrastou){e.preventDefault();arrastou=false;return}
+  AT.abre(grupo(b.dataset.f).map(d=>({src:`img/g/${d[0]}.jpg`,alt:d[2]})),+b.dataset.i)},true);
+ fx.addEventListener('dragstart',e=>e.preventDefault());
+ if(AT.io)AT.io.observe(t);
+});
+/* índice acompanha a leitura */
+if('IntersectionObserver' in window){
+ const ls=[...document.querySelectorAll('#ind a')];
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)ls.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+ document.querySelectorAll('.fam').forEach(f=>io.observe(f));
+}
+AT.revela('.cab .olho,.cab .lead,.fam-cab .n,.fam-cab p,.nota,.fim .olho,.fim .lead,.fim .ctas,footer .in>*');
+}
+</script>
+</body>
+</html>
