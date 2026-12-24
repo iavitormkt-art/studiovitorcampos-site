@@ -334,7 +334,7 @@
   .ig-acoes { flex: none; display: flex; align-items: center; gap: 13px; padding: 9px 12px 5px; } .ig-acoes i { flex: 1; }
   .ig-leg { flex: 1.35 1 0; min-height: 0; margin: 0 12px 10px; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; font-size: 11.5px; max-height: 47px; }
   .alto .ig-leg { -webkit-line-clamp: 2; max-height: 31px; margin-bottom: 6px; } .alto .ig-cab { min-height: 36px; padding: 5px 12px 4px; } .ig-resp span { white-space: nowrap; }
-  .ig-tela.t-story > img.ig-st, .ig-tela.t-reel > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ig-tela.t-story > .ig-st, .ig-tela.t-reel > video, .ig-tela.t-reel > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .ig-st { opacity: 0; } .ig-st.on { opacity: 1; }
   .t-story .ig-barras { position: relative; display: flex; gap: 4px; padding: 11px 14px 0; }
   .ig-barras i { flex: 1; height: 2.5px; border-radius: 2px; background: rgba(255, 255, 255, .45); box-shadow: 0 0 2px rgba(0, 0, 0, .35); overflow: hidden; }
@@ -360,6 +360,19 @@
   .pedido .cartao-form p { font-size: 14px; margin: 6px 0 0; max-width: none; }
   .pedido .cartao-form .botao-coral { background: var(--coral-forte); color: var(--branco); }
   .pedido .cartao-form .botao-voltar { background: transparent; color: var(--cinza); }
+  /* ---------------------------------------------------------------- pacotes (5) e influência */
+  .planos { grid-template-columns: repeat(6, 1fr); } .plano { grid-column: span 2; } .plano.largo { grid-column: span 3; }
+  .plano.largo ul { grid-template-columns: 1fr 1fr; align-content: start; gap: 10px 22px; }
+  .plano .verba { font-size: 13px; opacity: .7; margin-bottom: 6px; }
+  .s-influencia { background: var(--petroleo); color: var(--branco); }
+  .s-influencia h2 { font-size: clamp(30px, 3.8vw, 44px); font-weight: 900; line-height: 1.08; letter-spacing: -1px; margin-top: 16px; text-wrap: balance; }
+  .s-influencia p { color: #b9d3db; font-size: 17px; margin-top: 16px; } .s-influencia p b { color: var(--branco); }
+  .s-influencia .lista-check { margin-top: 24px; } .s-influencia .botao { margin-top: 30px; } .s-influencia .obs { font-size: 14px; }
+  .duo-telas { display: flex; justify-content: center; } .duo-telas .ig-tela { width: min(264px, 46vw); box-shadow: 0 14px 34px rgba(0, 20, 30, .4); }
+  .duo-telas .ig-tela + .ig-tela { margin: 46px 0 -46px -34px; } .s-influencia .ig-pe p { color: #fff; font-size: 11.5px; margin-top: 7px; } .ig-tela > img.fundo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 1180px) { .planos { grid-template-columns: 1fr 1fr; } .plano { grid-column: auto; } .plano.largo, .plano:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 960px) { .duo-telas { margin-bottom: 46px; } }
+  @media (max-width: 560px) { .planos { grid-template-columns: 1fr; } .plano.largo ul { grid-template-columns: 1fr; } }
   @media (max-width: 960px) {
     .banner.faixa { padding: 26px 0 48px; }
     .faixa .lista-check { grid-template-columns: 1fr; justify-content: center; width: fit-content; margin-inline: auto; }
@@ -397,6 +410,7 @@
     <button class="hamburguer" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <nav class="menu" id="menu">
       <a href="portfolio/index.html">Trabalhos</a>
+      <a href="servicos/index.html">Serviços</a>
       <a href="#inclui">O que inclui</a>
       <a href="#como">Como funciona</a>
       <a href="#planos">Planos</a>
@@ -415,7 +429,7 @@
   </div>
   <div class="vitrine">
     <div class="palco" id="palco" tabindex="0" role="group" aria-roledescription="carrossel" aria-label="Trabalhos do Studio">
-      <div class="peca" data-tipo="Post no feed" data-cliente="Moranguinho Confeitaria"><div class="ig-tela t-feed"><div class="ig-cab"><img class="av" src="portfolio/m/av-moranguinhoconfeitaria.webp" alt="" width="96" height="96" draggable="false"><b>moranguinhoconfeitaria</b><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-foto" style="aspect-ratio:720/900"><img src="portfolio/m/mor-banoffee.webp" alt="Post no feed da Moranguinho Confeitaria" draggable="false"></div><div class="ig-acoes"><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-com"/></svg><svg class="ic"><use href="#i-send"/></svg><i></i><svg class="ic"><use href="#i-save"/></svg></div><p class="ig-leg"><b>moranguinhoconfeitaria</b> Banana, doce de leite e creme leve, tudo na taça. Prontinha pra servir na ceia 🍌🤎</p></div></div><div class="peca" data-tipo="Stories" data-cliente="Kings Burger"><div class="ig-tela t-story"><img class="ig-st" src="portfolio/m/st-kin-1.webp" alt="Stories da Kings Burger, tela 1 de 3" draggable="false"><img class="ig-st" src="portfolio/m/st-kin-2.webp" alt="Stories da Kings Burger, tela 2 de 3" draggable="false"><img class="ig-st" src="portfolio/m/st-kin-3.webp" alt="Stories da Kings Burger, tela 3 de 3" draggable="false"><div class="ig-barras"><i></i><i></i><i></i></div><div class="ig-cab"><img class="av" src="portfolio/m/av-kings_burger_oficial.webp" alt="" width="96" height="96" draggable="false"><b>kings_burger_oficial</b><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-resp"><span>Enviar mensagem</span><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-send"/></svg></div></div></div><div class="peca" data-tipo="Post no feed" data-cliente="Ipê Acessórios"><div class="ig-tela t-feed alto"><div class="ig-cab"><img class="av" src="portfolio/m/av-ipeacessorios.webp" alt="" width="96" height="96" draggable="false"><b>ipeacessorios</b><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-foto" style="aspect-ratio:720/960"><img src="portfolio/m/ipe-brinco.webp" alt="Post no feed da Ipê Acessórios" draggable="false"></div><div class="ig-acoes"><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-com"/></svg><svg class="ic"><use href="#i-send"/></svg><i></i><svg class="ic"><use href="#i-save"/></svg></div><p class="ig-leg"><b>ipeacessorios</b> Um presente que já chega com laço. 🎀</p></div></div><div class="peca" data-tipo="Vídeo no feed" data-cliente="Don Pizzas"><div class="ig-tela t-feed"><div class="ig-cab"><img class="av" src="portfolio/m/av-donpizzasbsb.webp" alt="" width="96" height="96" draggable="false"><b>donpizzasbsb</b><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-foto" style="aspect-ratio:720/900"><video src="portfolio/m/don-fatia.mp4" poster="portfolio/m/don-fatia.webp" muted loop playsinline preload="none" aria-label="Vídeo no feed da Don Pizzas"></video></div><div class="ig-acoes"><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-com"/></svg><svg class="ic"><use href="#i-send"/></svg><i></i><svg class="ic"><use href="#i-save"/></svg></div><p class="ig-leg"><b>donpizzasbsb</b> 2026 teve muita fatia boa. Mas a melhor fatia do ano foi você. 🍕❤️</p></div></div><div class="peca" data-tipo="Stories" data-cliente="Moranguinho Confeitaria"><div class="ig-tela t-story"><img class="ig-st" src="portfolio/m/st-mor-1.webp" alt="Stories da Moranguinho Confeitaria, tela 1 de 3" draggable="false"><img class="ig-st" src="portfolio/m/st-mor-2.webp" alt="Stories da Moranguinho Confeitaria, tela 2 de 3" draggable="false"><img class="ig-st" src="portfolio/m/st-mor-3.webp" alt="Stories da Moranguinho Confeitaria, tela 3 de 3" draggable="false"><div class="ig-barras"><i></i><i></i><i></i></div><div class="ig-cab"><img class="av" src="portfolio/m/av-moranguinhoconfeitaria.webp" alt="" width="96" height="96" draggable="false"><b>moranguinhoconfeitaria</b><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-resp"><span>Enviar mensagem</span><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-send"/></svg></div></div></div><div class="peca" data-tipo="Vídeo no feed" data-cliente="Kings Burger"><div class="ig-tela t-feed"><div class="ig-cab"><img class="av" src="portfolio/m/av-kings_burger_oficial.webp" alt="" width="96" height="96" draggable="false"><b>kings_burger_oficial</b><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-foto" style="aspect-ratio:720/900"><video src="portfolio/m/kin-tanto-faz.mp4" poster="portfolio/m/kin-tanto-faz.webp" muted loop playsinline preload="none" aria-label="Vídeo no feed da Kings Burger"></video></div><div class="ig-acoes"><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-com"/></svg><svg class="ic"><use href="#i-send"/></svg><i></i><svg class="ic"><use href="#i-save"/></svg></div><p class="ig-leg"><b>kings_burger_oficial</b> Hambúrguer, prato feito ou sorvete? Tanto faz. 😄👑</p></div></div><div class="peca" data-tipo="Reels" data-cliente="Moranguinho Confeitaria"><div class="ig-tela t-reel"><video src="portfolio/m/mor-reel-banoffee.mp4" poster="portfolio/m/mor-reel-banoffee.webp" muted loop playsinline preload="none" aria-label="Reels da Moranguinho Confeitaria"></video><div class="ig-lado"><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-com"/></svg><svg class="ic"><use href="#i-send"/></svg><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-pe"><div class="ig-cab"><img class="av" src="portfolio/m/av-moranguinhoconfeitaria.webp" alt="" width="96" height="96" draggable="false"><b>moranguinhoconfeitaria</b></div><p>Imagina essa taça na sua ceia… 🤎</p></div></div></div><div class="peca" data-tipo="Stories" data-cliente="Ipê Acessórios"><div class="ig-tela t-story"><img class="ig-st" src="portfolio/m/st-ipe-1.webp" alt="Stories da Ipê Acessórios, tela 1 de 3" draggable="false"><img class="ig-st" src="portfolio/m/st-ipe-2.webp" alt="Stories da Ipê Acessórios, tela 2 de 3" draggable="false"><img class="ig-st" src="portfolio/m/st-ipe-3.webp" alt="Stories da Ipê Acessórios, tela 3 de 3" draggable="false"><div class="ig-barras"><i></i><i></i><i></i></div><div class="ig-cab"><img class="av" src="portfolio/m/av-ipeacessorios.webp" alt="" width="96" height="96" draggable="false"><b>ipeacessorios</b><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-resp"><span>Enviar mensagem</span><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-send"/></svg></div></div></div><div class="peca" data-tipo="Post no feed" data-cliente="Kings Burger"><div class="ig-tela t-feed"><div class="ig-cab"><img class="av" src="portfolio/m/av-kings_burger_oficial.webp" alt="" width="96" height="96" draggable="false"><b>kings_burger_oficial</b><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-foto" style="aspect-ratio:720/900"><img src="portfolio/m/kin-almoco.webp" alt="Post no feed da Kings Burger" draggable="false"></div><div class="ig-acoes"><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-com"/></svg><svg class="ic"><use href="#i-send"/></svg><i></i><svg class="ic"><use href="#i-save"/></svg></div><p class="ig-leg"><b>kings_burger_oficial</b> Bateu a fome do almoço? Vem almoçar com a gente! 👑🍽️</p></div></div><div class="peca" data-tipo="Post no feed" data-cliente="Moranguinho Confeitaria"><div class="ig-tela t-feed"><div class="ig-cab"><img class="av" src="portfolio/m/av-moranguinhoconfeitaria.webp" alt="" width="96" height="96" draggable="false"><b>moranguinhoconfeitaria</b><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-foto" style="aspect-ratio:720/900"><img src="portfolio/m/mor-grinch.webp" alt="Post no feed da Moranguinho Confeitaria" draggable="false"></div><div class="ig-acoes"><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-com"/></svg><svg class="ic"><use href="#i-send"/></svg><i></i><svg class="ic"><use href="#i-save"/></svg></div><p class="ig-leg"><b>moranguinhoconfeitaria</b> O Grinch tem um plano para o seu Natal 😈💚</p></div></div>
+      <div class="peca" data-tipo="Post no feed" data-cliente="Moranguinho Confeitaria"><div class="ig-tela t-feed"><div class="ig-cab"><img class="av" src="portfolio/m/av-moranguinhoconfeitaria.webp" alt="" width="96" height="96" draggable="false"><b>moranguinhoconfeitaria</b><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-foto" style="aspect-ratio:720/900"><img src="portfolio/m/mor-banoffee.webp" alt="Post no feed da Moranguinho Confeitaria" draggable="false"></div><div class="ig-acoes"><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-com"/></svg><svg class="ic"><use href="#i-send"/></svg><i></i><svg class="ic"><use href="#i-save"/></svg></div><p class="ig-leg"><b>moranguinhoconfeitaria</b> Banana, doce de leite e creme leve, tudo na taça. Prontinha pra servir na ceia 🍌🤎</p></div></div><div class="peca" data-tipo="Influenciadora no local" data-cliente="Parceiros do Studio"><div class="ig-tela t-story"><video class="ig-st" src="portfolio/m/st-inf-1.mp4" poster="portfolio/m/st-inf-1.webp" muted loop playsinline preload="none" aria-label="Influenciadora no local, tela 1 de 3"></video><img class="ig-st" src="portfolio/m/st-inf-2.webp" alt="Influenciadora no local, tela 2 de 3" draggable="false"><img class="ig-st" src="portfolio/m/st-inf-3.webp" alt="Influenciadora no local, tela 3 de 3" draggable="false"><div class="ig-barras"><i></i><i></i><i></i></div><div class="ig-cab"><img class="av" src="portfolio/m/av-vitorcamposmkt.webp" alt="" width="96" height="96" draggable="false"><b>vitorcamposmkt</b><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-resp"><span>Enviar mensagem</span><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-send"/></svg></div></div></div><div class="peca" data-tipo="Stories" data-cliente="Kings Burger"><div class="ig-tela t-story"><img class="ig-st" src="portfolio/m/st-kin-1.webp" alt="Stories da Kings Burger, tela 1 de 3" draggable="false"><img class="ig-st" src="portfolio/m/st-kin-2.webp" alt="Stories da Kings Burger, tela 2 de 3" draggable="false"><img class="ig-st" src="portfolio/m/st-kin-3.webp" alt="Stories da Kings Burger, tela 3 de 3" draggable="false"><div class="ig-barras"><i></i><i></i><i></i></div><div class="ig-cab"><img class="av" src="portfolio/m/av-kings_burger_oficial.webp" alt="" width="96" height="96" draggable="false"><b>kings_burger_oficial</b><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-resp"><span>Enviar mensagem</span><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-send"/></svg></div></div></div><div class="peca" data-tipo="Post no feed" data-cliente="Ipê Acessórios"><div class="ig-tela t-feed alto"><div class="ig-cab"><img class="av" src="portfolio/m/av-ipeacessorios.webp" alt="" width="96" height="96" draggable="false"><b>ipeacessorios</b><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-foto" style="aspect-ratio:720/960"><img src="portfolio/m/ipe-brinco.webp" alt="Post no feed da Ipê Acessórios" draggable="false"></div><div class="ig-acoes"><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-com"/></svg><svg class="ic"><use href="#i-send"/></svg><i></i><svg class="ic"><use href="#i-save"/></svg></div><p class="ig-leg"><b>ipeacessorios</b> Um presente que já chega com laço. 🎀</p></div></div><div class="peca" data-tipo="Foto e filmagem no local" data-cliente="Parceiros do Studio"><div class="ig-tela t-story"><img class="ig-st" src="portfolio/m/st-cap-1.webp" alt="Foto e filmagem no local, tela 1 de 3" draggable="false"><img class="ig-st" src="portfolio/m/st-cap-2.webp" alt="Foto e filmagem no local, tela 2 de 3" draggable="false"><img class="ig-st" src="portfolio/m/st-cap-3.webp" alt="Foto e filmagem no local, tela 3 de 3" draggable="false"><div class="ig-barras"><i></i><i></i><i></i></div><div class="ig-cab"><img class="av" src="portfolio/m/av-vitorcamposmkt.webp" alt="" width="96" height="96" draggable="false"><b>vitorcamposmkt</b><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-resp"><span>Enviar mensagem</span><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-send"/></svg></div></div></div><div class="peca" data-tipo="Vídeo no feed" data-cliente="Don Pizzas"><div class="ig-tela t-feed"><div class="ig-cab"><img class="av" src="portfolio/m/av-donpizzasbsb.webp" alt="" width="96" height="96" draggable="false"><b>donpizzasbsb</b><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-foto" style="aspect-ratio:720/900"><video src="portfolio/m/don-fatia.mp4" poster="portfolio/m/don-fatia.webp" muted loop playsinline preload="none" aria-label="Vídeo no feed da Don Pizzas"></video></div><div class="ig-acoes"><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-com"/></svg><svg class="ic"><use href="#i-send"/></svg><i></i><svg class="ic"><use href="#i-save"/></svg></div><p class="ig-leg"><b>donpizzasbsb</b> 2026 teve muita fatia boa. Mas a melhor fatia do ano foi você. 🍕❤️</p></div></div><div class="peca" data-tipo="Stories" data-cliente="Moranguinho Confeitaria"><div class="ig-tela t-story"><img class="ig-st" src="portfolio/m/st-mor-1.webp" alt="Stories da Moranguinho Confeitaria, tela 1 de 3" draggable="false"><img class="ig-st" src="portfolio/m/st-mor-2.webp" alt="Stories da Moranguinho Confeitaria, tela 2 de 3" draggable="false"><img class="ig-st" src="portfolio/m/st-mor-3.webp" alt="Stories da Moranguinho Confeitaria, tela 3 de 3" draggable="false"><div class="ig-barras"><i></i><i></i><i></i></div><div class="ig-cab"><img class="av" src="portfolio/m/av-moranguinhoconfeitaria.webp" alt="" width="96" height="96" draggable="false"><b>moranguinhoconfeitaria</b><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-resp"><span>Enviar mensagem</span><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-send"/></svg></div></div></div><div class="peca" data-tipo="Vídeo no feed" data-cliente="Kings Burger"><div class="ig-tela t-feed"><div class="ig-cab"><img class="av" src="portfolio/m/av-kings_burger_oficial.webp" alt="" width="96" height="96" draggable="false"><b>kings_burger_oficial</b><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-foto" style="aspect-ratio:720/900"><video src="portfolio/m/kin-tanto-faz.mp4" poster="portfolio/m/kin-tanto-faz.webp" muted loop playsinline preload="none" aria-label="Vídeo no feed da Kings Burger"></video></div><div class="ig-acoes"><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-com"/></svg><svg class="ic"><use href="#i-send"/></svg><i></i><svg class="ic"><use href="#i-save"/></svg></div><p class="ig-leg"><b>kings_burger_oficial</b> Hambúrguer, prato feito ou sorvete? Tanto faz. 😄👑</p></div></div><div class="peca" data-tipo="Reels" data-cliente="Moranguinho Confeitaria"><div class="ig-tela t-reel"><video src="portfolio/m/mor-reel-banoffee.mp4" poster="portfolio/m/mor-reel-banoffee.webp" muted loop playsinline preload="none" aria-label="Reels da Moranguinho Confeitaria"></video><div class="ig-lado"><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-com"/></svg><svg class="ic"><use href="#i-send"/></svg><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-pe"><div class="ig-cab"><img class="av" src="portfolio/m/av-moranguinhoconfeitaria.webp" alt="" width="96" height="96" draggable="false"><b>moranguinhoconfeitaria</b></div><p>Imagina essa taça na sua ceia… 🤎</p></div></div></div><div class="peca" data-tipo="Stories" data-cliente="Ipê Acessórios"><div class="ig-tela t-story"><img class="ig-st" src="portfolio/m/st-ipe-1.webp" alt="Stories da Ipê Acessórios, tela 1 de 3" draggable="false"><img class="ig-st" src="portfolio/m/st-ipe-2.webp" alt="Stories da Ipê Acessórios, tela 2 de 3" draggable="false"><img class="ig-st" src="portfolio/m/st-ipe-3.webp" alt="Stories da Ipê Acessórios, tela 3 de 3" draggable="false"><div class="ig-barras"><i></i><i></i><i></i></div><div class="ig-cab"><img class="av" src="portfolio/m/av-ipeacessorios.webp" alt="" width="96" height="96" draggable="false"><b>ipeacessorios</b><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-resp"><span>Enviar mensagem</span><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-send"/></svg></div></div></div><div class="peca" data-tipo="Post no feed" data-cliente="Kings Burger"><div class="ig-tela t-feed"><div class="ig-cab"><img class="av" src="portfolio/m/av-kings_burger_oficial.webp" alt="" width="96" height="96" draggable="false"><b>kings_burger_oficial</b><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-foto" style="aspect-ratio:720/900"><img src="portfolio/m/kin-almoco.webp" alt="Post no feed da Kings Burger" draggable="false"></div><div class="ig-acoes"><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-com"/></svg><svg class="ic"><use href="#i-send"/></svg><i></i><svg class="ic"><use href="#i-save"/></svg></div><p class="ig-leg"><b>kings_burger_oficial</b> Bateu a fome do almoço? Vem almoçar com a gente! 👑🍽️</p></div></div><div class="peca" data-tipo="Post no feed" data-cliente="Moranguinho Confeitaria"><div class="ig-tela t-feed"><div class="ig-cab"><img class="av" src="portfolio/m/av-moranguinhoconfeitaria.webp" alt="" width="96" height="96" draggable="false"><b>moranguinhoconfeitaria</b><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-foto" style="aspect-ratio:720/900"><img src="portfolio/m/mor-grinch.webp" alt="Post no feed da Moranguinho Confeitaria" draggable="false"></div><div class="ig-acoes"><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-com"/></svg><svg class="ic"><use href="#i-send"/></svg><i></i><svg class="ic"><use href="#i-save"/></svg></div><p class="ig-leg"><b>moranguinhoconfeitaria</b> O Grinch tem um plano para o seu Natal 😈💚</p></div></div>
     </div>
     <div class="controle"><button type="button" id="ant" aria-label="Trabalho anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="rotulo"><b id="r-tipo"></b><span id="r-cliente"></span></div><button type="button" id="prox" aria-label="Próximo trabalho"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </div>
@@ -565,6 +579,21 @@
   </div>
 </section>
 
+<section class="s-influencia" id="influencia">
+  <div class="container grade-2">
+    <div><span class="selo">Influência</span>
+      <h2>Alguém de verdade mostrando a sua marca</h2>
+      <p>O Studio tem parceria com uma influenciadora de Brasília, com <b>mais de 18 mil seguidores</b> no Instagram. Ela vai até o seu negócio, experimenta, grava e conta para quem segue como foi.</p>
+      <ul class="lista-check"><li>1 Reels em collab, no perfil dela e no seu</li><li>3 Stories no perfil dela, marcando a sua marca</li><li>Roteiro aprovado por você antes de gravar</li></ul>
+      <p class="obs">Incluso todo mês nos pacotes Completo e Completo+. Para empresas de Brasília/DF e entorno, conforme o segmento e a agenda.</p>
+      <div class="acoes-topo" style="justify-content:flex-start;margin-top:30px"><a class="botao botao-ciano" href="#planos" style="margin:0">Ver os pacotes</a><a class="botao botao-vidro" href="servicos/index.html" style="margin:0">Todos os serviços</a></div></div>
+    <div class="duo-telas">
+      <div class="ig-tela t-reel"><img class="fundo" src="portfolio/m/inf-1.webp" alt="Influenciadora parceira provando uma pizza de morango" loading="lazy"><div class="ig-lado"><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-com"/></svg><svg class="ic"><use href="#i-send"/></svg><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-pe"><div class="ig-cab"><img class="av" src="portfolio/m/av-vitorcamposmkt.webp" alt="" width="96" height="96" loading="lazy"><b>vitorcamposmkt</b></div><p>em collab com @suamarca</p></div></div>
+      <div class="ig-tela t-story"><img class="fundo" src="portfolio/m/inf-2.webp" alt="Influenciadora parceira com um pacote recebido de uma marca" loading="lazy"><div class="ig-barras"><i class="feito"></i><i class="feito"></i><i></i></div><div class="ig-cab"><img class="av" src="portfolio/m/av-vitorcamposmkt.webp" alt="" width="96" height="96" loading="lazy"><b>vitorcamposmkt</b><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-resp"><span>Enviar mensagem</span><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-send"/></svg></div></div>
+    </div>
+  </div>
+</section>
+
 <!-- ---------------------------------------------------------------- planos -->
 <section class="s-planos" id="planos">
   <div class="container">
@@ -578,77 +607,44 @@
     <p style="text-align:center;font-size:17px;font-weight:700;margin:0 auto 32px;max-width:560px">Prazo mínimo de 3 meses, com garantia de 10 dias sem multa.</p>
     <!-- Ancoragem: do mais caro para o mais barato, com o Essencial+ em destaque -->
     <div class="planos">
-      <div class="plano">
-        <h3>Completo</h3>
-        <p class="para">Para quem quer vídeo e campanhas</p>
-        <div class="preco">R$ 1.597<small>/mês</small></div>
-        <span class="dia">cerca de R$ 53 por dia</span>
-        <ul>
-          <li>7 posts no feed por semana: 1 por dia</li>
-          <li>4 reels por mês</li>
-          <li>Stories semanais</li>
-          <li>1 campanha sazonal por mês</li>
-          <li>Monitoramento diário de mensagens e comentários</li>
-          <li>4 comunicados urgentes por mês</li>
-          <li>Tudo do Essencial+</li>
-        </ul>
-        <p class="implantacao">Implantação: R$ 497 (grátis a partir de 6 meses) · até 15% off no Pix</p>
-        <a class="botao botao-contorno" href="/contratar/?plano=completo">Contratar</a>
+      <div class="plano largo">
+        <h3>Completo+</h3><p class="para">Para aparecer nas redes e também no Google</p>
+        <div class="preco">R$ 2.797<small>/mês</small></div><span class="dia">cerca de R$ 93 por dia</span>
+        <ul><li>Tudo do Completo</li><li>Gestão de anúncios no Google Ads</li><li>Seu negócio na frente de quem está pesquisando</li><li>Anúncios no Facebook e no Instagram também</li><li>1 ação com influenciadora por mês*</li><li>Resultado de todos os anúncios no relatório mensal</li></ul>
+        <p class="verba">Verba dos anúncios à parte, paga direto ao Google e à Meta.</p><p class="implantacao">Implantação: R$ 497 (grátis a partir de 6 meses) · até 15% off no Pix</p>
+        <a class="botao botao-contorno" href="https://wa.me/5561992163078?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20contratar%20o%20pacote%20Completo%2B." target="_blank" rel="noopener">Contratar</a>
         <a class="link-diag" href="#form-diagnostico">ou peça um diagnóstico grátis</a>
       </div>
-      <div class="plano destaque">
-        <span class="tag">MAIS ESCOLHIDO</span>
-        <h3>Essencial+</h3>
-        <p class="para">O equilíbrio ideal para o comércio local</p>
-        <div class="preco">R$ 1.197<small>/mês</small></div>
-        <span class="dia">cerca de R$ 40 por dia</span>
-        <ul>
-          <li>4 a 5 posts no feed por semana</li>
-          <li>2 reels por mês</li>
-          <li>Stories semanais</li>
-          <li>Monitoramento diário de mensagens e comentários</li>
-          <li>4 comunicados urgentes por mês</li>
-          <li>Tudo do Essencial</li>
-        </ul>
-        <p class="implantacao">Implantação: R$ 497 (grátis a partir de 6 meses) · até 15% off no Pix</p>
-        <a class="botao botao-ciano" href="/contratar/?plano=essencial-mais">Contratar</a>
+      <div class="plano largo">
+        <h3>Completo</h3><p class="para">Conteúdo, anúncios e influência no mesmo pacote</p>
+        <div class="preco">R$ 2.297<small>/mês</small></div><span class="dia">cerca de R$ 77 por dia</span>
+        <ul><li>Tudo do Essencial+</li><li>Gestão de anúncios no Facebook e no Instagram</li><li>1 ação com influenciadora por mês*: 1 Reels + 3 Stories</li><li>7 posts no feed por semana: 1 por dia</li><li>4 reels por mês</li><li>1 campanha sazonal por mês</li></ul>
+        <p class="verba">Verba dos anúncios à parte, paga direto à Meta.</p><p class="implantacao">Implantação: R$ 497 (grátis a partir de 6 meses) · até 15% off no Pix</p>
+        <a class="botao botao-contorno" href="https://wa.me/5561992163078?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20contratar%20o%20pacote%20Completo." target="_blank" rel="noopener">Contratar</a>
         <a class="link-diag" href="#form-diagnostico">ou peça um diagnóstico grátis</a>
       </div>
-      <div class="plano">
-        <h3>Essencial</h3>
-        <p class="para">Marca profissional e constância</p>
-        <div class="preco">R$ 797<small>/mês</small></div>
-        <span class="dia">cerca de R$ 27 por dia</span>
-        <ul>
-          <li>3 posts no feed por semana</li>
-          <li>Peças exclusivas no padrão da marca</li>
-          <li>Atendimento automático da Meta</li>
-          <li>Comente e receba no direct</li>
-          <li>App de acompanhamento</li>
-          <li>Atualização de catálogo ou tabela de preços</li>
-          <li>2 comunicados urgentes por mês</li>
-          <li class="nao">Reels e stories</li>
-        </ul>
+      <div class="plano destaque"><span class="tag">MAIS ESCOLHIDO</span>
+        <h3>Essencial+</h3><p class="para">O equilíbrio ideal para o comércio local</p>
+        <div class="preco">R$ 1.297<small>/mês</small></div><span class="dia">cerca de R$ 43 por dia</span>
+        <ul><li>4 a 5 posts no feed por semana</li><li>2 reels por mês</li><li>Stories semanais</li><li>Monitoramento diário de mensagens e comentários</li><li>4 comunicados urgentes por mês</li><li>Tudo do Essencial</li></ul>
         <p class="implantacao">Implantação: R$ 497 (grátis a partir de 6 meses) · até 15% off no Pix</p>
-        <a class="botao botao-contorno" href="/contratar/?plano=essencial">Contratar</a>
+        <a class="botao botao-ciano" href="https://wa.me/5561992163078?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20contratar%20o%20pacote%20Essencial%2B." target="_blank" rel="noopener">Contratar</a>
         <a class="link-diag" href="#form-diagnostico">ou peça um diagnóstico grátis</a>
       </div>
-      <div class="plano">
-        <h3>Presença</h3>
-        <p class="para">O básico funcionando para o pequeno negócio</p>
-        <div class="preco">R$ 397<small>/mês</small></div>
-        <span class="dia">cerca de R$ 13 por dia</span>
-        <ul>
-          <li>2 posts no feed por semana</li>
-          <li>Modelos prontos com as suas cores e o seu logo</li>
-          <li>Atendimento automático da Meta</li>
-          <li>Relatório mensal simples</li>
-          <li>1 comunicado urgente por mês</li>
-          <li class="nao">Peças exclusivas</li>
-          <li class="nao">App de acompanhamento</li>
-        </ul>
+      <div class="plano ">
+        <h3>Essencial</h3><p class="para">Marca profissional e constância</p>
+        <div class="preco">R$ 847<small>/mês</small></div><span class="dia">cerca de R$ 28 por dia</span>
+        <ul><li>3 posts no feed por semana</li><li>Peças exclusivas no padrão da marca</li><li>Atendimento automático da Meta</li><li>Comente e receba no direct</li><li>App de acompanhamento</li><li>Atualização de catálogo ou tabela de preços</li><li>2 comunicados urgentes por mês</li><li class="nao">Reels e stories</li></ul>
+        <p class="implantacao">Implantação: R$ 497 (grátis a partir de 6 meses) · até 15% off no Pix</p>
+        <a class="botao botao-contorno" href="https://wa.me/5561992163078?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20contratar%20o%20pacote%20Essencial." target="_blank" rel="noopener">Contratar</a>
+        <a class="link-diag" href="#form-diagnostico">ou peça um diagnóstico grátis</a>
+      </div>
+      <div class="plano ">
+        <h3>Presença</h3><p class="para">O básico funcionando para o pequeno negócio</p>
+        <div class="preco">R$ 447<small>/mês</small></div><span class="dia">cerca de R$ 15 por dia</span>
+        <ul><li>2 posts no feed por semana</li><li>Modelos prontos com as suas cores e o seu logo</li><li>Atendimento automático da Meta</li><li>Relatório mensal simples</li><li>1 comunicado urgente por mês</li><li class="nao">Peças exclusivas</li><li class="nao">App de acompanhamento</li></ul>
         <p class="implantacao">Implantação: R$ 297 (grátis a partir de 6 meses) · até 15% off no Pix</p>
-        <a class="botao botao-contorno" href="/contratar/?plano=presenca">Contratar</a>
+        <a class="botao botao-contorno" href="https://wa.me/5561992163078?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20contratar%20o%20pacote%20Presen%C3%A7a." target="_blank" rel="noopener">Contratar</a>
         <a class="link-diag" href="#form-diagnostico">ou peça um diagnóstico grátis</a>
       </div>
     </div>
@@ -670,7 +666,7 @@
         <p>Pix à vista com 15% de desconto ou 12x sem juros no cartão. Implantação grátis e a primeira captação de fotos e vídeos no local por nossa conta (Brasília/DF e entorno).</p>
       </div>
     </div>
-    <p class="nota-planos">Não inclui tráfego pago, atendimento de pedidos nem criação de logotipo. Outras captações no local são contratadas à parte.</p>
+    <p class="nota-planos">Gestão de anúncios só nos pacotes Completo e Completo+, com a verba à parte. Nenhum pacote inclui atendimento de pedidos nem criação de logotipo. Outras captações no local são contratadas à parte.<br>* Influenciadora: empresas de Brasília/DF e entorno, conforme o segmento e a agenda.<br><a href="servicos/index.html"><b>Fotografia, filmagem, site e outros serviços: veja tudo o que fazemos</b></a></p>
   </div>
 </section>
 
@@ -849,7 +845,7 @@
     function mostra(q, k, corre) { q.st.k = k; q.st.t.forEach(function (x, i) { x.classList.toggle("on", i === k); }); q.st.b.forEach(function (x, i) { x.className = i < k || (i === k && !corre) ? "feito" : i === k ? "indo" : ""; }); }
     Q.forEach(function (q) { var t = [].slice.call(q.querySelectorAll(".ig-st")); if (t.length) { q.st = { t: t, b: [].slice.call(q.querySelectorAll(".ig-barras i")), k: 0 }; mostra(q, 0, false); } });
     function toque(lado) { var q = Q[atual]; if (!q.st) return false; var k = q.st.k + lado; if (k < 0) return true; if (k >= q.st.t.length) ir(atual + 1); else mostra(q, k, false); return true; }
-    function dica() { var q = Q[atual]; tt.textContent = q.dataset.tipo; cc.textContent = q.dataset.cliente + (q.st ? " · toque na tela" : ""); }
+    function dica() { var q = Q[atual]; tt.textContent = q.dataset.tipo; cc.textContent = q.dataset.cliente + (q.st ? " · toque" : ""); }
     function ir(k) { atual = ((k % n) + n) % n; pinta(); }
     document.getElementById("ant").onclick = function () { mexeu = true; ir(atual - 1); };
     document.getElementById("prox").onclick = function () { mexeu = true; ir(atual + 1); };
