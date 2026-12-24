@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<script>(function(){var d={"#planos":"planos","#perguntas":"duvidas","#como":"como-funciona","#inclui":"servicos","#influencia":"servicos/influencer","#diagnostico":"diagnostico","#form-diagnostico":"diagnostico"}[location.hash];if(d)location.replace(d+"/index.html"+location.search);})();</script>
 <meta name="robots" content="noindex, nofollow">
 <meta name="facebook-domain-verification" content="vpx9cs5nvuu9u4mxi7ehvm0z7an7bz" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -393,9 +394,19 @@
     .ig-resp { padding: 0 11px 11px; gap: 8px; } .ig-resp span { font-size: 9px; padding: 5px 10px; } .ig-pe p { font-size: 10px; }
     .faixa p.apoio { font-size: 15.5px; } .acoes-topo .botao { width: 100%; } }
   @media (prefers-reduced-motion: reduce) { .peca, .peca::after { transition: none; } .ig-barras i.indo::after { animation: none; transform: none; } }
-</style>
+
+/* home curta */
+@media (max-width: 960px) { .whats-flutuante.espera { opacity: 0; pointer-events: none; visibility: hidden; } }
+.manifesto { padding-bottom: 44px; } .manifesto-arte { margin-bottom: 0; } .manifesto .ilustrativa { margin: 12px 0 0; color: var(--petroleo); }
+.h-planos { background: #f6f9fa; } .h-planos .titulo-secao { margin-bottom: 30px; } .h-planos .lista { display: grid; background: var(--branco); border: 1px solid var(--linha); border-radius: 26px; overflow: hidden; }
+.h-planos .lista a { display: grid; grid-template-columns: 200px 1fr auto 20px; gap: 24px; align-items: center; padding: 20px 28px; color: var(--texto); text-decoration: none; border-top: 1px solid var(--linha); } .h-planos .lista a:first-child { border-top: 0; } .h-planos .lista a:hover { background: #eef8f9; } .h-planos b { font-size: 21px; font-weight: 800; } .h-planos span { color: var(--cinza); } .h-planos strong { font-size: 21px; font-weight: 900; white-space: nowrap; } .h-planos strong small { font-size: 14px; font-weight: 600; } .h-planos svg { width: 20px; height: 20px; fill: none; stroke: var(--ciano-texto); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.h-planos .lista a.top, .h-planos .lista a.top:hover { background: var(--petroleo); color: var(--branco); } .h-planos .top span { color: #b9d3db; } .h-planos .top svg { stroke: var(--ciano); } .h-planos .top b i { display: block; font: 800 11px Montserrat, sans-serif; letter-spacing: 1.5px; color: var(--ciano); }
+.h-planos .acoes { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; align-items: center; } .h-planos .acoes p { color: var(--cinza); font-size: 15px; }
+@media (max-width: 700px) { .h-planos .lista a { grid-template-columns: 1fr auto 16px; gap: 2px 12px; padding: 16px 18px; } .h-planos span { grid-column: 1; grid-row: 2; font-size: 14px; } .h-planos strong { grid-row: 1 / 3; grid-column: 2; font-size: 18px; } .h-planos svg { grid-row: 1 / 3; grid-column: 3; width: 16px; } .h-planos b { font-size: 18px; } .h-planos .acoes .botao { width: 100%; } }
+footer .rod-s { flex-basis: 100%; order: 9; border-top: 1px solid rgba(255, 255, 255, .12); padding-top: 18px; } footer nav a { display: inline-block; padding: 6px 0; }</style>
 <style>
 /* menu único */
+.menu .so-cel { display: none; } .menu a.botao[aria-current] { color: var(--petroleo); }
 .topo { position: sticky; top: 0; z-index: 30; } .menu a[aria-current] { opacity: 1; color: var(--ciano); }
 .hamburguer { display: none; width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; color: #fff; cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
 .hamburguer span { display: block; width: 24px; height: 2.5px; border-radius: 2px; background: currentColor; transition: transform .2s, opacity .2s; }
@@ -403,7 +414,7 @@
 @media (max-width: 960px) {
   .hamburguer { display: flex; }
   .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 16px 20px; background: #00222f; font-size: 17px; box-shadow: 0 18px 30px rgba(0, 0, 0, .3); max-height: calc(100vh - 64px); overflow-y: auto; }
-  .menu.aberto { display: flex; } .menu a:not(.botao) { display: block; padding: 14px 4px; border-bottom: 1px solid rgba(255, 255, 255, .1); opacity: 1; }
+  .menu.aberto { display: flex; } .menu a.so-cel { display: block; } .menu a:not(.botao) { display: block; padding: 14px 4px; border-bottom: 1px solid rgba(255, 255, 255, .1); opacity: 1; }
   .topo .menu a.botao { margin-top: 16px; text-align: center; justify-content: center; padding: 14px 20px; font-size: 16px; }
 }
 </style>
@@ -424,7 +435,7 @@
 <header class="topo"><div class="container"><a class="marca" href="#">
       <svg class="logo" style="color:var(--ciano)"><use href="#vc"/></svg>
       <span><small>STUDIO</small><strong>VITOR CAMPOS</strong></span>
-    </a><button class="hamburguer" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button><nav class="menu" id="menu"><a href="servicos/index.html">Serviços</a><a href="portfolio/index.html">Trabalhos</a><a href="#como">Como funciona</a><a href="#planos">Planos</a><a href="#perguntas">Dúvidas</a><a href="blog/index.html">Blog</a><a class="botao botao-ciano" href="#form-diagnostico">Diagnóstico grátis</a></nav></div></header>
+    </a><button class="hamburguer" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button><nav class="menu" id="menu"><a class="so-cel" href="index.html" aria-current="page">Início</a><a href="servicos/index.html">Serviços</a><a href="portfolio/index.html">Trabalhos</a><a href="planos/index.html">Planos</a><a href="como-funciona/index.html">Como funciona</a><a href="duvidas/index.html">Dúvidas</a><a href="blog/index.html">Blog</a><a class="botao botao-ciano" href="diagnostico/index.html">Diagnóstico grátis</a></nav></div></header>
 
 <!-- ---------------------------------------------------------------- banner + formulário -->
 <section class="banner faixa" id="trabalhos">
@@ -439,7 +450,7 @@
     <div class="controle"><button type="button" id="ant" aria-label="Trabalho anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="rotulo"><b id="r-tipo"></b><span id="r-cliente"></span></div><button type="button" id="prox" aria-label="Próximo trabalho"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </div>
   <div class="container">
-    <div class="acoes-topo"><a class="botao botao-ciano" href="#form-diagnostico">Quero um diagnóstico gratuito</a><a class="botao botao-vidro" href="portfolio/index.html">Ver todos os trabalhos</a></div>
+    <div class="acoes-topo"><a class="botao botao-ciano" href="diagnostico/index.html">Quero um diagnóstico gratuito</a><a class="botao botao-vidro" href="portfolio/index.html">Ver todos os trabalhos</a></div>
     <ul class="lista-check">
         <li>Instagram e Facebook no padrão da sua marca</li>
         <li>Nenhum cliente sem resposta, nem fora do horário</li>
@@ -448,28 +459,8 @@
   </div>
 </section>
 
-<section class="s-faz" aria-labelledby="faz-t"><div class="container"><h2 id="faz-t">O que a gente faz pela sua marca</h2><div class="faz"><a href="servicos/index.html#site"><img src="portfolio/m/bl-1.webp" alt="" width="480" height="620" loading="lazy"><b>Sites e<br>vitrines</b><span>Criação e hospedagem</span></a><a href="servicos/index.html#divulgar"><img src="portfolio/m/bl-2.webp" alt="" width="480" height="620" loading="lazy"><b>Google<br>Ads</b><span>Para quem está pesquisando</span></a><a href="servicos/index.html#divulgar"><img src="portfolio/m/bl-3.webp" alt="" width="480" height="620" loading="lazy"><b>Facebook<br>Ads</b><span>No Facebook e no Instagram</span></a><a href="servicos/index.html#divulgar"><img src="portfolio/m/bl-4.webp" alt="" width="480" height="620" loading="lazy"><b>Influencer</b><span>Reels e stories no seu negócio</span></a><a href="servicos/index.html#captar"><img src="portfolio/m/bl-5.webp" alt="" width="480" height="620" loading="lazy"><b>Foto e<br>filmagem</b><span>Profissionais no local</span></a><a href="servicos/index.html#cuidar"><img src="portfolio/m/bl-6.webp" alt="" width="480" height="620" loading="lazy"><b>Redes<br>sociais</b><span>Gestão do plano ao relatório</span></a></div></div></section>
+<section class="s-faz" aria-labelledby="faz-t"><div class="container"><h2 id="faz-t">O que a gente faz pela sua marca</h2><div class="faz"><a href="servicos/sites-e-vitrines/index.html"><img src="portfolio/m/bl-1.webp" alt="" width="480" height="620" loading="lazy"><b>Sites e<br>vitrines</b><span>Criação e hospedagem</span></a><a href="servicos/google-ads/index.html"><img src="portfolio/m/bl-2.webp" alt="" width="480" height="620" loading="lazy"><b>Google<br>Ads</b><span>Para quem está pesquisando</span></a><a href="servicos/facebook-ads/index.html"><img src="portfolio/m/bl-3.webp" alt="" width="480" height="620" loading="lazy"><b>Facebook<br>Ads</b><span>No Facebook e no Instagram</span></a><a href="servicos/influencer/index.html"><img src="portfolio/m/bl-4.webp" alt="" width="480" height="620" loading="lazy"><b>Influencer</b><span>Reels e stories no seu negócio</span></a><a href="servicos/foto-e-filmagem/index.html"><img src="portfolio/m/bl-5.webp" alt="" width="480" height="620" loading="lazy"><b>Foto e<br>filmagem</b><span>Profissionais no local</span></a><a href="servicos/redes-sociais/index.html"><img src="portfolio/m/bl-6.webp" alt="" width="480" height="620" loading="lazy"><b>Redes<br>sociais</b><span>Gestão do plano ao relatório</span></a></div></div></section>
 
-<!-- ---------------------------------------------------------------- o que o diagnóstico verifica -->
-<section class="s-diagnostico">
-  <div class="container">
-    <div class="titulo-secao">
-      <span class="selo">Diagnóstico gratuito</span>
-      <h2>Olhamos o seu perfil como o seu cliente olha</h2>
-      <p>Sem pedir senha nem acesso às suas contas. Você recebe uma nota de 0 a 10 em cada ponto e o que fazer para melhorar.</p>
-    </div>
-    <div class="grade-3">
-      <div class="item"><div class="icone"><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.5 7.5L3 21l1.5-5.5A8.5 8.5 0 1 1 21 12z"/></svg></div><h3>Resposta nas mensagens</h3><p>Mandamos uma mensagem como cliente e medimos se alguém responde, em quanto tempo e se existe resposta automática.</p></div>
-      <div class="item"><div class="icone"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></div><h3>Comentários sem resposta</h3><p>Contamos quantas perguntas de clientes ficaram sem resposta nos seus últimos posts.</p></div>
-      <div class="item"><div class="icone"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Site e link da bio</h3><p>Conferimos se o site está no ar e se o link leva direto ao WhatsApp, cardápio ou catálogo.</p></div>
-      <div class="item"><div class="icone"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div><h3>Frequência de posts</h3><p>Vemos a data do último post e quantas vezes por semana a sua marca aparece.</p></div>
-      <div class="item"><div class="icone"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.5"/><circle cx="15.5" cy="10" r="1.5"/><path d="M8 15c2.5 2 5.5 2 8 0"/></svg></div><h3>Identidade visual</h3><p>Avaliamos se as peças seguem um padrão de cores, fontes e estilo que faz a marca ser lembrada.</p></div>
-      <div class="item"><div class="icone"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.3L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.4-.7z"/></svg></div><h3>Destaques e Facebook</h3><p>Checamos destaques, horário, contato e se a página do Facebook está ativa e configurada.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ---------------------------------------------------------------- manifesto (DNA: o básico bem feito funciona) -->
 <section class="manifesto">
   <div class="container">
     <h2 class="so-leitor">Enquanto muita marca corre atrás da próxima trend, nós fazemos o básico bem feito que gera resultados.</h2>
@@ -478,206 +469,11 @@
       <img class="manifesto-arte" src="assets/manifesto-1200.webp" srcset="assets/manifesto-1200.webp 1200w, assets/manifesto-2400.webp 2400w" sizes="(min-width: 1240px) 1180px, 100vw" alt="" width="2400" height="1126" loading="lazy">
       <p class="ilustrativa">Imagem ilustrativa. Os números não são de um cliente real.</p>
     </picture>
-    <div class="manifesto-lados">
-      <div><b>Sem loucura mirabolante</b><p>Conteúdo que conversa com o seu cliente, não com o algoritmo do momento.</p></div>
-      <div><b>Sem cliente abandonado</b><p>Cada comentário e cada pergunta têm resposta. Cada um é uma venda.</p></div>
-      <div><b>Com constância</b><p>A sua marca aparecendo toda semana, no padrão, sem sumir por meses.</p></div>
-      <div><b>Com a cara da sua marca</b><p>Cores, fontes e estilo sempre no mesmo padrão. Cada post fortalece a sua identidade, e quem vê reconhece na hora: é você.</p></div>
     </div>
-  </div>
 </section>
 
-<!-- ---------------------------------------------------------------- o que inclui -->
-<section id="inclui">
-  <div class="container">
-    <div class="titulo-secao">
-      <span class="selo">O que inclui</span>
-      <h2>Feito por quem faz isso de verdade</h2>
-      <p>Design profissional e vídeos de filmmaker com equipamento de alta qualidade, no padrão da sua marca.</p>
-    </div>
-    <div class="inclui">
-      <div class="bloco b-petroleo"><div class="num">01</div><div><h3>Conteúdo profissional</h3><p>Posts, carrosséis, reels e stories criados no padrão da sua marca e publicados no dia e horário certos.</p></div></div>
-      <div class="bloco b-coral"><div class="num">02</div><div><h3>Design e vídeo</h3><p>Peças com design profissional e vídeos gravados e editados por filmmaker.</p></div></div>
-      <div class="bloco b-manteiga"><div class="num">03</div><div><h3>Atendimento automático</h3><p>Respostas, perguntas frequentes e mensagem de ausência configuradas no Instagram e no Facebook.</p></div></div>
-      <div class="bloco b-ciano"><div class="num">04</div><div><span class="bonus">BÔNUS</span><h3>App de acompanhamento</h3><p>Seguidores, alcance e o que foi feito, todos os dias, direto no seu celular.</p></div></div>
-    </div>
-  </div>
-</section>
+<section class="h-planos"><div class="container"><div class="titulo-secao"><h2>Planos para cada momento da sua marca</h2></div><div class="lista"><a href="planos/index.html#completo-mais"><b>Completo+</b><span>Para aparecer nas redes e também no Google</span><strong>R$ 2.797<small>/mês</small></strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><a href="planos/index.html#completo"><b>Completo</b><span>Conteúdo, anúncios e influência no mesmo pacote</span><strong>R$ 2.297<small>/mês</small></strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><a href="planos/index.html#essencial-mais" class="top"><b><i>MAIS ESCOLHIDO</i>Essencial+</b><span>O equilíbrio ideal para o comércio local</span><strong>R$ 1.297<small>/mês</small></strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><a href="planos/index.html#essencial"><b>Essencial</b><span>Marca profissional e constância</span><strong>R$ 847<small>/mês</small></strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><a href="planos/index.html#presenca"><b>Presença</b><span>O básico funcionando para o pequeno negócio</span><strong>R$ 447<small>/mês</small></strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div><div class="acoes"><a class="botao botao-coral" href="planos/index.html">Comparar os planos</a><p>Garantia de 10 dias: não gostou, devolvemos tudo.</p></div></div></section>
 
-<!-- ---------------------------------------------------------------- como funciona -->
-<section class="s-como" id="como">
-  <div class="container">
-    <div class="titulo-secao">
-      <span class="selo">Como funciona</span>
-      <h2>A IA faz o trabalho pesado. Eu cuido da sua marca.</h2>
-      <p>A tecnologia agiliza a produção e a agenda. Cada post passa pelo meu olhar antes de ir ao ar.</p>
-    </div>
-    <div class="passos">
-      <div class="passo"><h3>Diagnóstico</h3><p>Analiso o seu perfil e mostro onde você está perdendo clientes.</p></div>
-      <div class="passo"><h3>Planejamento</h3><p>Monto o calendário do mês com você, de acordo com o seu negócio e as suas datas.</p></div>
-      <div class="passo"><h3>Criação e publicação</h3><p>Produzo as peças, você aprova e eu publico nos melhores horários.</p></div>
-      <div class="passo"><h3>Acompanhamento</h3><p>Você vê os resultados no app todos os dias e recebe o relatório do mês.</p></div>
-    </div>
-    <div class="ia-humano">
-      <div class="papel papel-ia"><h4>IA</h4><small>minha assistente</small><ul><li>Organiza o calendário</li><li>Agenda as publicações</li><li>Separa os comentários</li></ul></div>
-      <div class="papel papel-vitor"><h4>Vitor Campos</h4><small>seu gestor</small><ul><li>Cria e revisa cada peça</li><li>Cuida do tom da sua marca</li><li>Conversa com você</li></ul></div>
-    </div>
-    <p class="manuscrito">Nada no piloto automático.</p>
-  </div>
-</section>
-
-<!-- ---------------------------------------------------------------- app -->
-<section>
-  <div class="container grade-2">
-    <div>
-      <div class="celular">
-        <div class="tela">
-          <div class="tela-topo"><svg><use href="#vc"/></svg>Marketing Essencial · exemplo ilustrativo</div>
-          <div class="abas"><span>Hoje</span><span class="ativa">Semana</span><span>Mês</span></div>
-          <div class="numeros">
-            <div class="num-cartao"><small>Seguidores</small><div><b>12.480</b><i>+86 na semana</i></div></div>
-            <div class="num-cartao"><small>Alcance</small><div><b>9.312</b><i>▲ 18%</i></div></div>
-            <div class="num-cartao"><small>Cliques no link</small><div><b>143</b><i>▲ 22%</i></div></div>
-          </div>
-          <div class="nota-gestor"><b>O que foi feito hoje</b>Publiquei o carrossel da promoção e respondi 6 comentários. Amanhã: reels dos bastidores.</div>
-        </div>
-      </div>
-      <p class="ilustrativa">IMAGEM ILUSTRATIVA</p>
-    </div>
-    <div class="titulo-secao" style="margin:0">
-      <span class="selo">Bônus</span>
-      <h2>Você acompanha tudo, todos os dias</h2>
-      <p>Nada de esperar o relatório do fim do mês. No app você vê seguidores, alcance, cliques e o que foi feito, no Instagram e no Facebook, separados ou juntos.</p>
-      <ul class="lista-check" style="color:var(--texto)">
-        <li>Números de hoje, da semana e do mês</li>
-        <li>Anotações do gestor: o que foi feito e os próximos passos</li>
-        <li>Funciona no celular, sem instalar nada da loja</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ---------------------------------------------------------------- ajuste expresso -->
-<section class="s-expresso">
-  <div class="container">
-    <div class="titulo-secao centro">
-      <span class="selo">Ajuste Expresso</span>
-      <h2>Fechou de última hora? Mudou o horário? A gente resolve rápido.</h2>
-      <p>Imprevisto acontece. Você manda pelo WhatsApp e a sua página avisa os clientes, em todos os planos.</p>
-    </div>
-    <div class="prazos">
-      <div class="prazo urgente">
-        <b>30 min</b>
-        <h3>Comunicado de extrema urgência</h3>
-        <p>Fechamento inesperado, falta de energia, sistema fora do ar: o aviso vai ao ar em até 30 minutos, com modelo pronto da sua marca.</p>
-      </div>
-      <div class="prazo amarelo">
-        <b>2 h</b>
-        <h3>Comunicado urgente</h3>
-        <p>Mudança de horário, falta de um produto, aviso de última hora: post ou story pronto em até 2 horas.</p>
-      </div>
-      <div class="prazo creme">
-        <b>24 h</b>
-        <h3>Ajuste nas automações</h3>
-        <p>"Dia tal não vamos abrir", horário de feriado, mensagem de data comemorativa: atualizado em até 24 horas, sem limite de pedidos.</p>
-      </div>
-    </div>
-    <p class="nota-expresso">Prazos contados em horário comercial. A quantidade de comunicados por mês depende do plano.</p>
-  </div>
-</section>
-
-<section class="s-influencia" id="influencia">
-  <div class="container grade-2">
-    <div><span class="selo">Influência</span>
-      <h2>Alguém de verdade mostrando a sua marca</h2>
-      <p>O Studio tem parceria com uma influenciadora de Brasília, com <b>mais de 18 mil seguidores</b> no Instagram. Ela vai até o seu negócio, experimenta, grava e conta para quem segue como foi.</p>
-      <ul class="lista-check"><li>1 Reels em collab, no perfil dela e no seu</li><li>3 Stories no perfil dela, marcando a sua marca</li><li>Roteiro aprovado por você antes de gravar</li></ul>
-      <p class="obs">Incluso todo mês nos pacotes Completo e Completo+. Para empresas de Brasília/DF e entorno, conforme o segmento e a agenda.</p>
-      <div class="acoes-topo" style="justify-content:flex-start;margin-top:30px"><a class="botao botao-ciano" href="#planos" style="margin:0">Ver os pacotes</a><a class="botao botao-vidro" href="servicos/index.html" style="margin:0">Todos os serviços</a></div></div>
-    <div class="duo-telas">
-      <div class="ig-tela t-reel"><img class="fundo" src="portfolio/m/inf-1.webp" alt="Influenciadora parceira provando uma pizza de morango" loading="lazy"><div class="ig-lado"><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-com"/></svg><svg class="ic"><use href="#i-send"/></svg><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-pe"><div class="ig-cab"><img class="av" src="portfolio/m/av-vitorcamposmkt.webp" alt="" width="96" height="96" loading="lazy"><b>vitorcamposmkt</b></div><p>em collab com @suamarca</p></div></div>
-      <div class="ig-tela t-story"><img class="fundo" src="portfolio/m/inf-2.webp" alt="Influenciadora parceira com um pacote recebido de uma marca" loading="lazy"><div class="ig-barras"><i class="feito"></i><i class="feito"></i><i></i></div><div class="ig-cab"><img class="av" src="portfolio/m/av-vitorcamposmkt.webp" alt="" width="96" height="96" loading="lazy"><b>vitorcamposmkt</b><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-resp"><span>Enviar mensagem</span><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-send"/></svg></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ---------------------------------------------------------------- planos -->
-<section class="s-planos" id="planos">
-  <div class="container">
-    <div class="titulo-secao centro">
-      <span class="selo">Planos</span>
-      <h2>Escolha o ritmo da sua marca</h2>
-      <p>Todos os planos incluem diagnóstico, planejamento, publicação, relatório, atendimento automático e Ajuste Expresso.</p>
-    </div>
-    <p class="selo-garantia" style="margin-bottom:10px">🛡️ Garantia de 10 dias: não gostou, devolvemos tudo o que você pagou.</p>
-    <details class="condicoes"><summary>Ver condições da garantia e do cancelamento</summary><ul><li>A garantia vale uma vez por CPF ou CNPJ.</li><li>Para valer, você libera os acessos e responde ao planejamento do mês nos primeiros 7 dias.</li><li>O pedido é feito por escrito, por e-mail ou WhatsApp, dentro dos 10 dias.</li><li>Prazo mínimo de 3 meses. Depois da garantia, cancelar antes do fim do prazo tem multa de 20% sobre as mensalidades que faltam.</li><li>Terminado o prazo, você cancela quando quiser, com 10 dias de aviso. Detalhes no <a href="/contrato/">contrato</a>.</li></ul></details>
-    <p style="text-align:center;font-size:17px;font-weight:700;margin:0 auto 32px;max-width:560px">Prazo mínimo de 3 meses, com garantia de 10 dias sem multa.</p>
-    <!-- Ancoragem: do mais caro para o mais barato, com o Essencial+ em destaque -->
-    <div class="planos">
-      <div class="plano largo">
-        <h3>Completo+</h3><p class="para">Para aparecer nas redes e também no Google</p>
-        <div class="preco">R$ 2.797<small>/mês</small></div><span class="dia">cerca de R$ 93 por dia</span>
-        <ul><li>Tudo do Completo</li><li>Gestão de anúncios no Google Ads</li><li>Seu negócio na frente de quem está pesquisando</li><li>Anúncios no Facebook e no Instagram também</li><li>1 ação com influenciadora por mês*</li><li>Resultado de todos os anúncios no relatório mensal</li></ul>
-        <p class="verba">Verba dos anúncios à parte, paga direto ao Google e à Meta.</p><p class="implantacao">Implantação: R$ 497 (grátis a partir de 6 meses) · até 15% off no Pix</p>
-        <a class="botao botao-contorno" href="contratar/index.html?plano=completo-mais">Contratar</a>
-        <a class="link-diag" href="#form-diagnostico">ou peça um diagnóstico grátis</a>
-      </div>
-      <div class="plano largo">
-        <h3>Completo</h3><p class="para">Conteúdo, anúncios e influência no mesmo pacote</p>
-        <div class="preco">R$ 2.297<small>/mês</small></div><span class="dia">cerca de R$ 77 por dia</span>
-        <ul><li>Tudo do Essencial+</li><li>Gestão de anúncios no Facebook e no Instagram</li><li>1 ação com influenciadora por mês*: 1 Reels + 3 Stories</li><li>7 posts no feed por semana: 1 por dia</li><li>4 reels por mês</li><li>1 campanha sazonal por mês</li></ul>
-        <p class="verba">Verba dos anúncios à parte, paga direto à Meta.</p><p class="implantacao">Implantação: R$ 497 (grátis a partir de 6 meses) · até 15% off no Pix</p>
-        <a class="botao botao-contorno" href="contratar/index.html?plano=completo">Contratar</a>
-        <a class="link-diag" href="#form-diagnostico">ou peça um diagnóstico grátis</a>
-      </div>
-      <div class="plano destaque"><span class="tag">MAIS ESCOLHIDO</span>
-        <h3>Essencial+</h3><p class="para">O equilíbrio ideal para o comércio local</p>
-        <div class="preco">R$ 1.297<small>/mês</small></div><span class="dia">cerca de R$ 43 por dia</span>
-        <ul><li>4 a 5 posts no feed por semana</li><li>2 reels por mês</li><li>Stories semanais</li><li>Monitoramento diário de mensagens e comentários</li><li>4 comunicados urgentes por mês</li><li>Tudo do Essencial</li></ul>
-        <p class="implantacao">Implantação: R$ 497 (grátis a partir de 6 meses) · até 15% off no Pix</p>
-        <a class="botao botao-ciano" href="contratar/index.html?plano=essencial-mais">Contratar</a>
-        <a class="link-diag" href="#form-diagnostico">ou peça um diagnóstico grátis</a>
-      </div>
-      <div class="plano ">
-        <h3>Essencial</h3><p class="para">Marca profissional e constância</p>
-        <div class="preco">R$ 847<small>/mês</small></div><span class="dia">cerca de R$ 28 por dia</span>
-        <ul><li>3 posts no feed por semana</li><li>Peças exclusivas no padrão da marca</li><li>Atendimento automático da Meta</li><li>Comente e receba no direct</li><li>App de acompanhamento</li><li>Atualização de catálogo ou tabela de preços</li><li>2 comunicados urgentes por mês</li><li class="nao">Reels e stories</li></ul>
-        <p class="implantacao">Implantação: R$ 497 (grátis a partir de 6 meses) · até 15% off no Pix</p>
-        <a class="botao botao-contorno" href="contratar/index.html?plano=essencial">Contratar</a>
-        <a class="link-diag" href="#form-diagnostico">ou peça um diagnóstico grátis</a>
-      </div>
-      <div class="plano ">
-        <h3>Presença</h3><p class="para">O básico funcionando para o pequeno negócio</p>
-        <div class="preco">R$ 447<small>/mês</small></div><span class="dia">cerca de R$ 15 por dia</span>
-        <ul><li>2 posts no feed por semana</li><li>Modelos prontos com as suas cores e o seu logo</li><li>Atendimento automático da Meta</li><li>Relatório mensal simples</li><li>1 comunicado urgente por mês</li><li class="nao">Peças exclusivas</li><li class="nao">App de acompanhamento</li></ul>
-        <p class="implantacao">Implantação: R$ 297 (grátis a partir de 6 meses) · até 15% off no Pix</p>
-        <a class="botao botao-contorno" href="contratar/index.html?plano=presenca">Contratar</a>
-        <a class="link-diag" href="#form-diagnostico">ou peça um diagnóstico grátis</a>
-      </div>
-    </div>
-
-    <div class="contratos">
-      <div class="contrato">
-        <small>3 MESES</small>
-        <h3>5% off no Pix</h3>
-        <p>Contrato mínimo. Pix à vista com 5% de desconto ou 3x sem juros no cartão. A implantação é cobrada uma vez, depois da garantia.</p>
-      </div>
-      <div class="contrato melhor">
-        <small>6 MESES</small>
-        <h3>10% off no Pix + implantação grátis</h3>
-        <p>Pix à vista com 10% de desconto ou 6x sem juros no cartão. E a implantação, de até R$ 497, sai de graça.</p>
-      </div>
-      <div class="contrato">
-        <small>12 MESES</small>
-        <h3>15% off no Pix + implantação grátis + bônus</h3>
-        <p>Pix à vista com 15% de desconto ou 12x sem juros no cartão. Implantação grátis e a primeira captação de fotos e vídeos no local por nossa conta (Brasília/DF e entorno).</p>
-      </div>
-    </div>
-    <p class="nota-planos">Gestão de anúncios só nos pacotes Completo e Completo+, com a verba à parte. Nenhum pacote inclui atendimento de pedidos nem criação de logotipo. Outras captações no local são contratadas à parte.<br>* Influenciadora: empresas de Brasília/DF e entorno, conforme o segmento e a agenda.<br><a href="servicos/index.html"><b>Fotografia, filmagem, site e outros serviços: veja tudo o que fazemos</b></a></p>
-  </div>
-</section>
-
-<!-- ---------------------------------------------------------------- sobre -->
 <section>
   <div class="container grade-2 sobre">
     <div class="foto-vitor"><img src="assets/vitor.jpg" alt="Vitor Campos, gestor e diretor criativo do Studio Vitor Campos" width="900" height="900" loading="lazy"></div>
@@ -686,96 +482,29 @@
       <h2>Prazer, eu sou o Vitor</h2>
       <p>Sou formado em marketing, filmmaker e instrutor de marketing e design. Há anos ajudo empresas a se comunicarem melhor, com peças bonitas e, principalmente, que vendem.</p>
       <p>No Marketing Essencial, junto o olhar de quem cria com a agilidade da tecnologia. Você tem um time de comunicação completo, com uma pessoa só para conversar.</p>
-      <p style="margin-top:28px"><a class="botao botao-coral" href="#form-diagnostico">Quero o diagnóstico gratuito</a></p>
+      <p style="margin-top:28px"><a class="botao botao-contorno" href="como-funciona/index.html">Veja como eu trabalho</a></p>
     </div>
   </div>
 </section>
 
-<!-- ---------------------------------------------------------------- dúvidas -->
-<section class="s-diagnostico" id="perguntas">
-  <div class="container">
-    <div class="titulo-secao centro"><span class="selo">Dúvidas</span><h2>Perguntas frequentes</h2></div>
-    <div class="perguntas">
-      <details open><summary>O diagnóstico é mesmo gratuito?</summary><p>Sim. Analisamos o seu perfil de fora, como um cliente veria, sem pedir senha nem acesso. Você recebe o resultado pelo WhatsApp e decide se quer seguir.</p></details>
-      <details><summary>Posso contratar pelo site?</summary><p>Pode. Escolha o plano e o prazo e pague o período de uma vez: no Pix à vista, com até 15% de desconto, ou no cartão de crédito, parcelado sem juros. E tem garantia: se em 10 dias você não gostar, cancela e recebe de volta tudo o que pagou, sem multa.</p></details>
-      <details><summary>Qual é o tempo mínimo de contrato?</summary><p>3 meses, que é o tempo para a sua marca ganhar constância e os resultados aparecerem. Se cancelar depois dos 10 dias de garantia e antes do fim do prazo, há multa de 20% sobre as mensalidades que faltam; terminado o prazo, você cancela quando quiser, com 10 dias de aviso. No contrato de 6 meses a implantação sai de graça, e no de 12 meses você ganha também a primeira captação de fotos e vídeos no local (para empresas de Brasília/DF e entorno).</p></details>
-      <details><summary>E se eu precisar de um aviso de última hora?</summary><p>É para isso que existe o Ajuste Expresso. Comunicados de extrema urgência vão ao ar em até 30 minutos, comunicados urgentes em até 2 horas, e mudanças nas respostas automáticas, como "dia tal não vamos abrir", são feitas em até 24 horas.</p></details>
-      <details><summary>Quem aprova o que vai ser postado?</summary><p>Você. Todo mês eu apresento o calendário e as peças, e nada vai ao ar sem a sua aprovação.</p></details>
-      <details><summary>Vocês atendem fora de Brasília?</summary><p>Sim. O Studio é 100% digital, então atendemos empresas de todo o Brasil. Por enquanto, a captação de fotos e vídeos no local é só para empresas de Brasília/DF e entorno.</p></details>
-      <details><summary>O que é o atendimento automático?</summary><p>São respostas automáticas, perguntas frequentes e mensagem de ausência nas ferramentas gratuitas da própria Meta, para nenhum cliente ficar sem retorno.</p></details>
-      <details><summary>E se eu cancelar, perco o que foi feito?</summary><p>Não. Os posts publicados e as automações que configuramos na sua conta (respostas automáticas, mensagem de ausência, perguntas frequentes) continuam seus e funcionando. Só o acesso ao app e às ferramentas do Studio é encerrado. Você recebe um documento com tudo o que está configurado e um relatório final da evolução da sua página. <a href="/contrato/">Ver no contrato</a>.</p></details>
-    </div>
-  </div>
-</section>
-
-<section style="padding-bottom:0" id="diagnostico">
-  <div class="container">
-    <div class="chamada pedido">
-      <div class="txt"><h2>Descubra onde o seu perfil está perdendo clientes</h2>
-      <p>Leva menos de 1 minuto para pedir. O diagnóstico é gratuito e sem compromisso.</p></div>
-    <form class="cartao-form" id="form-diagnostico" novalidate>
-      <h2>Solicite um diagnóstico gratuito</h2>
-      <p class="sub">Analisamos o seu Instagram, Facebook e site e mostramos onde você está perdendo clientes.</p>
-      <div class="progresso"><span id="barra"></span></div>
-      <div class="etapa-txt" id="etapa-txt">Etapa 1 de 2</div>
-
-      <div class="etapa" data-etapa="1">
-        <div class="campos">
-          <div class="campo"><label for="nome">Seu nome</label><input id="nome" name="nome" autocomplete="name" required></div>
-          <div class="campo"><label for="empresa">Empresa</label><input id="empresa" name="empresa" autocomplete="organization" required></div>
-          <div class="campo"><label for="instagram">Instagram</label><input id="instagram" name="instagram" placeholder="@suaempresa" required></div>
-          <div class="campo"><label for="whatsapp">WhatsApp</label><input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="(61) 90000-0000" required></div>
-          <div class="campo inteiro"><label for="site">Site ou página do Facebook <span>(opcional)</span></label><input id="site" name="site" placeholder="www.suaempresa.com.br"></div>
-        </div>
-        <div class="erro" id="erro1">Preencha nome, empresa, Instagram e WhatsApp para continuar.</div>
-        <div class="acoes-form"><button class="botao botao-coral" type="button" id="avancar">Próximo</button></div>
-      </div>
-
-      <div class="etapa" data-etapa="2" hidden>
-        <div class="campos">
-          <div class="campo"><label for="segmento">Segmento</label>
-            <select id="segmento" name="segmento">
-              <option>Alimentação</option><option>Beleza e estética</option><option>Saúde</option><option>Moda</option>
-              <option>Serviços</option><option>Varejo</option><option>Automotivo</option><option>Outro</option>
-            </select>
-          </div>
-          <div class="campo"><label for="cidade">Cidade</label><input id="cidade" name="cidade" autocomplete="address-level2" placeholder="Brasília"></div>
-          <div class="campo inteiro"><label>O que mais te incomoda hoje? <span>(marque quantos quiser)</span></label>
-            <div class="opcoes">
-              <label><input type="checkbox" name="dor" value="Não tenho tempo de postar"><span>Não tenho tempo de postar</span></label>
-              <label><input type="checkbox" name="dor" value="As artes não ficam profissionais"><span>As artes não ficam profissionais</span></label>
-              <label><input type="checkbox" name="dor" value="Mensagens ficam sem resposta"><span>Mensagens ficam sem resposta</span></label>
-              <label><input type="checkbox" name="dor" value="Não sei se dá resultado"><span>Não sei se dá resultado</span></label>
-              <label><input type="checkbox" name="dor" value="Meu site está fora do ar ou desatualizado"><span>Site fora do ar</span></label>
-            </div>
-          </div>
-        </div>
-        <div class="acoes-form">
-          <button class="botao botao-voltar" type="button" id="voltar">Voltar</button>
-          <button class="botao botao-coral" type="submit">Quero meu diagnóstico</button>
-        </div>
-      </div>
-      <p class="garantia">Grátis e sem compromisso. Usamos seu WhatsApp só para enviar o diagnóstico. Veja a <a href="/privacidade/">Política de Privacidade</a>.</p>
-    </form>
-    </div>
-  </div>
-</section>
+<section style="padding:0"><div class="container"><div class="chamada"><h2>Descubra onde o seu perfil está perdendo clientes</h2><p>Leva menos de 1 minuto para pedir. É gratuito e sem compromisso.</p><a class="botao" href="diagnostico/index.html">Pedir diagnóstico gratuito</a></div></div></section>
 
 <footer>
   <div class="container">
-    <a class="marca" href="#">
+    <a class="marca" href="index.html">
       <svg class="logo" style="color:var(--ciano)"><use href="#vc"/></svg>
       <span><small>STUDIO</small><strong>VITOR CAMPOS</strong></span>
     </a>
     <nav>
       <a href="blog/index.html">Blog</a>
-      <a href="/contrato/">Contrato</a>
+      <a href="contrato/index.html">Contrato</a>
       <a href="/privacidade/">Privacidade</a>
       <a href="/termos/">Termos</a>
       <a href="https://www.instagram.com/vitorcamposmkt/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.facebook.com/vitorcamposmkt" target="_blank" rel="noopener">Facebook</a>
       <a href="https://wa.me/5561992163078?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20o%20Marketing%20Essencial." target="_blank" rel="noopener">WhatsApp</a>
     </nav>
+    <nav class="rod-s" aria-label="Serviços"><a href="servicos/redes-sociais/index.html">Gestão de redes sociais</a><a href="servicos/influencer/index.html">Influencer</a><a href="servicos/foto-e-filmagem/index.html">Foto e filmagem</a><a href="servicos/google-ads/index.html">Google Ads</a><a href="servicos/facebook-ads/index.html">Facebook Ads</a><a href="servicos/sites-e-vitrines/index.html">Sites e vitrines</a><a href="servicos/design-e-conteudo/index.html">Design, vídeo e textos</a></nav>
     <span>Atendimento 100% digital · © 2026 Studio Vitor Campos</span>
   </div>
 </footer>
@@ -792,43 +521,8 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") fechar(); });
   })();
 
-  // Formulário em 2 etapas: sem servidor, o pedido vai pronto para o WhatsApp do Studio
-  const WHATS = "5561992163078";
-  const form = document.getElementById("form-diagnostico");
-  const etapas = form.querySelectorAll(".etapa");
-  const barra = document.getElementById("barra");
-  const etapaTxt = document.getElementById("etapa-txt");
-
-  function irPara(n) {
-    etapas.forEach((e) => (e.hidden = e.dataset.etapa != n));
-    barra.style.width = n === 1 ? "50%" : "100%";
-    etapaTxt.textContent = `Etapa ${n} de 2`;
-  }
-
-  document.getElementById("avancar").addEventListener("click", () => {
-    const ok = ["nome", "empresa", "instagram", "whatsapp"].every((id) => form[id].value.trim());
-    document.getElementById("erro1").style.display = ok ? "none" : "block";
-    if (ok) irPara(2);
-  });
-  document.getElementById("voltar").addEventListener("click", () => irPara(1));
-
-  form.addEventListener("submit", (ev) => {
-    ev.preventDefault();
-    const v = (id) => form[id].value.trim();
-    const dores = [...form.querySelectorAll("input[name=dor]:checked")].map((c) => c.value);
-    const texto = [
-      "Olá, Vitor! Quero o diagnóstico gratuito do Marketing Essencial.",
-      "",
-      `Nome: ${v("nome")}`,
-      `Empresa: ${v("empresa")}`,
-      `Instagram: ${v("instagram")}`,
-      v("site") && `Site/Facebook: ${v("site")}`,
-      `Segmento: ${v("segmento")}`,
-      v("cidade") && `Cidade: ${v("cidade")}`,
-      dores.length && `O que me incomoda: ${dores.join(", ")}`,
-    ].filter(Boolean).join("\n");
-    window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
-  });
+  // no celular o botão do WhatsApp só aparece depois do banner, para não cobrir o botão principal
+  (function () { var w = document.querySelector(".whats-flutuante"), b = document.querySelector(".banner"); new IntersectionObserver(function (e) { w.classList.toggle("espera", e[0].isIntersecting); }, { rootMargin: "0px 0px -60% 0px" }).observe(b); })();
 </script>
 
 <script>

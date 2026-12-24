@@ -25,6 +25,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Pão com ovo: a receita básica que faz o seu perfil vender", "description": "Antes de investir em anúncio caro ou na ferramenta da moda, o seu perfil precisa do básico. Cinco ingredientes simples que fazem o Instagram do seu negócio vender.", "image": "https://studiovitorcampos.com.br/blog/pao-com-ovo-o-basico-do-marketing-que-funciona/capa.jpg", "datePublished": "2026-10-30", "url": "https://studiovitorcampos.com.br/blog/pao-com-ovo-o-basico-do-marketing-que-funciona/", "inLanguage": "pt-BR", "author": {"@type": "Person", "name": "Vitor Campos"}, "publisher": {"@type": "Organization", "name": "Studio Vitor Campos", "url": "https://studiovitorcampos.com.br"}}</script>
 <style>
 /* menu único */
+.menu .so-cel { display: none; } .menu a.botao[aria-current] { color: var(--petroleo); }
 .topo { position: sticky; top: 0; z-index: 30; } .menu a[aria-current] { opacity: 1; color: var(--ciano); }
 .hamburguer { display: none; width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; color: #fff; cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
 .hamburguer span { display: block; width: 24px; height: 2.5px; border-radius: 2px; background: currentColor; transition: transform .2s, opacity .2s; }
@@ -32,7 +33,7 @@
 @media (max-width: 960px) {
   .hamburguer { display: flex; }
   .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 16px 20px; background: #00222f; font-size: 17px; box-shadow: 0 18px 30px rgba(0, 0, 0, .3); max-height: calc(100vh - 64px); overflow-y: auto; }
-  .menu.aberto { display: flex; } .menu a:not(.botao) { display: block; padding: 14px 4px; border-bottom: 1px solid rgba(255, 255, 255, .1); opacity: 1; }
+  .menu.aberto { display: flex; } .menu a.so-cel { display: block; } .menu a:not(.botao) { display: block; padding: 14px 4px; border-bottom: 1px solid rgba(255, 255, 255, .1); opacity: 1; }
   .topo .menu a.botao { margin-top: 16px; text-align: center; justify-content: center; padding: 14px 20px; font-size: 16px; }
 }
 </style>
@@ -41,7 +42,7 @@
 <header class="topo"><div class="container"><a class="marca" href="../../index.html">
       <svg class="logo" viewBox="0 0 100 100" style="color:var(--ciano)"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><defs><clipPath id="vcclip"><circle cx="50" cy="51" r="44"/></clipPath></defs><circle cx="50" cy="51" r="44"/><g clip-path="url(#vcclip)"><path d="M8.22 29.12 L31.73 87.06 L75.21 7.93"/><circle cx="71.53" cy="54.09" r="29"/></g></g></svg>
       <span><small>STUDIO</small><strong>VITOR CAMPOS</strong></span>
-    </a><button class="hamburguer" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button><nav class="menu" id="menu"><a href="../../servicos/index.html">Serviços</a><a href="../../portfolio/index.html">Trabalhos</a><a href="../../index.html#como">Como funciona</a><a href="../../index.html#planos">Planos</a><a href="../../index.html#perguntas">Dúvidas</a><a href="../../blog/index.html" aria-current="page">Blog</a><a class="botao botao-ciano" href="../../index.html#form-diagnostico">Diagnóstico grátis</a></nav></div></header>
+    </a><button class="hamburguer" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button><nav class="menu" id="menu"><a class="so-cel" href="../../index.html">Início</a><a href="../../servicos/index.html">Serviços</a><a href="../../portfolio/index.html">Trabalhos</a><a href="../../planos/index.html">Planos</a><a href="../../como-funciona/index.html">Como funciona</a><a href="../../duvidas/index.html">Dúvidas</a><a href="../../blog/index.html" aria-current="page">Blog</a><a class="botao botao-ciano" href="../../diagnostico/index.html">Diagnóstico grátis</a></nav></div></header>
 <main class="artigo">
   <div class="container estreito">
     <a class="voltar" href="../../blog/index.html">← Todos os artigos</a>
@@ -86,7 +87,7 @@
     <aside class="chamada">
   <h2>Quer saber como está o seu perfil?</h2>
   <p>Peça um diagnóstico gratuito. Eu analiso o seu Instagram, o seu Facebook e o seu site e mostro onde você está perdendo clientes.</p>
-  <a class="botao botao-coral" href="../../index.html#form-diagnostico">Quero o diagnóstico gratuito</a>
+  <a class="botao botao-coral" href="../../diagnostico/index.html">Quero o diagnóstico gratuito</a>
 </aside>
   </div>
 </main>
