@@ -150,6 +150,11 @@
           <p class="passo-ajuda">Toque em um plano. <b>Obrigatório.</b></p>
           <div class="opcoes tres" id="planos"></div>
         </div>
+        <div class="passo" id="passo-bonus" hidden>
+          <p class="passo-titulo"><span class="num" aria-hidden="true">🎁</span>Escolha o seu bônus de início de ano <span class="ok">✓ escolhido</span></p>
+          <p class="passo-ajuda">Contratando até 31/01/2027, um deles é por nossa conta no primeiro mês. <b>Obrigatório.</b></p>
+          <div class="opcoes tres" id="bonus"></div>
+        </div>
         <div class="passo" id="passo-prazo">
           <p class="passo-titulo"><span class="num">2</span>Escolha o prazo do contrato <span class="ok">✓ escolhido</span></p>
           <p class="passo-ajuda">Quanto maior o prazo, mais vantagens. <b>Obrigatório.</b></p>
@@ -288,7 +293,7 @@
   const SERVIDOR = (SERVIDOR_LIGADO || new URLSearchParams(location.search).has("teste-servidor"))
     ? "https://marketing-essencial-asaas.studiovitorcampos.workers.dev" : null;
   const WHATS = "5561992163078";
-  const CONTRATO = "versão 9 de 24/12/2026";
+  const CONTRATO = "versão 10 de 25/12/2026";
 
   const PLANOS = [
     { id: "completo-mais", nome: "Completo+", mensal: 2797, impl: 497, det: "tudo do Completo e Google Ads",
@@ -316,6 +321,14 @@
     { meses: 6, nome: "6 meses", desconto: 10, det: "10% off no Pix · implantação grátis", tag: "ECONOMIA" },
     { meses: 12, nome: "12 meses", desconto: 15, det: "15% off no Pix · implantação grátis + captação no local (DF)" }
   ];
+  // promoção de início de ano: 1 bônus no Essencial+, sai do ar sozinha em 01/02/2027
+  const PROMO_ATE = Date.parse("2027-02-01T00:00:00-03:00");
+  const BONUS = [
+    { id: "influenciadora", nome: "Influenciadora", det: "1 Reels + 3 Stories no seu negócio, conforme o segmento e a agenda (Brasília/DF e entorno)", item: "Bônus de início de ano: 1 ação com influenciadora, 1 Reels + 3 Stories (Brasília/DF e entorno)" },
+    { id: "captacao", nome: "Foto e filmagem", det: "1 captação de até 2 horas no local (Brasília/DF e entorno)", item: "Bônus de início de ano: 1 captação de fotos e vídeos no local, até 2 horas (Brasília/DF e entorno)" },
+    { id: "nenhum", nome: "Sou de outra região", det: "continuar sem o bônus", item: "" }
+  ];
+  const temBonus = (p) => !!p && p.id === "essencial-mais" && Date.now() < PROMO_ATE;
   // valor do período em cada forma de pagamento (Anexo I do contrato)
   const cheio = (p, z) => p.mensal * z.meses;
   const pix = (p, z) => Math.round(cheio(p, z) * (1 - z.desconto / 100));
@@ -331,6 +344,8 @@
     opcao("plano", p.id, p.nome, `<span class="valor">${reais(p.mensal)}<small>/mês</small></span><span class="det">${p.det}</span>`, p.tag)).join("");
   $("prazos").innerHTML = PRAZOS.map((z) =>
     opcao("prazo", z.meses, z.nome, `<span class="det">${z.det}</span>`, z.tag)).join("");
+
+  $("bonus").innerHTML = BONUS.map((b) => opcao("bonus", b.id, b.nome, `<span class="det">${b.det}</span>`)).join("");
 
   // o plano clicado no site (?plano=essencial-mais) já vem marcado; o prazo o cliente escolhe
   const busca = new URLSearchParams(location.search);
@@ -358,7 +373,7 @@
 
   function escolha() {
     const p = PLANOS.find((x) => x.id === form.plano.value), z = PRAZOS.find((x) => x.meses == form.prazo.value);
-    return { p, z, f: p && z && form.forma ? form.forma.value : "" };
+    return { p, z, f: p && z && form.forma ? form.forma.value : "", b: temBonus(p) ? BONUS.find((x) => x.id === form.bonus.value) : null };
   }
 
   // as opções de pagamento mostram os valores do plano e do prazo escolhidos
@@ -484,7 +499,9 @@
   function atualizar() {
     const { p, z } = escolha();
     desenharFormas(p, z);
-    const { f } = escolha();
+    const { f, b } = escolha();
+    $("passo-bonus").hidden = !temBonus(p);
+    $("passo-bonus").classList.toggle("feito", !!b);
     $("passo-plano").classList.toggle("feito", !!p);
     $("passo-prazo").classList.toggle("feito", !!z);
     $("passo-forma").classList.toggle("feito", !!f);
@@ -505,7 +522,7 @@
     $("r-plano").textContent = p ? p.nome + (z ? ` · contrato de ${z.nome}` : "") : "Resumo";
     $("r-vazio").style.display = p ? "none" : "";
     $("r-itens").innerHTML = p ? p.itens.map((i) => `<li>${i}</li>`).join("") +
-      (z && z.meses === 12 ? "<li>Bônus: 1ª captação de fotos e vídeos no local (Brasília/DF e entorno)</li>" : "") : "";
+      (z && z.meses === 12 ? "<li>Bônus: 1ª captação de fotos e vídeos no local (Brasília/DF e entorno)</li>" : "") + (b && b.item ? `<li>${b.item}</li>` : "") : "";
     $("r-mensal").textContent = p ? reais(p.mensal) : "—";
     $("r-forma").textContent = !f ? "—" : f === "pix" ? `Pix à vista (${z.desconto}% off)` : f === "mensal" ? `${reais(p.mensal)} por mês no cartão` : `${z.meses}x ${reais(p.mensal)} no cartão`;
     $("r-impl").textContent = !p || !z ? "—" : z.meses === 3 ? `${reais(p.impl)}, depois da garantia` : "grátis";
@@ -522,7 +539,7 @@
       $("ir-mensal").hidden = !mm;
     }
     const totalOk = !total || $("total-ok").checked;
-    const falta = [!p && "escolher o plano", !z && "escolher o prazo", !f && "escolher a forma de pagamento",
+    const falta = [!p && "escolher o plano", temBonus(p) && !b && "escolher o bônus", !z && "escolher o prazo", !f && "escolher a forma de pagamento",
       f && nf.falta.length ? "dados da nota (" + nf.falta.join(", ") + ")" : f && !$("nf-ok").checked && "confirmar o nome da nota", !totalOk && "confirmar o pagamento do valor total", !$("aceite").checked && "aceitar o contrato"].filter(Boolean);
     $("falta").textContent = falta.length ? "Falta: " + falta.join(" · ") : "";
     $("pagar").disabled = falta.length > 0;
@@ -548,11 +565,11 @@
 
   form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
-    const { p, z, f } = escolha();
+    const { p, z, f, b } = escolha();
     const nf = dadosNF();
-    if (!p || !z || !f || nf.falta.length || !$("nf-ok").checked || !$("aceite").checked) return;
+    if (!p || !z || !f || (temBonus(p) && !b) || nf.falta.length || !$("nf-ok").checked || !$("aceite").checked) return;
     if ((f === "cartao" || f === "pix") && !$("total-ok").checked) return;
-    const dados = { plano: p.id, prazo: z.meses, forma: f, contrato: CONTRATO, nf: nf.d, em: new Date().toISOString() };
+    const dados = { plano: p.id, prazo: z.meses, forma: f, bonus: b && b.item ? b.id : "", contrato: CONTRATO, nf: nf.d, em: new Date().toISOString() };
     // a página /bem-vindo/ usa isto para vir preenchida
     const guardar = (extra) => { try { localStorage.setItem("contratacao", JSON.stringify({ ...dados, ...extra })); } catch (e) {} };
     guardar({});
@@ -583,6 +600,7 @@
       "",
       `Plano: ${p.nome} (${reais(p.mensal)}/mês)`,
       `Prazo: ${z.nome}`,
+      b && b.item ? b.item : null,
       `Pagamento: ${f === "pix" ? `Pix à vista, ${reais(pix(p, z))} (${z.desconto}% de desconto)` : f === "mensal" ? `cartão mês a mês, ${reais(p.mensal)} cobrado todo mês por ${z.meses} meses` : `cartão em ${z.meses}x de ${reais(p.mensal)} sem juros (total ${reais(cheio(p, z))})`}`,
       `Implantação: ${z.meses === 3 ? reais(p.impl) + ", depois da garantia" : "grátis"}`,
       "",

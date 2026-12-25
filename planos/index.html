@@ -8,6 +8,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css?v=338bd208">
 <style>
+/* promoção de início de ano */
+.promo-jan { border: 1.5px solid var(--manteiga); border-radius: 18px; padding: 16px; margin-top: 18px; font-size: 14px; line-height: 1.45; }
+.promo-jan small { display: block; font-size: 11px; font-weight: 800; letter-spacing: 1.2px; color: var(--manteiga); }
+.promo-jan > b { display: block; font-size: 19px; font-weight: 900; line-height: 1.2; margin: 4px 0 6px; }
+.promo-jan p { margin: 0; } .promo-jan .op { margin-top: 10px; font-weight: 700; } .promo-jan .op span { display: block; font-weight: 500; opacity: .8; }
+.promo-jan .ou { font-weight: 800; color: var(--manteiga); margin-top: 8px; } .promo-jan .cond { font-size: 12px; opacity: .75; margin-top: 12px; }
 /* menu único */
 .menu .so-cel { display: none; } .menu a.botao[aria-current] { color: var(--petroleo); }
 .topo { position: sticky; top: 0; z-index: 30; } .menu a[aria-current] { opacity: 1; color: var(--ciano); }
@@ -64,6 +70,7 @@
       <div class="plano destaque" id="essencial-mais"><span class="tag">MAIS ESCOLHIDO</span>
         <h3>Essencial+</h3><p class="para">O equilíbrio ideal para o comércio local</p>
         <div class="preco">R$ 1.297<small>/mês</small></div><span class="dia">cerca de R$ 43 por dia</span>
+        <div class="promo-jan"><small>PROMOÇÃO DE INÍCIO DE ANO</small><b>Comece 2027 com tudo</b><p>Contrate até 31/01/2027 e escolha 1 bônus para o primeiro mês:</p><p class="op">Influenciadora no seu negócio<span>1 Reels + 3 Stories</span></p><p class="ou">ou</p><p class="op">Foto e filmagem no local<span>1 captação de até 2 horas</span></p><p class="cond">Para empresas de Brasília/DF e entorno, com 15 dias de antecedência. Influenciadora conforme o segmento e a agenda.</p></div>
         <details class="oq" open><summary>Ver o que inclui</summary><ul><li>4 a 5 posts no feed por semana</li><li>2 reels por mês</li><li>Stories semanais</li><li>Monitoramento diário de mensagens e comentários</li><li>4 comunicados urgentes por mês</li><li>Tudo do Essencial</li></ul></details>
         <p class="implantacao">Implantação: R$ 497 (grátis a partir de 6 meses) · até 15% off no Pix</p>
         <a class="botao botao-ciano" href="/contratar/?plano=essencial-mais">Contratar</a>
@@ -128,6 +135,7 @@
   </div>
 </footer>
 <a class="whats-flutuante" href="https://wa.me/5561992163078?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20o%20Marketing%20Essencial." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg><use href="#whats"/></svg></a>
+<script>/* promoção de início de ano: some sozinha em 01/02/2027 */ if (Date.now() >= Date.parse("2027-02-01T00:00:00-03:00")) document.querySelectorAll(".promo-jan").forEach(function (e) { e.remove(); });</script>
 <script>
   // no celular a lista de cada plano começa fechada, menos a do mais escolhido e a do plano que a pessoa clicou
   (function () { var a = location.hash.slice(1); if (matchMedia("(max-width: 960px)").matches) document.querySelectorAll(".plano").forEach(function (p) { if (!p.classList.contains("destaque") && p.id !== a) p.querySelector(".oq").open = false; }); var e = a && document.getElementById(a); if (e) e.scrollIntoView({ behavior: "instant" }); })();

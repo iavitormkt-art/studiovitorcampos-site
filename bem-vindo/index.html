@@ -131,6 +131,7 @@
       `Instagram: ${v("instagram")}`,
       v("facebook") && `Facebook: ${v("facebook")}`,
       `Plano: ${NOMES[v("plano")]} · contrato de ${v("prazo")} meses`,
+      ...(escolha.bonus && v("plano") === "essencial-mais" ? [`Bônus de início de ano: ${escolha.bonus === "influenciadora" ? "influenciadora no local (1 Reels + 3 Stories)" : "foto e filmagem no local (até 2 horas)"}`] : []),
       escolha.forma && `Pagamento: ${escolha.forma === "pixmensal" ? "Pix mês a mês" : escolha.forma === "pix" ? "Pix à vista" : escolha.forma === "mensal" ? "cartão mês a mês" : "cartão parcelado"}`,
       v("horario") && `Datas e lançamentos: ${v("horario")}`,
       v("obs") && `Observações: ${v("obs")}`,
