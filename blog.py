@@ -188,20 +188,8 @@ def gerar_capa(p, destino):
 
 # ---------------------------------------------------------------- páginas
 
-TOPO = """<header class="topo">
-  <div class="container">
-    <a class="marca" href="/">
-      <svg class="logo" viewBox="0 0 100 100" style="color:var(--ciano)"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><defs><clipPath id="vcclip"><circle cx="50" cy="51" r="44"/></clipPath></defs><circle cx="50" cy="51" r="44"/><g clip-path="url(#vcclip)"><path d="M8.22 29.12 L31.73 87.06 L75.21 7.93"/><circle cx="71.53" cy="54.09" r="29"/></g></g></svg>
-      <span><small>STUDIO</small><strong>VITOR CAMPOS</strong></span>
-    </a>
-    <nav class="menu">
-      <a href="/#inclui">O que inclui</a>
-      <a href="/#planos">Planos</a>
-      <a href="/blog/">Blog</a>
-      <a class="botao botao-ciano" href="/#form-diagnostico">Diagnóstico grátis</a>
-    </nav>
-  </div>
-</header>"""
+# menu único do site (25/12/2026): mesmo bloco das outras páginas
+TOPO, MENU_CSS, MENU_JS = ((RAIZ / "paginas" / n).read_text(encoding="utf-8").strip() for n in ("_topo.html", "_menu.html", "_menu-js.html"))
 
 RODAPE = f"""<footer>
   <div class="container">
@@ -218,7 +206,7 @@ RODAPE = f"""<footer>
 CHAMADA = """<aside class="chamada">
   <h2>Quer saber como está o seu perfil?</h2>
   <p>Peça um diagnóstico gratuito. Eu analiso o seu Instagram, o seu Facebook e o seu site e mostro onde você está perdendo clientes.</p>
-  <a class="botao botao-coral" href="/#form-diagnostico">Quero o diagnóstico gratuito</a>
+  <a class="botao botao-coral" href="/diagnostico/">Quero o diagnóstico gratuito</a>
 </aside>"""
 
 
@@ -248,11 +236,13 @@ def pagina(titulo, descricao, url, corpo, extra_head="", imagem=None):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/blog.css">
-{extra_head}</head>
+{extra_head}{MENU_CSS}
+</head>
 <body>
 {TOPO}
 {corpo}
 {RODAPE}
+{MENU_JS}
 </body>
 </html>
 """
@@ -387,7 +377,7 @@ def main():
 
     (RAIZ / "feed.xml").write_text(feed(no_ar), encoding="utf-8")
     # páginas legais feitas à mão em HTML (não saem de paginas/), mas precisam ficar no sitemap
-    fixas = ["privacidade", "termos", "exclusao-de-dados"]
+    fixas = ["servicos", "servicos/design-e-conteudo", "servicos/facebook-ads", "servicos/foto-e-filmagem", "servicos/google-ads", "servicos/influencer", "servicos/redes-sociais", "servicos/sites-e-vitrines", "portfolio", "planos", "como-funciona", "duvidas", "diagnostico", "privacidade", "termos", "exclusao-de-dados"]
     (RAIZ / "sitemap.xml").write_text(sitemap(no_ar, [a.stem for a in avulsas] + fixas), encoding="utf-8")
     (RAIZ / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
 

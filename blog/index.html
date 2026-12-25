@@ -17,22 +17,26 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/blog.css">
+<style>
+/* menu único */
+.menu .so-cel { display: none; } .menu a.botao[aria-current] { color: var(--petroleo); }
+.topo { position: sticky; top: 0; z-index: 30; } .menu a[aria-current] { opacity: 1; color: var(--ciano); }
+.hamburguer { display: none; width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; color: #fff; cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+.hamburguer span { display: block; width: 24px; height: 2.5px; border-radius: 2px; background: currentColor; transition: transform .2s, opacity .2s; }
+.hamburguer[aria-expanded="true"] span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); } .hamburguer[aria-expanded="true"] span:nth-child(2) { opacity: 0; } .hamburguer[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+@media (max-width: 960px) {
+  .hamburguer { display: flex; }
+  .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 16px 20px; background: #00222f; font-size: 17px; box-shadow: 0 18px 30px rgba(0, 0, 0, .3); max-height: calc(100vh - 64px); overflow-y: auto; }
+  .menu.aberto { display: flex; } .menu a.so-cel { display: block; } .menu a:not(.botao) { display: block; padding: 14px 4px; border-bottom: 1px solid rgba(255, 255, 255, .1); opacity: 1; }
+  .topo .menu a.botao { margin-top: 16px; text-align: center; justify-content: center; padding: 14px 20px; font-size: 16px; }
+}
+</style>
 </head>
 <body>
-<header class="topo">
-  <div class="container">
-    <a class="marca" href="/">
+<header class="topo"><div class="container"><a class="marca" href="/">
       <svg class="logo" viewBox="0 0 100 100" style="color:var(--ciano)"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><defs><clipPath id="vcclip"><circle cx="50" cy="51" r="44"/></clipPath></defs><circle cx="50" cy="51" r="44"/><g clip-path="url(#vcclip)"><path d="M8.22 29.12 L31.73 87.06 L75.21 7.93"/><circle cx="71.53" cy="54.09" r="29"/></g></g></svg>
       <span><small>STUDIO</small><strong>VITOR CAMPOS</strong></span>
-    </a>
-    <nav class="menu">
-      <a href="/#inclui">O que inclui</a>
-      <a href="/#planos">Planos</a>
-      <a href="/blog/">Blog</a>
-      <a class="botao botao-ciano" href="/#form-diagnostico">Diagnóstico grátis</a>
-    </nav>
-  </div>
-</header>
+    </a><button class="hamburguer" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button><nav class="menu" id="menu"><a class="so-cel" href="/">Início</a><a href="/servicos/">Serviços</a><a href="/portfolio/">Trabalhos</a><a href="/planos/">Planos</a><a href="/como-funciona/">Como funciona</a><a href="/duvidas/">Dúvidas</a><a href="/blog/">Blog</a><a class="botao botao-ciano" href="/diagnostico/">Diagnóstico grátis</a></nav></div></header>
 <section class="capa-blog">
   <div class="container">
     <span class="selo">Blog</span>
@@ -76,5 +80,15 @@
     </nav>
   </div>
 </footer>
+<script>
+  (function () {
+    var b = document.querySelector(".hamburguer"), m = document.getElementById("menu");
+    if (!b || !m) return;
+    function fechar() { m.classList.remove("aberto"); b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-label", "Abrir menu"); }
+    b.addEventListener("click", function () { var a = m.classList.toggle("aberto"); b.setAttribute("aria-expanded", a); b.setAttribute("aria-label", a ? "Fechar menu" : "Abrir menu"); });
+    m.addEventListener("click", function (e) { if (e.target.closest("a")) fechar(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") fechar(); });
+  })();
+</script>
 </body>
 </html>

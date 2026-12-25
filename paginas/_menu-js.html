@@ -1,0 +1,10 @@
+<script>
+  (function () {
+    var b = document.querySelector(".hamburguer"), m = document.getElementById("menu");
+    if (!b || !m) return;
+    function fechar() { m.classList.remove("aberto"); b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-label", "Abrir menu"); }
+    b.addEventListener("click", function () { var a = m.classList.toggle("aberto"); b.setAttribute("aria-expanded", a); b.setAttribute("aria-label", a ? "Fechar menu" : "Abrir menu"); });
+    m.addEventListener("click", function (e) { if (e.target.closest("a")) fechar(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") fechar(); });
+  })();
+</script>

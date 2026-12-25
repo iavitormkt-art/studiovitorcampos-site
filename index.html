@@ -2,14 +2,16 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<script>(function(){var d={"#planos":"planos","#perguntas":"duvidas","#como":"como-funciona","#inclui":"servicos","#influencia":"servicos/influencer","#diagnostico":"diagnostico","#form-diagnostico":"diagnostico"}[location.hash];if(d)location.replace(d+"/index.html"+location.search);})();</script>
 <meta name="facebook-domain-verification" content="vpx9cs5nvuu9u4mxi7ehvm0z7an7bz" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Studio Vitor Campos · Marketing Essencial</title>
+<link rel="canonical" href="https://studiovitorcampos.com.br/">
 <meta name="description" content="Gestão de Instagram e Facebook com conteúdo profissional, design, vídeo e acompanhamento diário. Solicite um diagnóstico gratuito dos seus perfis.">
 <meta property="og:title" content="Studio Vitor Campos · Marketing Essencial">
 <meta property="og:description" content="Conteúdo profissional para a sua marca, com alguém de verdade cuidando de tudo. Diagnóstico gratuito dos seus perfis.">
 <meta name="theme-color" content="#003346">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=0743819f" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -306,384 +308,190 @@
     .bloco { min-height: 0; gap: 18px; }
     .chamada { padding: 48px 22px; border-radius: 26px; }
   }
+
+  /* ---------------------------------------------------------------- vitrine de trabalhos no topo */
+  .banner.faixa { padding: 34px 0 56px; }
+  .banner.faixa .container { display: block; }
+  .faixa .texto { text-align: center; }
+  .faixa h1 { font-size: clamp(31px, 3.7vw, 50px); line-height: 1.08; margin: 0 auto; max-width: 21em; text-wrap: balance; }
+  .faixa p.apoio { font-size: 17px; line-height: 1.45; margin: 10px auto 0; max-width: 44em; text-wrap: balance; }
+  .vitrine { position: relative; z-index: 1; margin-top: 18px; }
+  .acoes-topo { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 26px; }
+  .botao-vidro { background: rgba(255, 255, 255, .1); color: var(--branco); }
+  .faixa .lista-check { margin-top: 34px; grid-template-columns: repeat(3, auto); justify-content: center; gap: 12px 34px; } .faixa .lista-check li { font-size: 14.5px; }
+  .palco { --w: clamp(226px, 33.5vh, 316px); position: relative; overflow: hidden; height: calc(var(--w) * 16 / 9 + 52px); perspective: 1800px; touch-action: pan-y; cursor: grab; user-select: none; }
+  .palco:active { cursor: grabbing; }
+  .peca { position: absolute; left: 50%; top: 10px; width: var(--w); margin-left: calc(var(--w) / -2); border-radius: 24px; box-shadow: 0 14px 34px rgba(0, 20, 30, .34); transition: transform .55s cubic-bezier(.2, .8, .2, 1), opacity .4s; }
+  .peca::after { content: ""; position: absolute; inset: 0; border-radius: 24px; background: #00202c; opacity: var(--sombra, 0); transition: opacity .5s; pointer-events: none; }
+  .ig-tela { position: relative; aspect-ratio: 9 / 16; border-radius: 24px; overflow: hidden; background: #000; color: #fff; font-size: 12px; line-height: 1.35; display: flex; flex-direction: column; }
+  .ig-tela img, .ig-tela video { pointer-events: none; }
+  .ig-tela .ic { width: 21px; height: 21px; flex: none; display: block; }
+  .ig-tela .av { width: 28px; height: 28px; border-radius: 50%; flex: none; border: 1px solid rgba(0, 0, 0, .12); }
+  .ig-tela b { font-weight: 700; }
+  .ig-cab { display: flex; align-items: center; gap: 8px; } .ig-cab .ic { margin-left: auto; }
+  .ig-tela.t-feed { background: #fff; color: #0c1013; }
+  .t-feed .ig-cab { flex: 1 1 0; max-height: 62px; min-height: 40px; padding: 8px 12px 6px; align-items: flex-end; } .t-feed .ig-cab b { line-height: 28px; } .t-feed .ig-cab .ic { margin-bottom: 4px; }
+  .ig-foto { flex: none; width: 100%; } .ig-foto img, .ig-foto video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ig-acoes { flex: none; display: flex; align-items: center; gap: 13px; padding: 9px 12px 5px; } .ig-acoes i { flex: 1; }
+  .ig-leg { flex: 1.35 1 0; min-height: 0; margin: 0 12px 10px; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; font-size: 11.5px; max-height: 47px; }
+  .alto .ig-leg { -webkit-line-clamp: 2; max-height: 31px; margin-bottom: 6px; } .alto .ig-cab { min-height: 36px; padding: 5px 12px 4px; } .ig-resp span { white-space: nowrap; }
+  .ig-tela.t-story > .ig-st, .ig-tela.t-reel > video, .ig-tela.t-reel > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ig-st { opacity: 0; } .ig-st.on { opacity: 1; }
+  .t-story .ig-barras { position: relative; display: flex; gap: 4px; padding: 11px 14px 0; }
+  .ig-barras i { flex: 1; height: 2.5px; border-radius: 2px; background: rgba(255, 255, 255, .45); box-shadow: 0 0 2px rgba(0, 0, 0, .35); overflow: hidden; }
+  .ig-barras i::after { content: ""; display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: 0 50%; }
+  .ig-barras i.feito::after { transform: none; } .ig-barras i.indo::after { animation: ig-barra var(--t, 2.8s) linear forwards; }
+  @keyframes ig-barra { to { transform: none; } }
+  .t-story .ig-cab, .t-story .ig-resp, .ig-lado, .ig-pe { position: relative; filter: drop-shadow(0 0 3px rgba(0, 0, 0, .55)); }
+  .t-story .ig-cab { padding: 8px 12px; }
+  .ig-resp { margin-top: auto; display: flex; align-items: center; gap: 11px; padding: 0 14px 14px; } .ig-resp span { flex: 1; border: 1px solid rgba(255, 255, 255, .85); border-radius: 99px; padding: 6px 13px; font-size: 11px; }
+  .ig-lado { position: absolute; right: 12px; bottom: 74px; display: grid; gap: 17px; }
+  .ig-pe { margin-top: auto; padding: 0 48px 16px 14px; } .ig-pe p { margin: 7px 0 0; font-size: 11.5px; }
+  .controle { display: flex; align-items: center; justify-content: center; gap: 18px; }
+  .controle button { flex: none; width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .12); color: var(--branco); cursor: pointer; display: grid; place-items: center; }
+  .controle button:hover { background: var(--ciano); color: var(--petroleo); }
+  .controle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .rotulo { width: 236px; text-align: center; line-height: 1.35; font-size: 14px; color: #b9d3db; }
+  .rotulo b { display: block; font-size: 17px; font-weight: 800; color: var(--branco); }
+  .palco:focus-visible, .controle button:focus-visible, .obra:focus-visible, .filtros button:focus-visible { outline: 3px solid var(--ciano); outline-offset: 3px; }
+  .pedido { display: grid; grid-template-columns: .85fr 1.15fr; gap: 48px; align-items: center; text-align: left; padding: 56px; }
+  .pedido > p, .pedido .txt p { margin-left: 0; }
+  .pedido .cartao-form { box-shadow: 0 24px 50px rgba(0, 0, 0, .25); }
+  .pedido .cartao-form h2 { font-size: 24px; line-height: 1.2; letter-spacing: -.3px; }
+  .pedido .cartao-form p { font-size: 14px; margin: 6px 0 0; max-width: none; }
+  .pedido .cartao-form .botao-coral { background: var(--coral-forte); color: var(--branco); }
+  .pedido .cartao-form .botao-voltar { background: transparent; color: var(--cinza); }
+  /* ---------------------------------------------------------------- pacotes (5) e influência */
+  .planos { grid-template-columns: repeat(6, 1fr); } .plano { grid-column: span 2; } .plano.largo { grid-column: span 3; }
+  .plano.largo ul { grid-template-columns: 1fr 1fr; align-content: start; gap: 10px 22px; }
+  .plano .verba { font-size: 13px; opacity: .7; margin-bottom: 6px; }
+  .s-faz { padding: 54px 0 58px; background: var(--branco); } .s-faz h2 { font-size: clamp(25px, 3vw, 34px); font-weight: 900; letter-spacing: -.6px; text-align: center; color: var(--petroleo); }
+  .faz { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 28px; }
+  .faz a { position: relative; overflow: hidden; aspect-ratio: 3 / 4; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px; border-radius: 14px; background: #00303f; color: #fff; text-align: center; text-decoration: none; transition: transform .25s; }
+  .faz img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .75; transition: opacity .25s, transform .4s; } .faz a:hover, .faz a:focus-visible { transform: translateY(-4px); } .faz a:hover img { opacity: .8; transform: scale(1.04); }
+  .faz b { position: relative; font-size: clamp(19px, 1.75vw, 25px); font-weight: 900; line-height: 1.05; letter-spacing: .2px; text-transform: uppercase; } .faz span { position: relative; font-size: 13.5px; line-height: 1.3; margin-top: 10px; }
+  @media (max-width: 1000px) { .faz { grid-template-columns: repeat(3, 1fr); } .faz a { aspect-ratio: 1; } .faz b { font-size: 24px; } }
+  @media (max-width: 620px) { .faz { grid-template-columns: 1fr 1fr; gap: 10px; } .faz b { font-size: 20px; } }
+  .s-influencia { background: var(--petroleo); color: var(--branco); }
+  .s-influencia h2 { font-size: clamp(30px, 3.8vw, 44px); font-weight: 900; line-height: 1.08; letter-spacing: -1px; margin-top: 16px; text-wrap: balance; }
+  .s-influencia p { color: #b9d3db; font-size: 17px; margin-top: 16px; } .s-influencia p b { color: var(--branco); }
+  .s-influencia .lista-check { margin-top: 24px; } .s-influencia .botao { margin-top: 30px; } .s-influencia .obs { font-size: 14px; }
+  .duo-telas { display: flex; justify-content: center; } .duo-telas .ig-tela { width: min(264px, 46vw); box-shadow: 0 14px 34px rgba(0, 20, 30, .4); }
+  .duo-telas .ig-tela + .ig-tela { margin: 46px 0 -46px -34px; } .s-influencia .ig-pe p { color: #fff; font-size: 11.5px; margin-top: 7px; } .ig-tela > img.fundo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 1180px) { .planos { grid-template-columns: 1fr 1fr; } .plano { grid-column: auto; } .plano.largo, .plano:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 960px) { .duo-telas { margin-bottom: 46px; } }
+  @media (max-width: 560px) { .planos { grid-template-columns: 1fr; } .plano.largo ul { grid-template-columns: 1fr; } }
+  @media (max-width: 960px) {
+    .banner.faixa { padding: 26px 0 48px; }
+    .faixa .lista-check { grid-template-columns: 1fr; justify-content: center; width: fit-content; margin-inline: auto; }
+    .pedido { grid-template-columns: 1fr; gap: 28px; padding: 40px 18px 18px; }
+    .pedido .txt { text-align: center; } .pedido .txt p { margin: 14px auto 0; }
+  }
+  @media (max-width: 560px) { .palco { --w: min(54vw, 230px); }
+    .ig-tela { font-size: 10px; } .ig-tela .av { width: 22px; height: 22px; } .ig-tela .ic { width: 17px; height: 17px; }
+    .t-feed .ig-cab { min-height: 32px; padding: 6px 10px 5px; gap: 6px; } .t-feed .ig-cab b { line-height: 22px; } .t-feed .ig-cab .ic { margin-bottom: 2px; }
+    .ig-acoes { padding: 7px 10px 3px; gap: 10px; } .ig-leg { font-size: 9.5px; margin: 0 10px 6px; -webkit-line-clamp: 2; max-height: 26px; } .alto .ig-leg { -webkit-line-clamp: 1; max-height: 13px; }
+    .ig-resp { padding: 0 11px 11px; gap: 8px; } .ig-resp span { font-size: 9px; padding: 5px 10px; } .ig-pe p { font-size: 10px; }
+    .faixa p.apoio { font-size: 15.5px; } .acoes-topo .botao { width: 100%; } }
+  @media (prefers-reduced-motion: reduce) { .peca, .peca::after { transition: none; } .ig-barras i.indo::after { animation: none; transform: none; } }
+
+/* home curta */
+@media (max-width: 960px) { .whats-flutuante.espera { opacity: 0; pointer-events: none; visibility: hidden; } }
+.manifesto { padding-bottom: 44px; } .manifesto-arte { margin-bottom: 0; } .manifesto .ilustrativa { margin: 12px 0 0; color: var(--petroleo); }
+.h-planos { background: #f6f9fa; } .h-planos .titulo-secao { margin-bottom: 30px; } .h-planos .lista { display: grid; background: var(--branco); border: 1px solid var(--linha); border-radius: 26px; overflow: hidden; }
+.h-planos .lista a { display: grid; grid-template-columns: 200px 1fr auto 20px; gap: 24px; align-items: center; padding: 20px 28px; color: var(--texto); text-decoration: none; border-top: 1px solid var(--linha); } .h-planos .lista a:first-child { border-top: 0; } .h-planos .lista a:hover { background: #eef8f9; } .h-planos b { font-size: 21px; font-weight: 800; } .h-planos span { color: var(--cinza); } .h-planos strong { font-size: 21px; font-weight: 900; white-space: nowrap; } .h-planos strong small { font-size: 14px; font-weight: 600; } .h-planos svg { width: 20px; height: 20px; fill: none; stroke: var(--ciano-texto); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.h-planos .lista a.top, .h-planos .lista a.top:hover { background: var(--petroleo); color: var(--branco); } .h-planos .top span { color: #b9d3db; } .h-planos .top svg { stroke: var(--ciano); } .h-planos .top b i { display: block; font: 800 11px Montserrat, sans-serif; letter-spacing: 1.5px; color: var(--ciano); }
+.h-planos .acoes { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; align-items: center; } .h-planos .acoes p { color: var(--cinza); font-size: 15px; }
+@media (max-width: 700px) { .h-planos .lista a { grid-template-columns: 1fr auto 16px; gap: 2px 12px; padding: 16px 18px; } .h-planos span { grid-column: 1; grid-row: 2; font-size: 14px; } .h-planos strong { grid-row: 1 / 3; grid-column: 2; font-size: 18px; } .h-planos svg { grid-row: 1 / 3; grid-column: 3; width: 16px; } .h-planos b { font-size: 18px; } .h-planos .acoes .botao { width: 100%; } }
+footer .rod-s { flex-basis: 100%; order: 9; border-top: 1px solid rgba(255, 255, 255, .12); padding-top: 18px; } footer nav a { display: inline-block; padding: 6px 0; }</style>
+<style>
+/* menu único */
+.menu .so-cel { display: none; } .menu a.botao[aria-current] { color: var(--petroleo); }
+.topo { position: sticky; top: 0; z-index: 30; } .menu a[aria-current] { opacity: 1; color: var(--ciano); }
+.hamburguer { display: none; width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; color: #fff; cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+.hamburguer span { display: block; width: 24px; height: 2.5px; border-radius: 2px; background: currentColor; transition: transform .2s, opacity .2s; }
+.hamburguer[aria-expanded="true"] span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); } .hamburguer[aria-expanded="true"] span:nth-child(2) { opacity: 0; } .hamburguer[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+@media (max-width: 960px) {
+  .hamburguer { display: flex; }
+  .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 16px 20px; background: #00222f; font-size: 17px; box-shadow: 0 18px 30px rgba(0, 0, 0, .3); max-height: calc(100vh - 64px); overflow-y: auto; }
+  .menu.aberto { display: flex; } .menu a.so-cel { display: block; } .menu a:not(.botao) { display: block; padding: 14px 4px; border-bottom: 1px solid rgba(255, 255, 255, .1); opacity: 1; }
+  .topo .menu a.botao { margin-top: 16px; text-align: center; justify-content: center; padding: 14px 20px; font-size: 16px; }
+}
 </style>
 </head>
 <body>
 
 <!-- Logo VC (mesmo traço das peças do Remotion) -->
 <svg width="0" height="0" style="position:absolute">
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.6 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <symbol id="i-com" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-3.9-7.1A8.5 8.5 0 0 1 20.5 12zm0 0l.9 8.4-4.7-2.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21.5 3 9.9 13.1M21.5 3l-6.9 18-4.7-7.9L2.5 9.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21l-7-6-7 6V3.5h14z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></symbol>
   <symbol id="vc" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><defs><clipPath id="vcclip"><circle cx="50" cy="51" r="44"/></clipPath></defs><circle cx="50" cy="51" r="44"/><g clip-path="url(#vcclip)"><path d="M8.22 29.12 L31.73 87.06 L75.21 7.93"/><circle cx="71.53" cy="54.09" r="29"/></g></g></symbol>
   <symbol id="whats" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></symbol>
 </svg>
 
-<header class="topo">
-  <div class="container">
-    <a class="marca" href="#">
+<header class="topo"><div class="container"><a class="marca" href="#">
       <svg class="logo" style="color:var(--ciano)"><use href="#vc"/></svg>
       <span><small>STUDIO</small><strong>VITOR CAMPOS</strong></span>
-    </a>
-    <button class="hamburguer" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
-    <nav class="menu" id="menu">
-      <a href="#inclui">O que inclui</a>
-      <a href="#como">Como funciona</a>
-      <a href="#planos">Planos</a>
-      <a href="#perguntas">Dúvidas</a>
-      <a href="/blog/">Blog</a>
-      <a class="botao botao-ciano" href="#form-diagnostico">Diagnóstico grátis</a>
-    </nav>
-  </div>
-</header>
+    </a><button class="hamburguer" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button><nav class="menu" id="menu"><a class="so-cel" href="/" aria-current="page">Início</a><a href="/servicos/">Serviços</a><a href="/portfolio/">Trabalhos</a><a href="/planos/">Planos</a><a href="/como-funciona/">Como funciona</a><a href="/duvidas/">Dúvidas</a><a href="/blog/">Blog</a><a class="botao botao-ciano" href="/diagnostico/">Diagnóstico grátis</a></nav></div></header>
 
 <!-- ---------------------------------------------------------------- banner + formulário -->
-<section class="banner" id="diagnostico">
+<section class="banner faixa" id="trabalhos">
+  <div class="container texto">
+    <h1>Conteúdo <em>profissional</em> para a sua marca</h1>
+    <p class="apoio">Posts, reels e stories com alguém de verdade cuidando de tudo.</p>
+  </div>
+  <div class="vitrine">
+    <div class="palco" id="palco" tabindex="0" role="group" aria-roledescription="carrossel" aria-label="Trabalhos do Studio">
+      <div class="peca" data-tipo="Apresentação" data-cliente="Studio Vitor Campos" data-inteiro><div class="ig-tela t-reel"><video src="portfolio/m/apresentacao.mp4?v=2882f8ff" poster="portfolio/m/apresentacao.webp?v=4756f899" muted loop playsinline preload="none" aria-label="Apresentação do Studio Vitor Campos: posts, vídeos, influencer e sites"></video></div></div><div class="peca" data-tipo="Post no feed" data-cliente="Kings Burger"><div class="ig-tela t-feed"><div class="ig-cab"><img class="av" src="portfolio/m/av-kings_burger_oficial.webp?v=e4356f46" alt="" width="96" height="96" draggable="false"><b>kings_burger_oficial</b><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-foto" style="aspect-ratio:720/900"><img src="portfolio/m/kin-combo-252.webp?v=c7e26aba" alt="Post no feed da Kings Burger" draggable="false"></div><div class="ig-acoes"><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-com"/></svg><svg class="ic"><use href="#i-send"/></svg><i></i><svg class="ic"><use href="#i-save"/></svg></div><p class="ig-leg"><b>kings_burger_oficial</b> Bateu a fome? Pede um combo. 🍔👑</p></div></div><div class="peca" data-tipo="Influenciadora no local" data-cliente="Parceiros do Studio"><div class="ig-tela t-story"><img class="ig-st" src="portfolio/m/st-inf-1.webp?v=fc0b910f" alt="Influenciadora no local, tela 1 de 3" draggable="false"><img class="ig-st" src="portfolio/m/st-inf-2.webp?v=055b839b" alt="Influenciadora no local, tela 2 de 3" draggable="false"><img class="ig-st" src="portfolio/m/st-inf-3.webp?v=2a3d50e5" alt="Influenciadora no local, tela 3 de 3" draggable="false"><div class="ig-barras"><i></i><i></i><i></i></div><div class="ig-cab"><img class="av" src="portfolio/m/av-vitorcamposmkt.webp?v=a6ab4b86" alt="" width="96" height="96" draggable="false"><b>vitorcamposmkt</b><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-resp"><span>Enviar mensagem</span><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-send"/></svg></div></div></div><div class="peca" data-tipo="Post no feed" data-cliente="Moranguinho Confeitaria"><div class="ig-tela t-feed"><div class="ig-cab"><img class="av" src="portfolio/m/av-moranguinhoconfeitaria.webp?v=5614815b" alt="" width="96" height="96" draggable="false"><b>moranguinhoconfeitaria</b><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-foto" style="aspect-ratio:720/900"><img src="portfolio/m/mor-banoffee.webp?v=f31667b0" alt="Post no feed da Moranguinho Confeitaria" draggable="false"></div><div class="ig-acoes"><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-com"/></svg><svg class="ic"><use href="#i-send"/></svg><i></i><svg class="ic"><use href="#i-save"/></svg></div><p class="ig-leg"><b>moranguinhoconfeitaria</b> Banana, doce de leite e creme leve, tudo na taça. Prontinha pra servir na ceia 🍌🤎</p></div></div><div class="peca" data-tipo="Website / Vitrine" data-cliente="Ipê Acessórios"><div class="ig-tela t-story"><video class="ig-st" src="portfolio/m/st-vit-1.mp4?v=6888005e" poster="portfolio/m/st-vit-1.webp?v=c04603ba" muted loop playsinline preload="none" aria-label="Website / Vitrine da Ipê Acessórios, tela 1 de 3"></video><img class="ig-st" src="portfolio/m/st-vit-2.webp?v=502bdecc" alt="Website / Vitrine da Ipê Acessórios, tela 2 de 3" draggable="false"><img class="ig-st" src="portfolio/m/st-vit-3.webp?v=31cea2b8" alt="Website / Vitrine da Ipê Acessórios, tela 3 de 3" draggable="false"><div class="ig-barras"><i></i><i></i><i></i></div><div class="ig-cab"><img class="av" src="portfolio/m/av-ipeacessorios.webp?v=a17216aa" alt="" width="96" height="96" draggable="false"><b>ipeacessorios</b><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-resp"><span>Enviar mensagem</span><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-send"/></svg></div></div></div><div class="peca" data-tipo="Vídeo no feed" data-cliente="Don Pizzas"><div class="ig-tela t-feed"><div class="ig-cab"><img class="av" src="portfolio/m/av-donpizzasbsb.webp?v=7254ec3a" alt="" width="96" height="96" draggable="false"><b>donpizzasbsb</b><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-foto" style="aspect-ratio:720/900"><video src="portfolio/m/don-fatia.mp4?v=6f8dc6b7" poster="portfolio/m/don-fatia.webp?v=eb5b486f" muted loop playsinline preload="none" aria-label="Vídeo no feed da Don Pizzas"></video></div><div class="ig-acoes"><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-com"/></svg><svg class="ic"><use href="#i-send"/></svg><i></i><svg class="ic"><use href="#i-save"/></svg></div><p class="ig-leg"><b>donpizzasbsb</b> 2026 teve muita fatia boa. Mas a melhor fatia do ano foi você. 🍕❤️</p></div></div><div class="peca" data-tipo="Foto e filmagem no local" data-cliente="Parceiros do Studio"><div class="ig-tela t-story"><video class="ig-st" src="portfolio/m/st-cap-1.mp4?v=f626d00e" poster="portfolio/m/st-cap-1.webp?v=89380dc2" muted loop playsinline preload="none" aria-label="Foto e filmagem no local, tela 1 de 3"></video><img class="ig-st" src="portfolio/m/st-cap-2.webp?v=1e29c5a4" alt="Foto e filmagem no local, tela 2 de 3" draggable="false"><img class="ig-st" src="portfolio/m/st-cap-3.webp?v=7e3078d4" alt="Foto e filmagem no local, tela 3 de 3" draggable="false"><div class="ig-barras"><i></i><i></i><i></i></div><div class="ig-cab"><img class="av" src="portfolio/m/av-vitorcamposmkt.webp?v=a6ab4b86" alt="" width="96" height="96" draggable="false"><b>vitorcamposmkt</b><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-resp"><span>Enviar mensagem</span><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-send"/></svg></div></div></div><div class="peca" data-tipo="Post no feed" data-cliente="Ipê Acessórios"><div class="ig-tela t-feed alto"><div class="ig-cab"><img class="av" src="portfolio/m/av-ipeacessorios.webp?v=a17216aa" alt="" width="96" height="96" draggable="false"><b>ipeacessorios</b><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-foto" style="aspect-ratio:720/960"><img src="portfolio/m/ipe-presente.webp?v=afda4ed2" alt="Post no feed da Ipê Acessórios" draggable="false"></div><div class="ig-acoes"><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-com"/></svg><svg class="ic"><use href="#i-send"/></svg><i></i><svg class="ic"><use href="#i-save"/></svg></div><p class="ig-leg"><b>ipeacessorios</b> Pra cada pessoa. 🎁</p></div></div><div class="peca" data-tipo="Stories" data-cliente="Moranguinho Confeitaria"><div class="ig-tela t-story"><img class="ig-st" src="portfolio/m/st-mor-1.webp?v=3c959fa6" alt="Stories da Moranguinho Confeitaria, tela 1 de 3" draggable="false"><img class="ig-st" src="portfolio/m/st-mor-2.webp?v=d1ece1b5" alt="Stories da Moranguinho Confeitaria, tela 2 de 3" draggable="false"><img class="ig-st" src="portfolio/m/st-mor-3.webp?v=6e881581" alt="Stories da Moranguinho Confeitaria, tela 3 de 3" draggable="false"><div class="ig-barras"><i></i><i></i><i></i></div><div class="ig-cab"><img class="av" src="portfolio/m/av-moranguinhoconfeitaria.webp?v=5614815b" alt="" width="96" height="96" draggable="false"><b>moranguinhoconfeitaria</b><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-resp"><span>Enviar mensagem</span><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-send"/></svg></div></div></div><div class="peca" data-tipo="Post no feed" data-cliente="Kings Burger"><div class="ig-tela t-feed"><div class="ig-cab"><img class="av" src="portfolio/m/av-kings_burger_oficial.webp?v=e4356f46" alt="" width="96" height="96" draggable="false"><b>kings_burger_oficial</b><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-foto" style="aspect-ratio:720/900"><img src="portfolio/m/kin-estrogonofe.webp?v=3ab5891a" alt="Post no feed da Kings Burger" draggable="false"></div><div class="ig-acoes"><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-com"/></svg><svg class="ic"><use href="#i-send"/></svg><i></i><svg class="ic"><use href="#i-save"/></svg></div><p class="ig-leg"><b>kings_burger_oficial</b> Segunda-feira pede um estrogonofe. 🧡</p></div></div><div class="peca" data-tipo="Stories" data-cliente="Ipê Acessórios"><div class="ig-tela t-story"><video class="ig-st" src="portfolio/m/st-ipe-1.mp4?v=4d83d1f3" poster="portfolio/m/st-ipe-1.webp?v=6d82a95a" muted loop playsinline preload="none" aria-label="Stories da Ipê Acessórios, tela 1 de 3"></video><img class="ig-st" src="portfolio/m/st-ipe-2.webp?v=738a4f15" alt="Stories da Ipê Acessórios, tela 2 de 3" draggable="false"><img class="ig-st" src="portfolio/m/st-ipe-3.webp?v=4bc3a163" alt="Stories da Ipê Acessórios, tela 3 de 3" draggable="false"><div class="ig-barras"><i></i><i></i><i></i></div><div class="ig-cab"><img class="av" src="portfolio/m/av-ipeacessorios.webp?v=a17216aa" alt="" width="96" height="96" draggable="false"><b>ipeacessorios</b><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-resp"><span>Enviar mensagem</span><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-send"/></svg></div></div></div><div class="peca" data-tipo="Post no feed" data-cliente="Moranguinho Confeitaria"><div class="ig-tela t-feed"><div class="ig-cab"><img class="av" src="portfolio/m/av-moranguinhoconfeitaria.webp?v=5614815b" alt="" width="96" height="96" draggable="false"><b>moranguinhoconfeitaria</b><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-foto" style="aspect-ratio:900/1125"><img src="portfolio/m/mor-panetone-nov.webp?v=b76b6e00" alt="Post no feed da Moranguinho Confeitaria" draggable="false"></div><div class="ig-acoes"><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-com"/></svg><svg class="ic"><use href="#i-send"/></svg><i></i><svg class="ic"><use href="#i-save"/></svg></div><p class="ig-leg"><b>moranguinhoconfeitaria</b> Esse final de ano promete… panetone trufado! 🍫</p></div></div><div class="peca" data-tipo="Stories" data-cliente="Kings Burger"><div class="ig-tela t-story"><img class="ig-st" src="portfolio/m/st-kin-1.webp?v=816e7768" alt="Stories da Kings Burger, tela 1 de 3" draggable="false"><img class="ig-st" src="portfolio/m/st-kin-2.webp?v=90d102e0" alt="Stories da Kings Burger, tela 2 de 3" draggable="false"><img class="ig-st" src="portfolio/m/st-kin-3.webp?v=7f938a2c" alt="Stories da Kings Burger, tela 3 de 3" draggable="false"><div class="ig-barras"><i></i><i></i><i></i></div><div class="ig-cab"><img class="av" src="portfolio/m/av-kings_burger_oficial.webp?v=e4356f46" alt="" width="96" height="96" draggable="false"><b>kings_burger_oficial</b><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-resp"><span>Enviar mensagem</span><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-send"/></svg></div></div></div><div class="peca" data-tipo="Reels" data-cliente="Moranguinho Confeitaria"><div class="ig-tela t-reel"><video src="portfolio/m/mor-reel-banoffee.mp4?v=2cfc6b65" poster="portfolio/m/mor-reel-banoffee.webp?v=c0f6a8f9" muted loop playsinline preload="none" aria-label="Reels da Moranguinho Confeitaria"></video><div class="ig-lado"><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-com"/></svg><svg class="ic"><use href="#i-send"/></svg><svg class="ic"><use href="#i-more"/></svg></div><div class="ig-pe"><div class="ig-cab"><img class="av" src="portfolio/m/av-moranguinhoconfeitaria.webp?v=5614815b" alt="" width="96" height="96" draggable="false"><b>moranguinhoconfeitaria</b></div><p>Imagina essa taça na sua ceia… 🤎</p></div></div></div>
+    </div>
+    <div class="controle"><button type="button" id="ant" aria-label="Trabalho anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="rotulo"><b id="r-tipo"></b><span id="r-cliente"></span></div><button type="button" id="prox" aria-label="Próximo trabalho"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </div>
   <div class="container">
-    <div>
-      <span class="selo">Marketing Essencial</span>
-      <h1>Conteúdo <em>profissional</em> para a sua marca. E alguém de verdade cuidando de tudo.</h1>
-      <p class="apoio">Posts, carrosséis, reels e stories com design profissional e vídeos de filmmaker, atendimento automático nas suas redes e um app para você acompanhar os resultados todos os dias.</p>
-      <ul class="lista-check">
+    <div class="acoes-topo"><a class="botao botao-ciano" href="/diagnostico/">Quero um diagnóstico gratuito</a><a class="botao botao-vidro" href="/portfolio/">Ver todos os trabalhos</a></div>
+    <ul class="lista-check">
         <li>Instagram e Facebook no padrão da sua marca</li>
         <li>Nenhum cliente sem resposta, nem fora do horário</li>
         <li>Transparência diária: você vê tudo o que foi feito</li>
       </ul>
-    </div>
-
-    <form class="cartao-form" id="form-diagnostico" novalidate>
-      <h2>Solicite um diagnóstico gratuito</h2>
-      <p class="sub">Analisamos o seu Instagram, Facebook e site e mostramos onde você está perdendo clientes.</p>
-      <div class="progresso"><span id="barra"></span></div>
-      <div class="etapa-txt" id="etapa-txt">Etapa 1 de 2</div>
-
-      <div class="etapa" data-etapa="1">
-        <div class="campos">
-          <div class="campo"><label for="nome">Seu nome</label><input id="nome" name="nome" autocomplete="name" required></div>
-          <div class="campo"><label for="empresa">Empresa</label><input id="empresa" name="empresa" autocomplete="organization" required></div>
-          <div class="campo"><label for="instagram">Instagram</label><input id="instagram" name="instagram" placeholder="@suaempresa" required></div>
-          <div class="campo"><label for="whatsapp">WhatsApp</label><input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="(61) 90000-0000" required></div>
-          <div class="campo inteiro"><label for="site">Site ou página do Facebook <span>(opcional)</span></label><input id="site" name="site" placeholder="www.suaempresa.com.br"></div>
-        </div>
-        <div class="erro" id="erro1">Preencha nome, empresa, Instagram e WhatsApp para continuar.</div>
-        <div class="acoes-form"><button class="botao botao-coral" type="button" id="avancar">Próximo</button></div>
-      </div>
-
-      <div class="etapa" data-etapa="2" hidden>
-        <div class="campos">
-          <div class="campo"><label for="segmento">Segmento</label>
-            <select id="segmento" name="segmento">
-              <option>Alimentação</option><option>Beleza e estética</option><option>Saúde</option><option>Moda</option>
-              <option>Serviços</option><option>Varejo</option><option>Automotivo</option><option>Outro</option>
-            </select>
-          </div>
-          <div class="campo"><label for="cidade">Cidade</label><input id="cidade" name="cidade" autocomplete="address-level2" placeholder="Brasília"></div>
-          <div class="campo inteiro"><label>O que mais te incomoda hoje? <span>(marque quantos quiser)</span></label>
-            <div class="opcoes">
-              <label><input type="checkbox" name="dor" value="Não tenho tempo de postar"><span>Não tenho tempo de postar</span></label>
-              <label><input type="checkbox" name="dor" value="As artes não ficam profissionais"><span>As artes não ficam profissionais</span></label>
-              <label><input type="checkbox" name="dor" value="Mensagens ficam sem resposta"><span>Mensagens ficam sem resposta</span></label>
-              <label><input type="checkbox" name="dor" value="Não sei se dá resultado"><span>Não sei se dá resultado</span></label>
-              <label><input type="checkbox" name="dor" value="Meu site está fora do ar ou desatualizado"><span>Site fora do ar</span></label>
-            </div>
-          </div>
-        </div>
-        <div class="acoes-form">
-          <button class="botao botao-voltar" type="button" id="voltar">Voltar</button>
-          <button class="botao botao-coral" type="submit">Quero meu diagnóstico</button>
-        </div>
-      </div>
-      <p class="garantia">Grátis e sem compromisso. Usamos seu WhatsApp só para enviar o diagnóstico. Veja a <a href="/privacidade/">Política de Privacidade</a>.</p>
-    </form>
   </div>
 </section>
 
-<!-- ---------------------------------------------------------------- o que o diagnóstico verifica -->
-<section class="s-diagnostico">
-  <div class="container">
-    <div class="titulo-secao">
-      <span class="selo">Diagnóstico gratuito</span>
-      <h2>Olhamos o seu perfil como o seu cliente olha</h2>
-      <p>Sem pedir senha nem acesso às suas contas. Você recebe uma nota de 0 a 10 em cada ponto e o que fazer para melhorar.</p>
-    </div>
-    <div class="grade-3">
-      <div class="item"><div class="icone"><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.5 7.5L3 21l1.5-5.5A8.5 8.5 0 1 1 21 12z"/></svg></div><h3>Resposta nas mensagens</h3><p>Mandamos uma mensagem como cliente e medimos se alguém responde, em quanto tempo e se existe resposta automática.</p></div>
-      <div class="item"><div class="icone"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></div><h3>Comentários sem resposta</h3><p>Contamos quantas perguntas de clientes ficaram sem resposta nos seus últimos posts.</p></div>
-      <div class="item"><div class="icone"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Site e link da bio</h3><p>Conferimos se o site está no ar e se o link leva direto ao WhatsApp, cardápio ou catálogo.</p></div>
-      <div class="item"><div class="icone"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div><h3>Frequência de posts</h3><p>Vemos a data do último post e quantas vezes por semana a sua marca aparece.</p></div>
-      <div class="item"><div class="icone"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.5"/><circle cx="15.5" cy="10" r="1.5"/><path d="M8 15c2.5 2 5.5 2 8 0"/></svg></div><h3>Identidade visual</h3><p>Avaliamos se as peças seguem um padrão de cores, fontes e estilo que faz a marca ser lembrada.</p></div>
-      <div class="item"><div class="icone"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.3L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.4-.7z"/></svg></div><h3>Destaques e Facebook</h3><p>Checamos destaques, horário, contato e se a página do Facebook está ativa e configurada.</p></div>
-    </div>
-  </div>
-</section>
+<section class="s-faz" aria-labelledby="faz-t"><div class="container"><h2 id="faz-t">O que a gente faz pela sua marca</h2><div class="faz"><a href="/servicos/sites-e-vitrines/"><img src="portfolio/m/bl-1.webp?v=37d319cf" alt="" width="480" height="620" loading="lazy"><b>Sites e<br>vitrines</b><span>Criação e hospedagem</span></a><a href="/servicos/google-ads/"><img src="portfolio/m/bl-2.webp?v=717b83ed" alt="" width="480" height="620" loading="lazy"><b>Google<br>Ads</b><span>Para quem está pesquisando</span></a><a href="/servicos/facebook-ads/"><img src="portfolio/m/bl-3.webp?v=7d63246d" alt="" width="480" height="620" loading="lazy"><b>Facebook<br>Ads</b><span>No Facebook e no Instagram</span></a><a href="/servicos/influencer/"><img src="portfolio/m/bl-4.webp?v=a7f00c56" alt="" width="480" height="620" loading="lazy"><b>Influencer</b><span>Reels e stories no seu negócio</span></a><a href="/servicos/foto-e-filmagem/"><img src="portfolio/m/bl-5.webp?v=b754080a" alt="" width="480" height="620" loading="lazy"><b>Foto e<br>filmagem</b><span>Profissionais no local</span></a><a href="/servicos/redes-sociais/"><img src="portfolio/m/bl-6.webp?v=61d2b0da" alt="" width="480" height="620" loading="lazy"><b>Redes<br>sociais</b><span>Gestão do plano ao relatório</span></a></div></div></section>
 
-<!-- ---------------------------------------------------------------- manifesto (DNA: o básico bem feito funciona) -->
 <section class="manifesto">
   <div class="container">
     <h2 class="so-leitor">Enquanto muita marca corre atrás da próxima trend, nós fazemos o básico bem feito que gera resultados.</h2>
     <picture>
-      <source media="(max-width: 700px)" srcset="assets/manifesto-mobile-720.webp 720w, assets/manifesto-mobile-1080.webp 1080w" sizes="100vw" width="1080" height="2550">
-      <img class="manifesto-arte" src="assets/manifesto-1200.webp" srcset="assets/manifesto-1200.webp 1200w, assets/manifesto-2400.webp 2400w" sizes="(min-width: 1240px) 1180px, 100vw" alt="" width="2400" height="1126" loading="lazy">
+      <source media="(max-width: 700px)" srcset="assets/manifesto-mobile-720.webp?v=574cee00 720w, assets/manifesto-mobile-1080.webp?v=62358f22 1080w" sizes="100vw" width="1080" height="2550">
+      <img class="manifesto-arte" src="assets/manifesto-1200.webp?v=c083781c" srcset="assets/manifesto-1200.webp?v=c083781c 1200w, assets/manifesto-2400.webp?v=3d7993ea 2400w" sizes="(min-width: 1240px) 1180px, 100vw" alt="" width="2400" height="1126" loading="lazy">
       <p class="ilustrativa">Imagem ilustrativa. Os números não são de um cliente real.</p>
     </picture>
-    <div class="manifesto-lados">
-      <div><b>Sem loucura mirabolante</b><p>Conteúdo que conversa com o seu cliente, não com o algoritmo do momento.</p></div>
-      <div><b>Sem cliente abandonado</b><p>Cada comentário e cada pergunta têm resposta. Cada um é uma venda.</p></div>
-      <div><b>Com constância</b><p>A sua marca aparecendo toda semana, no padrão, sem sumir por meses.</p></div>
-      <div><b>Com a cara da sua marca</b><p>Cores, fontes e estilo sempre no mesmo padrão. Cada post fortalece a sua identidade, e quem vê reconhece na hora: é você.</p></div>
     </div>
-  </div>
 </section>
 
-<!-- ---------------------------------------------------------------- o que inclui -->
-<section id="inclui">
-  <div class="container">
-    <div class="titulo-secao">
-      <span class="selo">O que inclui</span>
-      <h2>Feito por quem faz isso de verdade</h2>
-      <p>Design profissional e vídeos de filmmaker com equipamento de alta qualidade, no padrão da sua marca.</p>
-    </div>
-    <div class="inclui">
-      <div class="bloco b-petroleo"><div class="num">01</div><div><h3>Conteúdo profissional</h3><p>Posts, carrosséis, reels e stories criados no padrão da sua marca e publicados no dia e horário certos.</p></div></div>
-      <div class="bloco b-coral"><div class="num">02</div><div><h3>Design e vídeo</h3><p>Peças com design profissional e vídeos gravados e editados por filmmaker.</p></div></div>
-      <div class="bloco b-manteiga"><div class="num">03</div><div><h3>Atendimento automático</h3><p>Respostas, perguntas frequentes e mensagem de ausência configuradas no Instagram e no Facebook.</p></div></div>
-      <div class="bloco b-ciano"><div class="num">04</div><div><span class="bonus">BÔNUS</span><h3>App de acompanhamento</h3><p>Seguidores, alcance e o que foi feito, todos os dias, direto no seu celular.</p></div></div>
-    </div>
-  </div>
-</section>
+<section class="h-planos"><div class="container"><div class="titulo-secao"><h2>Planos para cada momento da sua marca</h2></div><div class="lista"><a href="/planos/#completo-mais"><b>Completo+</b><span>Para aparecer nas redes e também no Google</span><strong>R$ 2.797<small>/mês</small></strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><a href="/planos/#completo"><b>Completo</b><span>Conteúdo, anúncios e influência no mesmo pacote</span><strong>R$ 2.297<small>/mês</small></strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><a href="/planos/#essencial-mais" class="top"><b><i>MAIS ESCOLHIDO</i>Essencial+</b><span>O equilíbrio ideal para o comércio local</span><strong>R$ 1.297<small>/mês</small></strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><a href="/planos/#essencial"><b>Essencial</b><span>Marca profissional e constância</span><strong>R$ 847<small>/mês</small></strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><a href="/planos/#presenca"><b>Presença</b><span>O básico funcionando para o pequeno negócio</span><strong>R$ 447<small>/mês</small></strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div><div class="acoes"><a class="botao botao-coral" href="/planos/">Comparar os planos</a><p>Garantia de 10 dias: não gostou, devolvemos tudo.</p></div></div></section>
 
-<!-- ---------------------------------------------------------------- como funciona -->
-<section class="s-como" id="como">
-  <div class="container">
-    <div class="titulo-secao">
-      <span class="selo">Como funciona</span>
-      <h2>A IA faz o trabalho pesado. Eu cuido da sua marca.</h2>
-      <p>A tecnologia agiliza a produção e a agenda. Cada post passa pelo meu olhar antes de ir ao ar.</p>
-    </div>
-    <div class="passos">
-      <div class="passo"><h3>Diagnóstico</h3><p>Analiso o seu perfil e mostro onde você está perdendo clientes.</p></div>
-      <div class="passo"><h3>Planejamento</h3><p>Monto o calendário do mês com você, de acordo com o seu negócio e as suas datas.</p></div>
-      <div class="passo"><h3>Criação e publicação</h3><p>Produzo as peças, você aprova e eu publico nos melhores horários.</p></div>
-      <div class="passo"><h3>Acompanhamento</h3><p>Você vê os resultados no app todos os dias e recebe o relatório do mês.</p></div>
-    </div>
-    <div class="ia-humano">
-      <div class="papel papel-ia"><h4>IA</h4><small>minha assistente</small><ul><li>Organiza o calendário</li><li>Agenda as publicações</li><li>Separa os comentários</li></ul></div>
-      <div class="papel papel-vitor"><h4>Vitor Campos</h4><small>seu gestor</small><ul><li>Cria e revisa cada peça</li><li>Cuida do tom da sua marca</li><li>Conversa com você</li></ul></div>
-    </div>
-    <p class="manuscrito">Nada no piloto automático.</p>
-  </div>
-</section>
-
-<!-- ---------------------------------------------------------------- app -->
-<section>
-  <div class="container grade-2">
-    <div>
-      <div class="celular">
-        <div class="tela">
-          <div class="tela-topo"><svg><use href="#vc"/></svg>Marketing Essencial · exemplo ilustrativo</div>
-          <div class="abas"><span>Hoje</span><span class="ativa">Semana</span><span>Mês</span></div>
-          <div class="numeros">
-            <div class="num-cartao"><small>Seguidores</small><div><b>12.480</b><i>+86 na semana</i></div></div>
-            <div class="num-cartao"><small>Alcance</small><div><b>9.312</b><i>▲ 18%</i></div></div>
-            <div class="num-cartao"><small>Cliques no link</small><div><b>143</b><i>▲ 22%</i></div></div>
-          </div>
-          <div class="nota-gestor"><b>O que foi feito hoje</b>Publiquei o carrossel da promoção e respondi 6 comentários. Amanhã: reels dos bastidores.</div>
-        </div>
-      </div>
-      <p class="ilustrativa">IMAGEM ILUSTRATIVA</p>
-    </div>
-    <div class="titulo-secao" style="margin:0">
-      <span class="selo">Bônus</span>
-      <h2>Você acompanha tudo, todos os dias</h2>
-      <p>Nada de esperar o relatório do fim do mês. No app você vê seguidores, alcance, cliques e o que foi feito, no Instagram e no Facebook, separados ou juntos.</p>
-      <ul class="lista-check" style="color:var(--texto)">
-        <li>Números de hoje, da semana e do mês</li>
-        <li>Anotações do gestor: o que foi feito e os próximos passos</li>
-        <li>Funciona no celular, sem instalar nada da loja</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ---------------------------------------------------------------- ajuste expresso -->
-<section class="s-expresso">
-  <div class="container">
-    <div class="titulo-secao centro">
-      <span class="selo">Ajuste Expresso</span>
-      <h2>Fechou de última hora? Mudou o horário? A gente resolve rápido.</h2>
-      <p>Imprevisto acontece. Você manda pelo WhatsApp e a sua página avisa os clientes, em todos os planos.</p>
-    </div>
-    <div class="prazos">
-      <div class="prazo urgente">
-        <b>30 min</b>
-        <h3>Comunicado de extrema urgência</h3>
-        <p>Fechamento inesperado, falta de energia, sistema fora do ar: o aviso vai ao ar em até 30 minutos, com modelo pronto da sua marca.</p>
-      </div>
-      <div class="prazo amarelo">
-        <b>2 h</b>
-        <h3>Comunicado urgente</h3>
-        <p>Mudança de horário, falta de um produto, aviso de última hora: post ou story pronto em até 2 horas.</p>
-      </div>
-      <div class="prazo creme">
-        <b>24 h</b>
-        <h3>Ajuste nas automações</h3>
-        <p>"Dia tal não vamos abrir", horário de feriado, mensagem de data comemorativa: atualizado em até 24 horas, sem limite de pedidos.</p>
-      </div>
-    </div>
-    <p class="nota-expresso">Prazos contados em horário comercial. A quantidade de comunicados por mês depende do plano.</p>
-  </div>
-</section>
-
-<!-- ---------------------------------------------------------------- planos -->
-<section class="s-planos" id="planos">
-  <div class="container">
-    <div class="titulo-secao centro">
-      <span class="selo">Planos</span>
-      <h2>Escolha o ritmo da sua marca</h2>
-      <p>Todos os planos incluem diagnóstico, planejamento, publicação, relatório, atendimento automático e Ajuste Expresso.</p>
-    </div>
-    <p class="selo-garantia" style="margin-bottom:10px">🛡️ Garantia de 10 dias: não gostou, devolvemos tudo o que você pagou.</p>
-    <details class="condicoes"><summary>Ver condições da garantia e do cancelamento</summary><ul><li>A garantia vale uma vez por CPF ou CNPJ.</li><li>Para valer, você libera os acessos e responde ao planejamento do mês nos primeiros 7 dias.</li><li>O pedido é feito por escrito, por e-mail ou WhatsApp, dentro dos 10 dias.</li><li>Prazo mínimo de 3 meses. Depois da garantia, cancelar antes do fim do prazo tem multa de 20% sobre as mensalidades que faltam.</li><li>Terminado o prazo, você cancela quando quiser, com 10 dias de aviso. Detalhes no <a href="/contrato/">contrato</a>.</li></ul></details>
-    <p style="text-align:center;font-size:17px;font-weight:700;margin:0 auto 32px;max-width:560px">Prazo mínimo de 3 meses, com garantia de 10 dias sem multa.</p>
-    <!-- Ancoragem: do mais caro para o mais barato, com o Essencial+ em destaque -->
-    <div class="planos">
-      <div class="plano">
-        <h3>Completo</h3>
-        <p class="para">Para quem quer vídeo e campanhas</p>
-        <div class="preco">R$ 1.597<small>/mês</small></div>
-        <span class="dia">cerca de R$ 53 por dia</span>
-        <ul>
-          <li>7 posts no feed por semana: 1 por dia</li>
-          <li>4 reels por mês</li>
-          <li>Stories semanais</li>
-          <li>1 campanha sazonal por mês</li>
-          <li>Monitoramento diário de mensagens e comentários</li>
-          <li>4 comunicados urgentes por mês</li>
-          <li>Tudo do Essencial+</li>
-        </ul>
-        <p class="implantacao">Implantação: R$ 497 (grátis a partir de 6 meses) · até 15% off no Pix</p>
-        <a class="botao botao-contorno" href="/contratar/?plano=completo">Contratar</a>
-        <a class="link-diag" href="#form-diagnostico">ou peça um diagnóstico grátis</a>
-      </div>
-      <div class="plano destaque">
-        <span class="tag">MAIS ESCOLHIDO</span>
-        <h3>Essencial+</h3>
-        <p class="para">O equilíbrio ideal para o comércio local</p>
-        <div class="preco">R$ 1.197<small>/mês</small></div>
-        <span class="dia">cerca de R$ 40 por dia</span>
-        <ul>
-          <li>4 a 5 posts no feed por semana</li>
-          <li>2 reels por mês</li>
-          <li>Stories semanais</li>
-          <li>Monitoramento diário de mensagens e comentários</li>
-          <li>4 comunicados urgentes por mês</li>
-          <li>Tudo do Essencial</li>
-        </ul>
-        <p class="implantacao">Implantação: R$ 497 (grátis a partir de 6 meses) · até 15% off no Pix</p>
-        <a class="botao botao-ciano" href="/contratar/?plano=essencial-mais">Contratar</a>
-        <a class="link-diag" href="#form-diagnostico">ou peça um diagnóstico grátis</a>
-      </div>
-      <div class="plano">
-        <h3>Essencial</h3>
-        <p class="para">Marca profissional e constância</p>
-        <div class="preco">R$ 797<small>/mês</small></div>
-        <span class="dia">cerca de R$ 27 por dia</span>
-        <ul>
-          <li>3 posts no feed por semana</li>
-          <li>Peças exclusivas no padrão da marca</li>
-          <li>Atendimento automático da Meta</li>
-          <li>Comente e receba no direct</li>
-          <li>App de acompanhamento</li>
-          <li>Atualização de catálogo ou tabela de preços</li>
-          <li>2 comunicados urgentes por mês</li>
-          <li class="nao">Reels e stories</li>
-        </ul>
-        <p class="implantacao">Implantação: R$ 497 (grátis a partir de 6 meses) · até 15% off no Pix</p>
-        <a class="botao botao-contorno" href="/contratar/?plano=essencial">Contratar</a>
-        <a class="link-diag" href="#form-diagnostico">ou peça um diagnóstico grátis</a>
-      </div>
-      <div class="plano">
-        <h3>Presença</h3>
-        <p class="para">O básico funcionando para o pequeno negócio</p>
-        <div class="preco">R$ 397<small>/mês</small></div>
-        <span class="dia">cerca de R$ 13 por dia</span>
-        <ul>
-          <li>2 posts no feed por semana</li>
-          <li>Modelos prontos com as suas cores e o seu logo</li>
-          <li>Atendimento automático da Meta</li>
-          <li>Relatório mensal simples</li>
-          <li>1 comunicado urgente por mês</li>
-          <li class="nao">Peças exclusivas</li>
-          <li class="nao">App de acompanhamento</li>
-        </ul>
-        <p class="implantacao">Implantação: R$ 297 (grátis a partir de 6 meses) · até 15% off no Pix</p>
-        <a class="botao botao-contorno" href="/contratar/?plano=presenca">Contratar</a>
-        <a class="link-diag" href="#form-diagnostico">ou peça um diagnóstico grátis</a>
-      </div>
-    </div>
-
-    <div class="contratos">
-      <div class="contrato">
-        <small>3 MESES</small>
-        <h3>5% off no Pix</h3>
-        <p>Contrato mínimo. Pix à vista com 5% de desconto ou 3x sem juros no cartão. A implantação é cobrada uma vez, depois da garantia.</p>
-      </div>
-      <div class="contrato melhor">
-        <small>6 MESES</small>
-        <h3>10% off no Pix + implantação grátis</h3>
-        <p>Pix à vista com 10% de desconto ou 6x sem juros no cartão. E a implantação, de até R$ 497, sai de graça.</p>
-      </div>
-      <div class="contrato">
-        <small>12 MESES</small>
-        <h3>15% off no Pix + implantação grátis + bônus</h3>
-        <p>Pix à vista com 15% de desconto ou 12x sem juros no cartão. Implantação grátis e a primeira captação de fotos e vídeos no local por nossa conta (Brasília/DF e entorno).</p>
-      </div>
-    </div>
-    <p class="nota-planos">Não inclui tráfego pago, atendimento de pedidos nem criação de logotipo. Outras captações no local são contratadas à parte.</p>
-  </div>
-</section>
-
-<!-- ---------------------------------------------------------------- sobre -->
 <section>
   <div class="container grade-2 sobre">
-    <div class="foto-vitor"><img src="/assets/vitor.jpg" alt="Vitor Campos, gestor e diretor criativo do Studio Vitor Campos" width="900" height="900" loading="lazy"></div>
+    <div class="foto-vitor"><img src="assets/vitor.jpg?v=7d185e37" alt="Vitor Campos, gestor e diretor criativo do Studio Vitor Campos" width="900" height="900" loading="lazy"></div>
     <div>
       <span class="selo" style="background:rgba(10,143,163,.1);color:var(--ciano-texto);border-color:rgba(10,143,163,.3)">Quem cuida da sua marca</span>
       <h2>Prazer, eu sou o Vitor</h2>
       <p>Sou formado em marketing, filmmaker e instrutor de marketing e design. Há anos ajudo empresas a se comunicarem melhor, com peças bonitas e, principalmente, que vendem.</p>
       <p>No Marketing Essencial, junto o olhar de quem cria com a agilidade da tecnologia. Você tem um time de comunicação completo, com uma pessoa só para conversar.</p>
-      <p style="margin-top:28px"><a class="botao botao-coral" href="#form-diagnostico">Quero o diagnóstico gratuito</a></p>
+      <p style="margin-top:28px"><a class="botao botao-contorno" href="/como-funciona/">Veja como eu trabalho</a></p>
     </div>
   </div>
 </section>
 
-<!-- ---------------------------------------------------------------- dúvidas -->
-<section class="s-diagnostico" id="perguntas">
-  <div class="container">
-    <div class="titulo-secao centro"><span class="selo">Dúvidas</span><h2>Perguntas frequentes</h2></div>
-    <div class="perguntas">
-      <details open><summary>O diagnóstico é mesmo gratuito?</summary><p>Sim. Analisamos o seu perfil de fora, como um cliente veria, sem pedir senha nem acesso. Você recebe o resultado pelo WhatsApp e decide se quer seguir.</p></details>
-      <details><summary>Posso contratar pelo site?</summary><p>Pode. Escolha o plano e o prazo e pague o período de uma vez: no Pix à vista, com até 15% de desconto, ou no cartão de crédito, parcelado sem juros. E tem garantia: se em 10 dias você não gostar, cancela e recebe de volta tudo o que pagou, sem multa.</p></details>
-      <details><summary>Qual é o tempo mínimo de contrato?</summary><p>3 meses, que é o tempo para a sua marca ganhar constância e os resultados aparecerem. Se cancelar depois dos 10 dias de garantia e antes do fim do prazo, há multa de 20% sobre as mensalidades que faltam; terminado o prazo, você cancela quando quiser, com 10 dias de aviso. No contrato de 6 meses a implantação sai de graça, e no de 12 meses você ganha também a primeira captação de fotos e vídeos no local (para empresas de Brasília/DF e entorno).</p></details>
-      <details><summary>E se eu precisar de um aviso de última hora?</summary><p>É para isso que existe o Ajuste Expresso. Comunicados de extrema urgência vão ao ar em até 30 minutos, comunicados urgentes em até 2 horas, e mudanças nas respostas automáticas, como "dia tal não vamos abrir", são feitas em até 24 horas.</p></details>
-      <details><summary>Quem aprova o que vai ser postado?</summary><p>Você. Todo mês eu apresento o calendário e as peças, e nada vai ao ar sem a sua aprovação.</p></details>
-      <details><summary>Vocês atendem fora de Brasília?</summary><p>Sim. O Studio é 100% digital, então atendemos empresas de todo o Brasil. Por enquanto, a captação de fotos e vídeos no local é só para empresas de Brasília/DF e entorno.</p></details>
-      <details><summary>O que é o atendimento automático?</summary><p>São respostas automáticas, perguntas frequentes e mensagem de ausência nas ferramentas gratuitas da própria Meta, para nenhum cliente ficar sem retorno.</p></details>
-      <details><summary>E se eu cancelar, perco o que foi feito?</summary><p>Não. Os posts publicados e as automações que configuramos na sua conta (respostas automáticas, mensagem de ausência, perguntas frequentes) continuam seus e funcionando. Só o acesso ao app e às ferramentas do Studio é encerrado. Você recebe um documento com tudo o que está configurado e um relatório final da evolução da sua página. <a href="/contrato/">Ver no contrato</a>.</p></details>
-    </div>
-  </div>
-</section>
-
-<section style="padding-bottom:0">
-  <div class="container">
-    <div class="chamada">
-      <h2>Descubra onde o seu perfil está perdendo clientes</h2>
-      <p>Leva menos de 1 minuto para pedir. O diagnóstico é gratuito e sem compromisso.</p>
-      <a class="botao" href="#form-diagnostico">Solicitar diagnóstico gratuito</a>
-    </div>
-  </div>
-</section>
+<section style="padding:0"><div class="container"><div class="chamada"><h2>Descubra onde o seu perfil está perdendo clientes</h2><p>Leva menos de 1 minuto para pedir. É gratuito e sem compromisso.</p><a class="botao" href="/diagnostico/">Pedir diagnóstico gratuito</a></div></div></section>
 
 <footer>
   <div class="container">
-    <a class="marca" href="#">
+    <a class="marca" href="/">
       <svg class="logo" style="color:var(--ciano)"><use href="#vc"/></svg>
       <span><small>STUDIO</small><strong>VITOR CAMPOS</strong></span>
     </a>
@@ -696,6 +504,7 @@
       <a href="https://www.facebook.com/vitorcamposmkt" target="_blank" rel="noopener">Facebook</a>
       <a href="https://wa.me/5561992163078?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20o%20Marketing%20Essencial." target="_blank" rel="noopener">WhatsApp</a>
     </nav>
+    <nav class="rod-s" aria-label="Serviços"><a href="/servicos/redes-sociais/">Gestão de redes sociais</a><a href="/servicos/influencer/">Influencer</a><a href="/servicos/foto-e-filmagem/">Foto e filmagem</a><a href="/servicos/google-ads/">Google Ads</a><a href="/servicos/facebook-ads/">Facebook Ads</a><a href="/servicos/sites-e-vitrines/">Sites e vitrines</a><a href="/servicos/design-e-conteudo/">Design, vídeo e textos</a></nav>
     <span>Atendimento 100% digital · © 2026 Studio Vitor Campos</span>
   </div>
 </footer>
@@ -712,43 +521,64 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") fechar(); });
   })();
 
-  // Formulário em 2 etapas: sem servidor, o pedido vai pronto para o WhatsApp do Studio
-  const WHATS = "5561992163078";
-  const form = document.getElementById("form-diagnostico");
-  const etapas = form.querySelectorAll(".etapa");
-  const barra = document.getElementById("barra");
-  const etapaTxt = document.getElementById("etapa-txt");
+  // no celular o botão do WhatsApp só aparece depois do banner, para não cobrir o botão principal
+  (function () { var w = document.querySelector(".whats-flutuante"), b = document.querySelector(".banner"); new IntersectionObserver(function (e) { w.classList.toggle("espera", e[0].isIntersecting); }, { rootMargin: "0px 0px -60% 0px" }).observe(b); })();
+</script>
 
-  function irPara(n) {
-    etapas.forEach((e) => (e.hidden = e.dataset.etapa != n));
-    barra.style.width = n === 1 ? "50%" : "100%";
-    etapaTxt.textContent = `Etapa ${n} de 2`;
-  }
-
-  document.getElementById("avancar").addEventListener("click", () => {
-    const ok = ["nome", "empresa", "instagram", "whatsapp"].every((id) => form[id].value.trim());
-    document.getElementById("erro1").style.display = ok ? "none" : "block";
-    if (ok) irPara(2);
-  });
-  document.getElementById("voltar").addEventListener("click", () => irPara(1));
-
-  form.addEventListener("submit", (ev) => {
-    ev.preventDefault();
-    const v = (id) => form[id].value.trim();
-    const dores = [...form.querySelectorAll("input[name=dor]:checked")].map((c) => c.value);
-    const texto = [
-      "Olá, Vitor! Quero o diagnóstico gratuito do Marketing Essencial.",
-      "",
-      `Nome: ${v("nome")}`,
-      `Empresa: ${v("empresa")}`,
-      `Instagram: ${v("instagram")}`,
-      v("site") && `Site/Facebook: ${v("site")}`,
-      `Segmento: ${v("segmento")}`,
-      v("cidade") && `Cidade: ${v("cidade")}`,
-      dores.length && `O que me incomoda: ${dores.join(", ")}`,
-    ].filter(Boolean).join("\n");
-    window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
-  });
+<script>
+  // Vitrine do topo: arrastar, setas do teclado, botões e avanço automático (para quando a pessoa mexe)
+  (function () {
+    var palco = document.getElementById("palco"), Q = [].slice.call(palco.querySelectorAll(".peca")), n = Q.length, atual = 0, mexeu = false, visivel = true, x0 = null, arrastou = 0;
+    var quieto = matchMedia("(prefers-reduced-motion: reduce)").matches, tt = document.getElementById("r-tipo"), cc = document.getElementById("r-cliente");
+    function pinta(dx) {
+      var L = Q[0].offsetWidth;
+      Q.forEach(function (q, i) {
+        var d = ((i - atual) % n + n) % n; if (d > n / 2) d -= n;
+        var e = d + (dx || 0) / (L * .9), a = Math.abs(e), s = Math.sign(e);
+        q.style.transform = "translateX(" + (s * Math.min(a, 1) * L * .9 + s * Math.max(a - 1, 0) * L * .76) + "px) scale(" + (1 - .09 * Math.min(a, 4)) + ") rotateY(" + (-s * Math.min(a, 1) * 13) + "deg)";
+        q.style.zIndex = 50 - Math.round(a * 10); q.style.opacity = a > 4.2 ? 0 : 1; q.style.setProperty("--sombra", Math.min(a * .2, .6));
+        if (d && !dx && q.st) mostra(q, 0, false); q.style.transition = dx ? "none" : ""; q.setAttribute("aria-hidden", d ? "true" : "false");
+        var v = q.querySelector("video"); if (v) { if (!d && visivel && !quieto) v.play().catch(function () {}); else v.pause(); }
+      });
+      dica();
+    }
+    // stories: 3 telas por celular; tocar na direita avança, na esquerda volta
+    function mostra(q, k, corre) { q.st.k = k; q.st.t.forEach(function (x, i) { x.classList.toggle("on", i === k); }); q.st.b.forEach(function (x, i) { x.className = i < k || (i === k && !corre) ? "feito" : i === k ? "indo" : ""; }); }
+    Q.forEach(function (q) { var t = [].slice.call(q.querySelectorAll(".ig-st")); if (t.length) { q.st = { t: t, b: [].slice.call(q.querySelectorAll(".ig-barras i")), k: 0 }; mostra(q, 0, false); } });
+    function toque(lado) { var q = Q[atual]; if (!q.st) return false; var k = q.st.k + lado; if (k < 0) return true; if (k >= q.st.t.length) ir(atual + 1); else mostra(q, k, false); return true; }
+    function dica() { var q = Q[atual]; tt.textContent = q.dataset.tipo; cc.textContent = q.dataset.cliente + (q.st ? " · toque" : ""); }
+    function ir(k) { atual = ((k % n) + n) % n; pinta(); }
+    document.getElementById("ant").onclick = function () { mexeu = true; ir(atual - 1); };
+    document.getElementById("prox").onclick = function () { mexeu = true; ir(atual + 1); };
+    palco.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") { mexeu = true; ir(atual - 1); } if (e.key === "ArrowRight") { mexeu = true; ir(atual + 1); } if ((e.key === "Enter" || e.key === " ") && Q[atual].st) { e.preventDefault(); mexeu = true; toque(1); } });
+    palco.addEventListener("pointerdown", function (e) { x0 = e.clientX; arrastou = 0; mexeu = true; palco.setPointerCapture(e.pointerId); });
+    palco.addEventListener("pointermove", function (e) { if (x0 === null) return; arrastou = e.clientX - x0; pinta(arrastou); });
+    function solta(e) {
+      if (x0 === null) return; x0 = null; var L = Q[0].offsetWidth;
+      if (Math.abs(arrastou) > 40) ir(atual - Math.sign(arrastou) * Math.max(1, Math.round(Math.abs(arrastou) / (L * .9))));
+      else if (e.type === "pointerup" && Math.abs(arrastou) < 6) { var r = palco.getBoundingClientRect(), p = e.clientX - r.left - r.width / 2; if (Math.abs(p) > L / 2) ir(atual + Math.sign(p)); else if (!toque(p < -L * .12 ? -1 : 1)) pinta(); }
+      else pinta();
+    }
+    palco.addEventListener("pointerup", solta); palco.addEventListener("pointercancel", solta);
+    addEventListener("resize", function () { pinta(); });
+    new IntersectionObserver(function (e) { visivel = e[0].isIntersecting; pinta(); }, { threshold: .2 }).observe(palco);
+    pinta();
+    // avanço automático: cada story mostra as 3 telas antes de passar; para de vez no primeiro toque
+    (function passo() {
+      if (quieto || mexeu) return; var q = Q[atual], anda = visivel && !document.hidden;
+      if (q.st && anda) mostra(q, q.st.k, true);
+      var tv = q.st && q.st.t[q.st.k], espera = q.st ? 2800 : 4800;
+      if (tv && tv.tagName === "VIDEO") { if (anda) tv.currentTime = 0; espera = tv.duration ? tv.duration * 1000 : 5000; }
+      // apresentação: espera carregar (até 6 s) e passa inteira antes de avançar
+      var ap = !q.st && q.hasAttribute("data-inteiro") && q.querySelector("video");
+      if (ap && anda) {
+        if (ap.readyState < 3 && (q.tenta = (q.tenta || 0) + 1) < 20) { setTimeout(passo, 300); return; }
+        q.tenta = 0; if (ap.currentTime > 1) ap.currentTime = 0; espera = ((ap.duration || 10.5) - ap.currentTime) * 1000;
+      }
+      if (q.st) q.st.b[q.st.k].style.setProperty("--t", espera + "ms");
+      setTimeout(function () { if (mexeu) return; if (visivel && !document.hidden && anda) { if (q.st && q.st.k < q.st.t.length - 1) q.st.k++; else ir(atual + 1); } passo(); }, espera);
+    })();
+  })();
 </script>
 </body>
 </html>

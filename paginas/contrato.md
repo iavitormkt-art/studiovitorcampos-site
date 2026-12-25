@@ -1,6 +1,6 @@
 ---
 titulo: Contrato de prestação de serviços: Marketing Essencial
-descricao: Contrato do Marketing Essencial, do Studio Vitor Campos (VC Consultoria em Marketing Ltda). Versão 8, de 27/11/2026.
+descricao: Contrato do Marketing Essencial, do Studio Vitor Campos (VC Consultoria em Marketing Ltda). Versão 9, de 24/12/2026.
 ---
 ## Partes
 
@@ -10,9 +10,9 @@ descricao: Contrato do Marketing Essencial, do Studio Vitor Campos (VC Consultor
 
 ## Cláusula 1: Objeto
 
-1.1. A CONTRATADA presta à CONTRATANTE o serviço **Marketing Essencial**: gestão do perfil do Instagram e da página do Facebook da CONTRATANTE, com criação de conteúdo, publicação, configuração de atendimento automático e acompanhamento de resultados, conforme o plano escolhido e descrito no **Anexo I**.
+1.1. A CONTRATADA presta à CONTRATANTE o serviço **Marketing Essencial**: gestão do perfil do Instagram e da página do Facebook da CONTRATANTE, com criação de conteúdo, publicação, configuração de atendimento automático e acompanhamento de resultados e, nos planos Completo e Completo+, gestão de anúncios e ação com influenciadora, conforme o plano escolhido e descrito no **Anexo I**.
 
-1.2. O plano, o prazo e os valores escolhidos pela CONTRATANTE constam do resumo da contratação, que faz parte deste contrato.
+1.2. O plano, o prazo e os valores escolhidos pela CONTRATANTE constam do resumo da contratação, que faz parte deste contrato. Propostas enviadas antes de 24/12/2026 mantêm os valores e as entregas nelas descritos.
 
 ## Cláusula 2: Prazo e renovação
 
@@ -66,6 +66,20 @@ A forma de pagamento escolhida **não muda o prazo do contrato** (Cláusula 2) n
 
 5.5. Usar os acessos da CONTRATANTE somente para executar este contrato e manter sigilo sobre as informações a que tiver acesso.
 
+5.6. **Gestão de anúncios (planos Completo e Completo+):** criar, acompanhar e ajustar as campanhas no Facebook e no Instagram (Completo e Completo+) e no Google Ads (só Completo+), com o resultado no relatório mensal.
+- A **verba dos anúncios não está incluída** na mensalidade: é definida pela CONTRATANTE e paga por ela diretamente à Meta e ao Google.
+- As contas de anúncio ficam em nome da CONTRATANTE, que dá acesso à CONTRATADA. Nenhuma campanha é ativada, e nenhuma verba é aumentada, sem a aprovação da CONTRATANTE.
+- Sem verba ou sem acesso liberado, as campanhas não rodam, e isso não reduz a mensalidade.
+
+5.7. **Ação com influenciadora (planos Completo e Completo+):** 1 (uma) ação por mês, com influenciadora parceira indicada pela CONTRATADA, composta por 1 (um) Reels em colaboração e 3 (três) Stories.
+- Vale para empresas de **Brasília/DF e entorno**, conforme o segmento e a agenda da influenciadora. Para outras regiões ou segmentos que ela não atende, as partes combinam por escrito, antes da contratação, uma entrega equivalente.
+- A data é combinada com pelo menos 15 (quinze) dias de antecedência. A CONTRATANTE aprova o roteiro antes da gravação e fornece, sem custo, o produto ou serviço mostrado.
+- A publicação é identificada como publicidade.
+- A ação não usada por falta de resposta ou de agenda da CONTRATANTE não se acumula para o mês seguinte. Se a falta for da influenciadora, a CONTRATADA remarca ou indica outra pessoa.
+- O uso das imagens dela em anúncios ou fora das redes da CONTRATANTE depende de autorização à parte.
+
+5.8. A CONTRATADA pode usar profissionais parceiros (como fotógrafos, filmmakers e influenciadores) e continua responsável, perante a CONTRATANTE, pela entrega contratada.
+
 ## Cláusula 6: Aprovação do conteúdo
 
 6.1. Nenhum conteúdo é publicado sem a aprovação da CONTRATANTE, dada pelo canal de atendimento (Cláusula 13.2).
@@ -89,7 +103,9 @@ A forma de pagamento escolhida **não muda o prazo do contrato** (Cláusula 2) n
 ## Cláusula 8: O que não está incluso
 
 Não fazem parte deste contrato, salvo contratação à parte:
-- tráfego pago e impulsionamentos (gestão e verba de anúncios);
+- gestão de anúncios nos planos Presença, Essencial e Essencial+, e a verba dos anúncios em todos os planos;
+- ações com influenciadores, exceto a prevista nos planos Completo e Completo+;
+- criação e hospedagem de sites e vitrines digitais;
 - atendimento de pedidos, negociações e reclamações;
 - criação de logotipo e identidade visual;
 - captação de fotos e vídeos no local, exceto o bônus do contrato de 12 meses (Anexo I);
@@ -167,32 +183,35 @@ Fica eleito o foro de Brasília/DF para resolver questões deste contrato.
 
 ## Anexo I: Planos
 
-Valores definidos em 25/10/2026 (pagamento do período: 26/10/2026; cartão mês a mês: 04/11/2026).
+Valores definidos em 24/12/2026.
 
-| | Presença | Essencial | Essencial+ | Completo |
-|---|---|---|---|---|
-| Mensalidade (valor cheio) | R$ 397 | R$ 797 | R$ 1.197 | R$ 1.597 |
-| 3 meses: Pix à vista (5% de desconto) | R$ 1.131 | R$ 2.271 | R$ 3.411 | R$ 4.551 |
-| 3 meses: cartão em até 3x sem juros | R$ 1.191 | R$ 2.391 | R$ 3.591 | R$ 4.791 |
-| 6 meses: Pix à vista (10% de desconto) | R$ 2.144 | R$ 4.304 | R$ 6.464 | R$ 8.624 |
-| 6 meses: cartão em até 6x sem juros | R$ 2.382 | R$ 4.782 | R$ 7.182 | R$ 9.582 |
-| 6 meses: cartão mês a mês (6 cobranças mensais) | R$ 397/mês | R$ 797/mês | R$ 1.197/mês | R$ 1.597/mês |
-| 12 meses: Pix à vista (15% de desconto) | R$ 4.049 | R$ 8.129 | R$ 12.209 | R$ 16.289 |
-| 12 meses: cartão em até 12x sem juros | R$ 4.764 | R$ 9.564 | R$ 14.364 | R$ 19.164 |
-| 12 meses: cartão mês a mês (12 cobranças mensais) | R$ 397/mês | R$ 797/mês | R$ 1.197/mês | R$ 1.597/mês |
-| Implantação (só no contrato de 3 meses) | R$ 297 | R$ 497 | R$ 497 | R$ 497 |
-| Posts no feed | 2 por semana (8 por mês) | 3 por semana | 4 a 5 por semana | 7 por semana (1 por dia) |
-| Design | Modelos prontos com as cores e o logo | Peças exclusivas | Peças exclusivas | Peças exclusivas |
-| Reels | não | não | 2 por mês | 4 por mês |
-| Stories | não | não | Semanais | Semanais |
-| Automações de atendimento da Meta | Sim | Sim | Sim | Sim |
-| Comente e receba no direct | não | Sim | Sim | Sim |
-| App de acompanhamento | não | Sim | Sim | Sim |
-| Monitoramento diário de mensagens e comentários | não | não | Sim | Sim |
-| Campanha sazonal | não | não | não | 1 por mês |
-| Relatório | Mensal simples | Mensal | Mensal | Mensal |
-| Comunicados urgentes (Ajuste Expresso) | 1 por mês | 2 por mês | 4 por mês | 4 por mês |
-| Atualização de materiais de venda existentes | não | Sim | Sim | Sim |
+|  | Presença | Essencial | Essencial+ | Completo | Completo+ |
+| --- | --- | --- | --- | --- | --- |
+| Mensalidade (valor cheio) | R$ 447 | R$ 847 | R$ 1.297 | R$ 2.297 | R$ 2.797 |
+| 3 meses: Pix à vista (5% de desconto) | R$ 1.274 | R$ 2.414 | R$ 3.696 | R$ 6.546 | R$ 7.971 |
+| 3 meses: cartão em até 3x sem juros | R$ 1.341 | R$ 2.541 | R$ 3.891 | R$ 6.891 | R$ 8.391 |
+| 6 meses: Pix à vista (10% de desconto) | R$ 2.414 | R$ 4.574 | R$ 7.004 | R$ 12.404 | R$ 15.104 |
+| 6 meses: cartão em até 6x sem juros | R$ 2.682 | R$ 5.082 | R$ 7.782 | R$ 13.782 | R$ 16.782 |
+| 6 meses: cartão mês a mês (6 cobranças mensais) | R$ 447/mês | R$ 847/mês | R$ 1.297/mês | R$ 2.297/mês | R$ 2.797/mês |
+| 12 meses: Pix à vista (15% de desconto) | R$ 4.559 | R$ 8.639 | R$ 13.229 | R$ 23.429 | R$ 28.529 |
+| 12 meses: cartão em até 12x sem juros | R$ 5.364 | R$ 10.164 | R$ 15.564 | R$ 27.564 | R$ 33.564 |
+| 12 meses: cartão mês a mês (12 cobranças mensais) | R$ 447/mês | R$ 847/mês | R$ 1.297/mês | R$ 2.297/mês | R$ 2.797/mês |
+| Implantação (só no contrato de 3 meses) | R$ 297 | R$ 497 | R$ 497 | R$ 497 | R$ 497 |
+| Posts no feed | 2 por semana (8 por mês) | 3 por semana | 4 a 5 por semana | 7 por semana (1 por dia) | 7 por semana (1 por dia) |
+| Design | Modelos prontos com as cores e o logo | Peças exclusivas | Peças exclusivas | Peças exclusivas | Peças exclusivas |
+| Reels | não | não | 2 por mês | 4 por mês | 4 por mês |
+| Stories | não | não | Semanais | Semanais | Semanais |
+| Automações de atendimento da Meta | Sim | Sim | Sim | Sim | Sim |
+| Comente e receba no direct | não | Sim | Sim | Sim | Sim |
+| App de acompanhamento | não | Sim | Sim | Sim | Sim |
+| Monitoramento diário de mensagens e comentários | não | não | Sim | Sim | Sim |
+| Campanha sazonal | não | não | não | 1 por mês | 1 por mês |
+| Relatório | Mensal simples | Mensal | Mensal | Mensal | Mensal |
+| Comunicados urgentes (Ajuste Expresso) | 1 por mês | 2 por mês | 4 por mês | 4 por mês | 4 por mês |
+| Atualização de materiais de venda existentes | não | Sim | Sim | Sim | Sim |
+| Gestão de anúncios no Facebook e no Instagram (verba à parte) | não | não | não | Sim | Sim |
+| Gestão de anúncios no Google Ads (verba à parte) | não | não | não | não | Sim |
+| Ação com influenciadora (Cláusula 5.7) | não | não | não | 1 por mês | 1 por mês |
 
 **Bônus do contrato de 12 meses:** além da isenção da implantação, 1 (uma) captação de fotos e vídeos no local, de até 2 horas, em um único local em Brasília/DF ou entorno, feita por profissional indicado pela CONTRATADA, a partir de roteiro combinado. A captação deve ser agendada com 15 dias de antecedência e pode ser remarcada uma vez. Ela pode ser usada a qualquer momento durante os 12 meses do contrato (recomendamos nos 3 primeiros meses, para o material já render no começo); se não for usada nesse prazo, o bônus expira e não é convertido em desconto ou dinheiro. Por enquanto, a captação no local (bônus ou avulsa) só é oferecida a empresas de Brasília/DF e entorno; para CONTRATANTES de outras regiões, o contrato de 12 meses inclui apenas a isenção da implantação.
 

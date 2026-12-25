@@ -1,0 +1,14 @@
+<style>
+/* menu único */
+.menu .so-cel { display: none; } .menu a.botao[aria-current] { color: var(--petroleo); }
+.topo { position: sticky; top: 0; z-index: 30; } .menu a[aria-current] { opacity: 1; color: var(--ciano); }
+.hamburguer { display: none; width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; color: #fff; cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+.hamburguer span { display: block; width: 24px; height: 2.5px; border-radius: 2px; background: currentColor; transition: transform .2s, opacity .2s; }
+.hamburguer[aria-expanded="true"] span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); } .hamburguer[aria-expanded="true"] span:nth-child(2) { opacity: 0; } .hamburguer[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+@media (max-width: 960px) {
+  .hamburguer { display: flex; }
+  .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 16px 20px; background: #00222f; font-size: 17px; box-shadow: 0 18px 30px rgba(0, 0, 0, .3); max-height: calc(100vh - 64px); overflow-y: auto; }
+  .menu.aberto { display: flex; } .menu a.so-cel { display: block; } .menu a:not(.botao) { display: block; padding: 14px 4px; border-bottom: 1px solid rgba(255, 255, 255, .1); opacity: 1; }
+  .topo .menu a.botao { margin-top: 16px; text-align: center; justify-content: center; padding: 14px 20px; font-size: 16px; }
+}
+</style>
