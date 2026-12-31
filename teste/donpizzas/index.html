@@ -89,6 +89,11 @@ dialog{border:0;padding:0;color:#3a0c06;background:#f6f1ef;width:min(480px,100%)
 .pino{position:absolute;left:50%;top:50%;width:52px;height:52px;transform:translate(-50%,-93.75%);z-index:2;filter:drop-shadow(0 4px 4px #0006);pointer-events:none}#mini .pino{width:34px;height:34px}.gps{position:absolute;right:14px;bottom:28px;z-index:2;width:50px;height:50px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 10px #0004;color:var(--vinho)}.gps svg{width:26px}.gps:disabled svg{animation:mao .8s infinite}
 #dMapa footer{flex:none;padding:12px 16px calc(16px + env(safe-area-inset-bottom))}#dMapa footer p{margin-bottom:10px}#dMapa .cta{width:100%;justify-content:center;background:#0b7a3b}
 #cxLoc{border:2px solid #0b7a3b;border-radius:14px;overflow:hidden;margin-top:14px;background:#e3f3e4}#cxLoc .okc{border:0;margin:0;border-radius:0}#mini{position:relative;height:120px;z-index:0;background:#e8e2dc}.leaflet-control-attribution{font-size:9px!important}
+.tkw{display:block;width:100%;filter:drop-shadow(0 3px 5px #0006)}.tk{--r:8px;--x:27%;position:relative;display:flex;min-height:70px;color:#5a0a06;text-align:left;background:#ffcb52;border-radius:12px;-webkit-mask:radial-gradient(circle var(--r) at var(--x) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--r) at var(--x) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle var(--r) at var(--x) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--r) at var(--x) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.tk::before{content:"";position:absolute;left:var(--x);top:12px;bottom:12px;border-left:2px dashed #7b020299;transform:translateX(-1px)}.tkn{flex:none;width:var(--x);display:grid;place-content:center;text-align:center;font-weight:800;font-size:24px;line-height:1}.tkn small{display:block;font-size:12px;letter-spacing:.06em;margin-top:2px}.tkt{flex:1;min-width:0;padding:10px 8px 10px 17px;align-self:center;font-size:15.5px;font-weight:700;line-height:1.25}.tkt small{display:block;font-size:12.5px;font-weight:600;margin-top:2px}
+.tk button{flex:none;align-self:center;margin-right:10px;min-height:44px;padding:0 14px;border-radius:22px;background:var(--vinho);color:#fff;font-size:13.5px;font-weight:700}.tk.us{background:#cfe8d0;color:#0b5a2c}.tk.us::before{border-color:#0b5a2c77}.tk.fim{background:#e4dbd7;color:#6b4841}.tk.us button,.tk.fim button{background:none;color:inherit;text-decoration:underline;padding:0 8px;margin-right:4px}#itens .tkw{margin-top:14px}
+#dCup .tk{--x:34%;min-height:92px}#dCup .tkn{font-size:32px}#dCup .tkn small{font-size:14px}#dCup .cta{margin:18px 0 6px;justify-content:center}#cupHome{position:absolute;right:14px;bottom:5px;z-index:4;width:148px;transform:rotate(-5deg)}#cupHome .tk{--r:6px;--x:54px;min-height:52px;border-radius:10px}#cupHome .tkn{font-size:17px}#cupHome .tkn small{font-size:10.5px;margin-top:1px}#cupHome .tkt{padding:0 6px 0 11px;font-size:13.5px;line-height:1.2}#cupHome .tk::before{top:9px;bottom:9px}.ab #cupHome{display:none}
+.ln{display:flex;justify-content:space-between;font-size:14.5px;font-weight:600;color:#6b4841;padding-top:12px}.ln.v{color:#0b7a3b;padding-top:6px;font-weight:700}.ln+.ln{padding-top:6px}.ln+.tot{padding-top:8px}.pin{-webkit-text-security:disc;letter-spacing:.3em}
 .duas{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:start}.sal{display:flex;gap:11px;align-items:center;margin-top:16px;min-height:44px;font-size:14px;font-weight:700}.sal input{width:26px;height:26px;flex:none;margin:0;accent-color:#0b7a3b}.sal small{display:block;font-weight:500;font-size:12.5px;color:#6b4841}.ola{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:19px;font-weight:700;color:var(--vinho)}.ola span{min-width:0;overflow-wrap:anywhere}
 fieldset{border:0;padding:0;margin-top:16px;min-width:0}legend{font-size:14px;font-weight:700;padding:0;margin-bottom:6px}.esc{display:flex;gap:8px}.esc label{flex:1;position:relative}.esc input{position:absolute;opacity:0;inset:0}.esc span{display:grid;place-items:center;min-height:46px;border:2px solid #d9c6c0;border-radius:12px;background:#fff;font-size:15px;font-weight:700}.esc :checked+span{background:var(--vinho);border-color:var(--vinho);color:#fff}.esc :focus-visible+span{outline:3px solid #ffb400}
 .item{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid #e0d0cb;align-items:center}.item>div:first-child{flex:1}.item b{font-weight:600;font-size:15px}.item p{font-size:13px;font-weight:600;color:#6b4841;line-height:1.4}.item .v{color:var(--vinho);font-weight:700;font-size:15px;margin-top:3px}
@@ -97,6 +102,7 @@ fieldset{border:0;padding:0;margin-top:16px;min-width:0}legend{font-size:14px;fo
 @media(max-height:640px){.pizza{min-height:104px}.obs{min-height:36px}.tri .roda{height:88px}.desc{min-height:50px;font-size:13.5px;line-height:1.22}#combos .obs{min-height:28px}}
 @media(max-width:385px){.cats button{font-size:11.5px;line-height:1.12;width:min-content;white-space:normal}.cats b{font-size:11px;white-space:nowrap}.ab .ings{padding:0 18px}.ings ul{gap:0 18px}.ings button{font-size:12.5px}.cb h3{font-size:14px}.tem .pn{display:inline}.tem .pe{padding:0 6px;justify-content:center}.tem .pe>span{display:none}.titf{font-size:12.5px!important}}
 @media(max-width:350px){.ops{gap:8px}.op button{font-size:11.5px}.abas button{font-size:12.5px}.cats button{font-size:10px}.cats b{font-size:10px}}
+@media(max-width:350px){#cupHome{right:8px;bottom:9px;transform:rotate(-5deg) scale(.82);transform-origin:100% 100%}#itens .tk{--x:23%}#itens .tkn{font-size:20px}#itens .tkt{padding:10px 4px 10px 13px;font-size:14px}#itens .tk button{margin-right:7px;padding:0 10px;font-size:12.5px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -116,7 +122,8 @@ fieldset{border:0;padding:0;margin-top:16px;min-width:0}legend{font-size:14px;fo
       <div class="rodas"><div class="roda" tabindex="0" role="spinbutton" aria-label="Sabor"><i class="pt e"></i><i class="pt d"></i></div><div class="roda" tabindex="0" role="spinbutton" aria-label="Sabor da segunda metade"><i class="pt e"></i><i class="pt d"></i></div></div>
       <button class="obs" id="obs" aria-expanded="false" aria-controls="ings"></button>
       <div class="pizza" id="pizza"><img alt=""><img alt=""><span class="breve" hidden>Foto em breve</span><span class="breve" hidden>Foto em breve</span><div class="ings" id="ings"></div>
-        <button class="mudo" id="mudo" aria-pressed="false" aria-label="Desligar o som"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="o" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button></div>
+        <button class="mudo" id="mudo" aria-pressed="false" aria-label="Desligar o som"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="o" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+        <button type="button" class="tkw" id="cupHome" hidden></button></div>
     </section>
     <section class="painel" id="bebidas" hidden><div class="lista" id="listaBeb"></div></section>
     <section class="painel" id="combos" hidden>
@@ -145,6 +152,10 @@ fieldset{border:0;padding:0;margin-top:16px;min-width:0}legend{font-size:14px;fo
     <p class="peq erro" id="avTeste" style="margin-bottom:12px" hidden>Este é um teste: nenhuma pizza será entregue. Use nome e endereço inventados. Se usar a localização, o ponto vai junto na mensagem.</p>
     <button class="cta zap" type="submit"><svg width="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3Z"/></svg>Enviar pedido</button></form></div></dialog>
 <dialog id="dMapa" aria-labelledby="tMapa"><header><button class="fx" aria-label="Voltar ao pedido">←</button><h2 id="tMapa">Onde a pizza chega?</h2></header><div id="mp"><div id="mapa"></div><p class="dica" id="dica" role="status"></p><svg class="pino" viewBox="0 0 24 24" aria-hidden="true"><path fill="#7b0202" stroke="#fff" d="M12 22.500s7.500-7 7.500-12.800a7.500 7.500 0 0 0-15 0C4.500 15.500 12 22.500 12 22.500z"/><circle cx="12" cy="9.700" r="2.900" fill="#fff"/></svg><button type="button" class="gps" id="gps" aria-label="Ir para onde eu estou"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.500" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div><footer><p class="peq">O entregador vai até o ponto marcado pelo pino.</p><button type="button" class="cta" id="okMapa">Confirmar este ponto</button></footer></dialog>
+<dialog id="dCup" aria-labelledby="tCup"><div class="cab"><h2 id="tCup">Resgatar cupom</h2><button class="fx" aria-label="Fechar">×</button></div><div class="corpo"><div class="tkw" id="cupGr"></div>
+  <form id="cad" novalidate autocomplete="off"><p class="peq" style="margin-top:14px">Faça o seu cadastro para resgatar. Leva menos de um minuto.</p><p class="peq erro" id="avCup" style="margin-top:8px" hidden>Demonstração: use nome, CPF, WhatsApp e senha inventados. O CPF e a senha não são guardados.</p>
+    <label class="campo">Nome<input name="nome" maxlength="60" autocomplete="off"></label><label class="campo">CPF<input name="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" autocomplete="off"></label><label class="campo">WhatsApp<input name="zap" type="tel" maxlength="15" placeholder="(61) 90000-0000" autocomplete="off"></label><label class="campo">Crie uma senha de 4 números<input name="pin" class="pin" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+    <button class="cta" type="submit">Resgatar meu cupom</button></form></div></dialog>
 <div class="aviso" id="aviso" role="status" hidden><span></span><button></button></div>
 <script>
 // ===== AJUSTES =====
@@ -154,6 +165,8 @@ const CFG={
   abre:18, fecha:23,                // todos os dias, horário de Brasília
   meioPreco:(a,b)=>Math.max(a,b),   // 2 sabores: vale o sabor de maior preço (CONFIRMAR com o Gustavo)
   som:2,                            // som da roleta: 0 madeira, 1 catraca, 2 suave
+  cupom:{pct:10},                   // desconto só nas pizzas avulsas (combos e bebidas fora). null: sem cupom. EXEMPLO, o Gustavo define
+  taxa:1500,                        // taxa de entrega em centavos. FICTÍCIA, o Gustavo define. null: "confirmada pelo WhatsApp"
   regioes:['Águas Claras','Taguatinga','Colônia Agrícola Samambaia','Vicente Pires'],
   centros:{'Águas Claras':[-15.8395,-48.0265],'Taguatinga':[-15.8329,-48.0567],'Colônia Agrícola Samambaia':[-15.8185,-48.0445],'Vicente Pires':[-15.8040,-48.0300]} // onde o mapa abre sem o GPS
 };
@@ -307,10 +320,33 @@ $('#cta').onclick=()=>{if(st.aba==='combos')return addCombo();if(st.aba!=='pizza
   car.some(i=>i.beb||/Combo/.test(i.t))?avisar('Pizza no carrinho.','Ver carrinho',abrirCar):avisar('Pizza no carrinho. Vai uma bebida?','Ver bebidas',()=>trocar('bebidas'))};
 $('#abrirCar').onclick=()=>abrirCar();
 function abrirCar(){$('#aviso').hidden=true;itens();mostrarDados();abrir($('#dCar'));desenharMini()}
-function itens(){const v=!car.length;$('#ped').hidden=v;$('#itens').innerHTML=v?'<p class="peq" style="padding:10px 0 20px;font-size:15px">Seu carrinho está vazio. Monte uma pizza ou escolha um combo para começar.</p>':car.map((i,k)=>`<div class="item"><div><b>${i.t}</b>${i.l.map((x,j)=>{const c=CATS.find(y=>y.id===i.c?.[j]);return`<p>${c?`<i class="cor" style="--c:${c.cor}"></i>`:''}${x}</p>`}).join('')}<p class="v">${rs(i.v==null?null:i.v*i.q)}</p></div>${contador(i.q,k)}</div>`).join('')+`<div class="tot"><span>Subtotal</span><span>${rs(soma())}</span></div><p class="peq">${falta()?'Sem o preço das bebidas. ':''}A taxa de entrega é confirmada pelo WhatsApp.</p>`}
-$('#itens').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;car[b.dataset.k].q+=+b.dataset.d;car=car.filter(i=>i.q>0);salvar();itens();bebidas()};
+function itens(){const v=!car.length;$('#ped').hidden=v;$('#itens').innerHTML=v?'<p class="peq" style="padding:10px 0 20px;font-size:15px">Seu carrinho está vazio. Monte uma pizza ou escolha um combo para começar.</p>':car.map((i,k)=>`<div class="item"><div><b>${i.t}</b>${i.l.map((x,j)=>{const c=CATS.find(y=>y.id===i.c?.[j]);return`<p>${c?`<i class="cor" style="--c:${c.cor}"></i>`:''}${x}</p>`}).join('')}<p class="v">${rs(i.v==null?null:i.v*i.q)}</p></div>${contador(i.q,k)}</div>`).join('')+cupomCar()+totais()+`<p class="peq">${falta()?'Sem o preço das bebidas. ':''}${taxa()==null?'A taxa de entrega é confirmada pelo WhatsApp.':''}</p>`}
+$('#itens').onclick=e=>{const u=e.target.closest('[data-cup]');if(u)return cupAcao(u.dataset.cup);const b=e.target.closest('[data-k]');if(!b)return;car[b.dataset.k].q+=+b.dataset.d;car=car.filter(i=>i.q>0);salvar();itens();bebidas()};
+// --- cupom. DEMONSTRAÇÃO: tudo no aparelho. A versão real precisa de servidor para guardar o cadastro e valer 1 uso por CPF ---
+let cup=null;try{const c=JSON.parse(localStorage.getItem('don-cupom')||'null');if(c&&typeof c==='object')cup={usa:!!c.usa,fim:!!c.fim}}catch(e){}
+const gravaCup=c=>{cup=c;try{c?localStorage.setItem('don-cupom',JSON.stringify(c)):localStorage.removeItem('don-cupom')}catch(e){}cupomTela()};
+const ehPizza=i=>/^Pizza /.test(i.t),temPizza=()=>car.some(ehPizza);
+const desconto=()=>CFG.cupom&&cup?.usa&&!cup.fim?Math.round(car.filter(ehPizza).reduce((a,i)=>a+(i.v||0)*i.q,0)*CFG.cupom.pct/100):0;
+const tiquete=(a,b,x='',c='')=>`<span class="tk ${c}"><span class="tkn">${CFG.cupom.pct}%<small>OFF</small></span><span class="tkt">${a}${b?`<small>${b}</small>`:''}</span>${x}</span>`;
+function cupomTela(){$('#cupHome').hidden=!CFG.cupom||!!cup}
+function cupomCar(){if(!CFG.cupom)return'';const b=(k,x)=>`<button type="button" data-cup="${k}">${x}</button>`,v=temPizza()?'Vale nas pizzas':'Adicione uma pizza para usar';
+  return`<div class="tkw">${cup?.fim?tiquete('Cupom já usado','Uma vez por CPF',CFG.teste?b('zerar','Testar de novo'):'','fim'):cup?.usa?tiquete('Cupom resgatado',v,b('tirar','Tirar'),'us'):tiquete('Você tem um cupom',v,b(cup?'usar':'resgatar',cup?'Usar':'Resgatar'))}</div>`}
+const taxa=()=>F.modo.value==='Entrega'?CFG.taxa:0;
+const totais=()=>{const d=desconto(),x=taxa(),l=(a,b,c='')=>`<div class="ln ${c}"><span>${a}</span><span>${b}</span></div>`,s=d||x;return(s?l('Subtotal',rs(soma())):'')+(d?l('Desconto nas pizzas','− '+rs(d),'v'):'')+(x?l('Taxa de entrega',rs(x)):'')+`<div class="tot"><span>${x==null?'Subtotal':'Total'}</span><span>${rs(soma()-d+(x||0))}</span></div>`};
+function cupAcao(a){if(a==='resgatar')return abrirCup();gravaCup(a==='zerar'?null:{...cup,usa:a==='usar'});itens();$('#itens [data-cup]')?.focus({preventScroll:true})}
+function abrirCup(){$('#aviso').hidden=true;$$('span.erro',K).forEach(x=>x.remove());if(!K.nome.value)K.nome.value=F.nome.value;abrir($('#dCup'))}
+const K=$('#cad'),num=x=>x.value.replace(/\D/g,'');
+const cpfOk=c=>{if(c.length!==11)return false;if(CFG.teste)return true;if(/^(\d)\1+$/.test(c))return false;const d=n=>{let s=0;for(let i=0;i<n;i++)s+=c[i]*(n+1-i);return s*10%11%10};return d(9)===+c[9]&&d(10)===+c[10]};
+K.addEventListener('input',e=>{const x=e.target,p=x.closest('.campo'),n=num(x);p&&$('.erro',p)?.remove();
+  if(x.name==='cpf')x.value=n.slice(0,11).replace(/^(\d{3})(\d)/,'$1.$2').replace(/^(\d{3}\.\d{3})(\d)/,'$1.$2').replace(/^(\d{3}\.\d{3}\.\d{3})(\d)/,'$1-$2');
+  if(x.name==='zap')x.value=n.slice(0,11).replace(/^(\d{2})(\d)/,'($1) $2').replace(/(\d{4,5})(\d{4})$/,'$1-$2');if(x.name==='pin')x.value=n.slice(0,4)});
+K.onsubmit=e=>{e.preventDefault();$$('span.erro',K).forEach(x=>x.remove());const r=[[K.nome,K.nome.value.trim(),'Escreva o seu nome.'],[K.cpf,cpfOk(num(K.cpf)),'Confira o CPF: são 11 números.'],[K.zap,/^\d{10,11}$/.test(num(K.zap)),'Escreva o WhatsApp com DDD.'],[K.pin,num(K.pin).length===4,'A senha tem 4 números.']].filter(x=>!x[1]);
+  if(r.length){r.forEach(([c,,m])=>c.insertAdjacentHTML('afterend',`<span class="erro" role="alert">${m}</span>`));r[0][0].focus();return}
+  if(!F.nome.value.trim())F.nome.value=K.nome.value.trim();K.reset();gravaCup({usa:true,fim:false});tocar(PLIM);vibra([12,50,20]);fechar();if($('#dCar').open)itens();else avisar('Cupom resgatado! O desconto entra nas pizzas.','Ver carrinho',abrirCar)};
+if(CFG.cupom){$('#cupHome').innerHTML=tiquete('Resgatar<br>cupom','');$('#cupGr').innerHTML=tiquete('Desconto nas pizzas','Uma vez por CPF')}
+$('#avCup').hidden=!CFG.teste;$('#cupHome').onclick=e=>{e.stopPropagation();abrirCup()};cupomTela();
 const F=$('#ped');CFG.regioes.forEach(r=>F.regiao.add(new Option(r)));
-F.addEventListener('change',e=>{if(e.target.name==='modo'){$('#end').hidden=F.modo.value!=='Entrega';desenharMini()}});
+F.addEventListener('change',e=>{if(e.target.name==='modo'){$('#end').hidden=F.modo.value!=='Entrega';desenharMini();itens()}});
 // localização e dados salvos: ficam neste aparelho (localStorage) e na mensagem do pedido. O mapa vem do OpenStreetMap
 let loc=null,locSalva=false,dados=null;
 const okLocal=l=>l&&Number.isFinite(l.lat)&&Number.isFinite(l.lng)&&l.ok?{lat:l.lat,lng:l.lng,ok:1}:null;
@@ -326,7 +362,7 @@ const ender=()=>`${F.rua.value.trim()}, nº ${F.numero.value.trim()}`+(F.comp.va
 const abrirEnd=()=>{$('#cxEnd').hidden=true;$('#bEnd').hidden=$('#cxSal').hidden=false;desenharMini()};
 $('#cxEnd button').onclick=()=>{abrirEnd();F.nome.focus({preventScroll:true})};
 $('#cxPag button').onclick=()=>{$('#cxPag').hidden=true;$('#bPag').hidden=false;F.pag[0].focus({preventScroll:true})};
-$('#apagar').onclick=()=>{dados=loc=null;locSalva=false;try{localStorage.removeItem('don-dados')}catch(e){}F.reset();$('#end').hidden=false;erLoc();mostrarLoc();mostrarDados()};
+$('#apagar').onclick=()=>{gravaCup(null);K.reset();dados=loc=null;locSalva=false;try{localStorage.removeItem('don-dados')}catch(e){}F.reset();$('#end').hidden=false;erLoc();mostrarLoc();itens();mostrarDados()};
 const erLoc=t=>{$('#erLoc').hidden=!t;$('#erLoc').textContent=t||''};
 // --- mapa: só carrega quando a pessoa toca em marcar ---
 let lib,mapa,mini,mexeu=false,pode=false,pedLoc=0,tMapa;
@@ -354,10 +390,11 @@ F.addEventListener('input',e=>{const p=e.target.closest('.campo');p&&$('.erro',p
 F.onsubmit=e=>{e.preventDefault();$$('span.erro',F).forEach(x=>x.remove());const ent=F.modo.value==='Entrega';const ruins=[[F.nome,'Escreva o seu nome.'],...(ent?[[F.regiao,'Escolha a região da entrega.'],[F.rua,'Escreva a rua ou o condomínio.'],[F.numero,'Escreva o número ou s/n.']]:[])].filter(([c])=>!c.value.trim());
   if(ruins.length){abrirEnd();ruins.forEach(([c,t])=>c.insertAdjacentHTML('afterend',`<span class="erro" role="alert">${t}</span>`));ruins[0][0].focus();return}
   const L=[...(CFG.teste?['*TESTE DO CARDÁPIO: não é um pedido real*']:[]),'*PEDIDO PELO CARDÁPIO · DON PIZZAS*',''];car.forEach(i=>{L.push(`*${i.q}x ${i.t}* · ${rs(i.v==null?null:i.v*i.q)}`);i.l.forEach(x=>L.push('   '+x))});
-  L.push('',`*Subtotal: ${rs(soma())}*`+(falta()?' + bebidas':'')+(ent?' + taxa de entrega':''),'',`*Nome:* ${F.nome.value.trim()}`,`*${F.modo.value}*`+(ent?`: ${ender()}, ${F.regiao.value}`:''));
+  const desc=desconto(),tx=taxa(),mais=(falta()?' + bebidas':'')+(tx==null?' + taxa de entrega':'');L.push('');if(desc||tx)L.push(`Subtotal: ${rs(soma())}`);if(desc)L.push(`Cupom de ${CFG.cupom.pct}% nas pizzas: − ${rs(desc)}`);if(tx)L.push(`Taxa de entrega: ${rs(tx)}`);
+  L.push(`*Total: ${rs(soma()-desc+(tx||0))}*`+mais,'',`*Nome:* ${F.nome.value.trim()}`,`*${F.modo.value}*`+(ent?`: ${ender()}, ${F.regiao.value}`:''));
   if(ent&&loc)L.push(`*Localização:* https://maps.google.com/?q=${loc.lat},${loc.lng}`);L.push('*Pagamento:* '+F.pag.value);if(F.obs.value.trim())L.push('*Observação:* '+F.obs.value.trim());
   dados=F.lembrar.checked?{...Object.fromEntries(['nome','modo','regiao','rua','numero','comp','pag'].map(k=>[k,F[k].value.trim()])),loc}:null;locSalva=!!(dados&&loc);try{dados?localStorage.setItem('don-dados',JSON.stringify(dados)):localStorage.removeItem('don-dados')}catch(e){}
-  window.open(`https://wa.me/${CFG.whats}?text=${encodeURIComponent(L.join('\n'))}`,'_blank');fechar();avisar('Enviou o pedido no WhatsApp?','Limpar carrinho',()=>{car=[];salvar();bebidas()})};
+  window.open(`https://wa.me/${CFG.whats}?text=${encodeURIComponent(L.join('\n'))}`,'_blank');fechar();avisar('Enviou o pedido no WhatsApp?','Limpar carrinho',()=>{if(desconto())gravaCup({usa:false,fim:true});car=[];salvar();bebidas()})};
 
 preencher();
 
