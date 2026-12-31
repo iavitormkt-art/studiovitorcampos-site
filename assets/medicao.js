@@ -1,4 +1,5 @@
-/* Medição do site (Google Analytics 4). Só carrega o Google depois do "Aceitar".
+/* Medição do site (Google Analytics 4). Mede desde a entrada, com faixa de aviso;
+   quem clica em "Recusar" deixa de ser medido e o Google não carrega mais.
    Fora do domínio oficial (prévia, teste local) nada é enviado: os eventos vão para o console. */
 (function () {
   var ID = "G-436XHXG6NH", CHAVE = "vc-medicao";
@@ -43,7 +44,7 @@
     gtag("event", nome, dados);
   }
 
-  function fechar() { if (aviso) { aviso.remove(); aviso = null; } }
+  function fechar() { if (aviso) { aviso.remove(); aviso = null; document.body.classList.remove("com-medicao"); } }
 
   function perguntar() {
     if (aviso) return;
@@ -51,18 +52,19 @@
       var css = document.createElement("style");
       css.id = "medicao-css";
       css.textContent =
-        ".medicao{position:fixed;left:20px;bottom:20px;z-index:40;width:min(400px,calc(100vw - 40px));box-sizing:border-box;padding:18px 20px;border-radius:16px;background:#fff;color:#0b2430;box-shadow:0 12px 40px rgba(0,51,70,.28);font:500 14px/1.5 Montserrat,system-ui,sans-serif}" +
-        ".medicao p{margin:0 0 14px;font-size:14px;line-height:1.5;color:#0b2430}.medicao a{color:#003346;text-decoration:underline}" +
-        ".medicao div{display:flex;gap:10px}.medicao button{flex:1;min-height:44px;border-radius:999px;border:2px solid #003346;background:#fff;color:#003346;font:700 14px Montserrat,system-ui,sans-serif;cursor:pointer}" +
-        ".medicao button[data-v=sim]{background:#003346;color:#fff}.medicao button:focus-visible{outline:3px solid #ff6a3d;outline-offset:2px}" +
-        "@media(max-width:600px){.medicao{left:16px;bottom:92px;width:calc(100vw - 32px)}}";
+        ".medicao{position:fixed;left:0;right:0;bottom:0;z-index:40;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:6px 14px;padding:4px 16px;background:#fff;color:#0b2430;box-shadow:0 -4px 20px rgba(0,51,70,.18);font:500 13px/1.35 Montserrat,system-ui,sans-serif}" +
+        ".medicao p{margin:0;font-size:13px;line-height:1.35;color:#0b2430}.medicao a{color:#003346;text-decoration:underline}" +
+        ".medicao div{display:flex;gap:6px;flex:none}.medicao button{min-height:44px;padding:0 10px;border:0;background:none;color:#003346;font:700 13px Montserrat,system-ui,sans-serif;text-decoration:underline;cursor:pointer}" +
+        ".medicao button:focus-visible{outline:3px solid #ff6a3d;outline-offset:-3px}" +
+        "body.com-medicao .whats-flutuante{bottom:72px}" +
+        "@media(max-width:600px){.medicao{justify-content:space-between;padding:4px 6px 4px 14px;gap:6px}.medicao p{font-size:12px}.medicao div{gap:0}}";
       document.head.appendChild(css);
     }
     aviso = document.createElement("section");
     aviso.className = "medicao";
     aviso.setAttribute("aria-label", "Aviso de cookies");
-    aviso.innerHTML = '<p>Posso usar cookies do Google Analytics para saber quais páginas ajudam mais? Sem anúncios. <a href="/privacidade/#cookies">Saiba mais</a></p>' +
-      '<div><button type="button" data-v="nao">Recusar</button><button type="button" data-v="sim">Aceitar</button></div>';
+    aviso.innerHTML = '<p>Este site usa cookies para medir visitas. <a href="/privacidade/#cookies">Saiba mais</a></p>' +
+      '<div><button type="button" data-v="nao">Recusar</button><button type="button" data-v="sim">Ok</button></div>';
     aviso.addEventListener("click", function (e) {
       var v = e.target.getAttribute && e.target.getAttribute("data-v");
       if (!v) return;
@@ -70,6 +72,7 @@
       if (v === "sim") ligar(); else desligar();
     });
     document.body.appendChild(aviso);
+    document.body.classList.add("com-medicao");
   }
 
   // cliques que importam: WhatsApp e planos (captura: roda antes de a página trocar)
@@ -94,6 +97,6 @@
   }, true);
 
   var escolha = ler();
-  if (escolha === "sim") ligar();
-  else if (escolha !== "nao") perguntar();
+  if (escolha !== "nao") ligar();
+  if (!escolha) perguntar();
 })();
