@@ -82,6 +82,9 @@ dialog{border:0;padding:0;color:#3a0c06;background:#f6f1ef;width:min(480px,100%)
 .sab{display:block;width:100%;text-align:left;padding:11px 6px;border-bottom:1px solid #e4d5d0}.sab b{font-weight:600;font-size:15px}.sab small{display:block;font-size:13px;font-weight:500;color:#6b4841;line-height:1.35;margin-top:2px}
 .busca,.campo input,.campo select,.campo textarea{width:100%;min-height:48px;border:2px solid #d9c6c0;border-radius:12px;background:#fff;padding:10px 14px;font-size:16px;font-weight:600}
 .campo{display:block;margin-top:14px;font-size:14px;font-weight:700}.campo>*{margin-top:6px}.erro{color:#b00000;font-size:13px;font-weight:700}
+.loc{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:50px;border-radius:25px;background:var(--vinho);color:#fff;font-size:15px;font-weight:700;margin-top:14px}.loc svg,.okc svg,.cx svg{width:24px;height:24px;flex:none}.loc:disabled{opacity:.75}.ou{text-align:center;margin-top:9px}#erLoc{margin-top:8px}
+.okc,.cx{display:flex;align-items:center;gap:10px;margin-top:14px;border-radius:14px;padding:4px 6px 4px 13px;font-size:14.5px;font-weight:700;line-height:1.35}.okc{background:#e3f3e4;border:2px solid #0b7a3b;color:#0b5a2c}.cx{background:#fff;margin-top:10px}.cx svg{color:var(--vinho)}.okc>span,.cx>span{flex:1;min-width:0;padding:7px 0;overflow-wrap:anywhere}.okc small,.cx small{display:block;font-size:12.5px;font-weight:500}.cx small{color:#6b4841}.lk{min-height:44px;padding:0 8px;font-size:13px;font-weight:700;text-decoration:underline;color:var(--vinho);flex:none}
+.duas{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:start}.sal{display:flex;gap:11px;align-items:center;margin-top:16px;min-height:44px;font-size:14px;font-weight:700}.sal input{width:26px;height:26px;flex:none;margin:0;accent-color:#0b7a3b}.sal small{display:block;font-weight:500;font-size:12.5px;color:#6b4841}.ola{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:19px;font-weight:700;color:var(--vinho)}.ola span{min-width:0;overflow-wrap:anywhere}
 fieldset{border:0;padding:0;margin-top:16px;min-width:0}legend{font-size:14px;font-weight:700;padding:0;margin-bottom:6px}.esc{display:flex;gap:8px}.esc label{flex:1;position:relative}.esc input{position:absolute;opacity:0;inset:0}.esc span{display:grid;place-items:center;min-height:46px;border:2px solid #d9c6c0;border-radius:12px;background:#fff;font-size:15px;font-weight:700}.esc :checked+span{background:var(--vinho);border-color:var(--vinho);color:#fff}.esc :focus-visible+span{outline:3px solid #ffb400}
 .item{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid #e0d0cb;align-items:center}.item>div:first-child{flex:1}.item b{font-weight:600;font-size:15px}.item p{font-size:13px;font-weight:600;color:#6b4841;line-height:1.4}.item .v{color:var(--vinho);font-weight:700;font-size:15px;margin-top:3px}
 .tot{display:flex;justify-content:space-between;font-size:16px;font-weight:700;color:var(--vinho);padding:14px 0 2px}.peq{font-size:13px;font-weight:600;color:#6b4841;line-height:1.4}
@@ -121,15 +124,20 @@ fieldset{border:0;padding:0;margin-top:16px;min-width:0}legend{font-size:14px;fo
   <div class="barra" id="barra"><button class="cta" id="cta"><span></span><b></b></button></div>
 </div>
 <dialog id="dSab" aria-labelledby="tSab"><div class="cab"><h2 id="tSab">Sabores</h2><button class="fx" aria-label="Fechar">×</button></div><div class="corpo"><input class="busca" id="busca" type="search" placeholder="Buscar sabor ou ingrediente" aria-label="Buscar sabor ou ingrediente"><div id="resSab"></div></div></dialog>
-<dialog id="dCar" aria-labelledby="tCar"><div class="cab"><h2 id="tCar">Seu pedido</h2><button class="fx" aria-label="Fechar">×</button></div><div class="corpo"><div id="itens"></div>
+<dialog id="dCar" aria-labelledby="tCar"><div class="cab"><h2 id="tCar">Seu pedido</h2><button class="fx" aria-label="Fechar">×</button></div><div class="corpo"><div class="ola" id="ola" hidden><span></span><button type="button" class="lk" id="apagar">Apagar meus dados</button></div><div id="itens"></div>
   <form id="ped" novalidate><p class="peq" id="avFechado" hidden></p>
-    <label class="campo">Seu nome<input name="nome" autocomplete="given-name" required></label>
+    <div class="cx" id="cxEnd" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.300 7-11.500A7 7 0 0 0 5 9.500C5 14.700 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span></span><button type="button" class="lk" aria-label="Trocar nome ou endereço">Trocar</button></div>
+    <div class="cx" id="cxPag" hidden><span></span><button type="button" class="lk" aria-label="Trocar forma de pagamento">Trocar</button></div>
+    <div id="bEnd"><label class="campo">Seu nome<input name="nome" autocomplete="given-name" required></label>
     <fieldset><legend>Como você quer receber?</legend><div class="esc"><label><input type="radio" name="modo" value="Entrega" checked><span>Entrega</span></label><label><input type="radio" name="modo" value="Retirada na loja"><span>Retirar na loja</span></label></div></fieldset>
-    <div id="end"><label class="campo">Região<select name="regiao" required><option value="">Escolha a sua região</option></select></label><label class="campo">Endereço com número<input name="endereco" autocomplete="street-address" required></label><label class="campo">Complemento ou referência (opcional)<input name="ref"></label></div>
-    <fieldset><legend>Como vai pagar?</legend><div class="esc"><label><input type="radio" name="pag" value="Pix" checked><span>Pix</span></label><label><input type="radio" name="pag" value="Cartão de crédito"><span>Crédito</span></label><label><input type="radio" name="pag" value="Cartão de débito"><span>Débito</span></label></div></fieldset>
+    <div id="end"><button type="button" class="loc" id="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.300 7-11.500A7 7 0 0 0 5 9.500C5 14.700 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span>Usar minha localização</span></button><p class="erro" id="erLoc" role="alert" hidden></p><p class="peq ou" id="ou">e complete o endereço</p>
+      <div class="okc" id="okLoc" role="status" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.300 7-11.500A7 7 0 0 0 5 9.500C5 14.700 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span>Localização adicionada<small></small></span><button type="button" class="lk" aria-label="Trocar localização">Trocar</button></div>
+      <label class="campo">Região<select name="regiao" autocomplete="off" required><option value="">Escolha a sua região</option></select></label><label class="campo">Rua ou condomínio<input name="rua" autocomplete="address-line1" maxlength="120" required></label><div class="duas"><label class="campo">Número<input name="numero" autocomplete="off" maxlength="12" required></label><label class="campo">Complemento<input name="comp" autocomplete="address-line2" maxlength="80" placeholder="Opcional"></label></div></div></div>
+    <fieldset id="bPag"><legend>Como vai pagar?</legend><div class="esc"><label><input type="radio" name="pag" value="Pix" checked><span>Pix</span></label><label><input type="radio" name="pag" value="Cartão de crédito"><span>Crédito</span></label><label><input type="radio" name="pag" value="Cartão de débito"><span>Débito</span></label></div></fieldset>
     <label class="campo">Observação (opcional)<textarea name="obs" rows="2"></textarea></label>
+    <label class="sal" id="cxSal"><input type="checkbox" name="lembrar" checked><span>Salvar meus dados neste aparelho<small>Na próxima, é só conferir e enviar</small></span></label>
     <p class="peq" style="margin:14px 0 12px">O pedido abre pronto no WhatsApp. É só tocar em enviar e esperar a confirmação da Don.</p>
-    <p class="peq erro" id="avTeste" style="margin-bottom:12px" hidden>Este é um teste: nenhuma pizza será entregue. Use dados inventados.</p>
+    <p class="peq erro" id="avTeste" style="margin-bottom:12px" hidden>Este é um teste: nenhuma pizza será entregue. Use nome e endereço inventados. Se usar a localização, o ponto vai junto na mensagem.</p>
     <button class="cta zap" type="submit"><svg width="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3Z"/></svg>Enviar pedido</button></form></div></dialog>
 <div class="aviso" id="aviso" role="status" hidden><span></span><button></button></div>
 <script>
@@ -291,18 +299,47 @@ $('#cta').onclick=()=>{if(st.aba==='combos')return addCombo();if(st.aba!=='pizza
   por(st.meio?{t:`Pizza ${T}, 2 sabores`,l:['½ '+linha(a,st.fora[0]),'½ '+linha(b,st.fora[1])],c:[a.cat.id,b.cat.id],v:precoPizza()}:{t:`Pizza ${T}`,l:[linha(a,st.fora[0])],c:[a.cat.id],v:precoPizza()});st.fora.forEach(f=>f.clear());aberta=false;$('#pizzas').classList.remove('ab');ingredientes();
   car.some(i=>i.beb||/Combo/.test(i.t))?avisar('Pizza no carrinho.','Ver carrinho',abrirCar):avisar('Pizza no carrinho. Vai uma bebida?','Ver bebidas',()=>trocar('bebidas'))};
 $('#abrirCar').onclick=()=>abrirCar();
-function abrirCar(){$('#aviso').hidden=true;itens();abrir($('#dCar'))}
+function abrirCar(){$('#aviso').hidden=true;itens();mostrarDados();abrir($('#dCar'))}
 function itens(){const v=!car.length;$('#ped').hidden=v;$('#itens').innerHTML=v?'<p class="peq" style="padding:10px 0 20px;font-size:15px">Seu carrinho está vazio. Monte uma pizza ou escolha um combo para começar.</p>':car.map((i,k)=>`<div class="item"><div><b>${i.t}</b>${i.l.map((x,j)=>{const c=CATS.find(y=>y.id===i.c?.[j]);return`<p>${c?`<i class="cor" style="--c:${c.cor}"></i>`:''}${x}</p>`}).join('')}<p class="v">${rs(i.v==null?null:i.v*i.q)}</p></div>${contador(i.q,k)}</div>`).join('')+`<div class="tot"><span>Subtotal</span><span>${rs(soma())}</span></div><p class="peq">${falta()?'Sem o preço das bebidas. ':''}A taxa de entrega é confirmada pelo WhatsApp.</p>`}
 $('#itens').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;car[b.dataset.k].q+=+b.dataset.d;car=car.filter(i=>i.q>0);salvar();itens();bebidas()};
 const F=$('#ped');CFG.regioes.forEach(r=>F.regiao.add(new Option(r)));
 F.addEventListener('change',e=>{if(e.target.name==='modo')$('#end').hidden=F.modo.value!=='Entrega'});
+// localização e dados salvos: ficam só neste aparelho (localStorage) e na mensagem do pedido
+let loc=null,locSalva=false,dados=null;
+const okLocal=l=>l&&Number.isFinite(l.lat)&&Number.isFinite(l.lng)?{lat:l.lat,lng:l.lng,m:+l.m||0}:null;
+try{const d=JSON.parse(localStorage.getItem('don-dados')||'null');if(d&&typeof d==='object')dados=d}catch(e){}
+function preencher(){const d=dados;if(!d)return;['nome','regiao','rua','numero','comp'].forEach(k=>F[k].value=typeof d[k]==='string'?d[k]:'');['modo','pag'].forEach(k=>{const r=[...F[k]].find(x=>x.value===d[k]);if(r)r.checked=true});loc=okLocal(d.loc);locSalva=!!loc;$('#end').hidden=F.modo.value!=='Entrega';mostrarLoc()}
+function mostrarLoc(){$('#loc').hidden=$('#ou').hidden=!!loc;$('#okLoc').hidden=!loc;if(loc)$('#okLoc small').textContent=loc.m>150?'Ponto aproximado: confira o endereço abaixo':'O entregador recebe o ponto no mapa'}
+const completo=()=>F.nome.value.trim()&&(F.modo.value!=='Entrega'||['regiao','rua','numero'].every(k=>F[k].value.trim()));
+function mostrarDados(){const r=!!(dados&&completo());$('#ola').hidden=!dados||!F.nome.value.trim();$('#ola span').textContent=`Oi de novo, ${F.nome.value.trim().split(/\s+/)[0]}!`;
+  $('#cxEnd').hidden=$('#cxPag').hidden=!r;$('#bEnd').hidden=$('#bPag').hidden=$('#cxSal').hidden=r;if(!r)return;
+  const cx=(s,a,b)=>{const m=document.createElement('small');m.textContent=b;$(s+' span').replaceChildren(a,m)},ent=F.modo.value==='Entrega';
+  ent?cx('#cxEnd',ender(),F.regiao.value+(loc?' · localização salva':'')):cx('#cxEnd','Retirar na loja','Como você quer receber');cx('#cxPag',F.pag.value,'Forma de pagamento')}
+const ender=()=>`${F.rua.value.trim()}, nº ${F.numero.value.trim()}`+(F.comp.value.trim()?`, ${F.comp.value.trim()}`:'');
+const abrirEnd=()=>{$('#cxEnd').hidden=true;$('#bEnd').hidden=$('#cxSal').hidden=false};
+$('#cxEnd button').onclick=()=>{abrirEnd();F.nome.focus({preventScroll:true})};
+$('#cxPag button').onclick=()=>{$('#cxPag').hidden=true;$('#bPag').hidden=false;F.pag[0].focus({preventScroll:true})};
+$('#apagar').onclick=()=>{dados=loc=null;locSalva=false;try{localStorage.removeItem('don-dados')}catch(e){}F.reset();$('#end').hidden=false;erLoc();mostrarLoc();mostrarDados()};
+const erLoc=t=>{$('#erLoc').hidden=!t;$('#erLoc').textContent=t||''};
+let pedLoc=0;
+$('#okLoc button').onclick=()=>{loc=null;locSalva=false;mostrarLoc();$('#loc').focus({preventScroll:true})};
+$('#loc').onclick=()=>{const b=$('#loc'),n=++pedLoc,fim=()=>{b.disabled=false;$('span',b).textContent='Usar minha localização'};erLoc();
+  if(!navigator.geolocation)return erLoc('Este navegador não envia localização. Preencha o endereço abaixo.');
+  b.disabled=true;$('span',b).textContent='Buscando localização...';
+  navigator.geolocation.getCurrentPosition(p=>{fim();if(n!==pedLoc)return;loc={lat:+p.coords.latitude.toFixed(6),lng:+p.coords.longitude.toFixed(6),m:Math.round(p.coords.accuracy)};locSalva=false;mostrarLoc()},
+    e=>{fim();erLoc(e.code===1?'A localização está bloqueada. Libere nas permissões do navegador ou preencha o endereço abaixo.':'Não foi possível achar a sua localização. Tente de novo ou preencha o endereço abaixo.')},{enableHighAccuracy:true,timeout:15000,maximumAge:0})};
+// mudou o endereço salvo: o ponto antigo não vale mais
+F.addEventListener('input',e=>{if(locSalva&&['regiao','rua','numero'].includes(e.target.name)){loc=null;locSalva=false;mostrarLoc();erLoc('Você mudou o endereço, então tiramos o ponto antigo do mapa. Se quiser, envie a nova localização.')}});
 F.addEventListener('input',e=>{const p=e.target.closest('.campo');p&&$('.erro',p)?.remove()});
-F.onsubmit=e=>{e.preventDefault();$$('.erro',F).forEach(x=>x.remove());const ent=F.modo.value==='Entrega';const ruins=[[F.nome,'Escreva o seu nome.'],...(ent?[[F.regiao,'Escolha a região da entrega.'],[F.endereco,'Escreva o endereço com número.']]:[])].filter(([c])=>!c.value.trim());
-  if(ruins.length){ruins.forEach(([c,t])=>c.insertAdjacentHTML('afterend',`<span class="erro" role="alert">${t}</span>`));ruins[0][0].focus();return}
+F.onsubmit=e=>{e.preventDefault();$$('span.erro',F).forEach(x=>x.remove());const ent=F.modo.value==='Entrega';const ruins=[[F.nome,'Escreva o seu nome.'],...(ent?[[F.regiao,'Escolha a região da entrega.'],[F.rua,'Escreva a rua ou o condomínio.'],[F.numero,'Escreva o número ou s/n.']]:[])].filter(([c])=>!c.value.trim());
+  if(ruins.length){abrirEnd();ruins.forEach(([c,t])=>c.insertAdjacentHTML('afterend',`<span class="erro" role="alert">${t}</span>`));ruins[0][0].focus();return}
   const L=[...(CFG.teste?['*TESTE DO CARDÁPIO: não é um pedido real*']:[]),'*PEDIDO PELO CARDÁPIO · DON PIZZAS*',''];car.forEach(i=>{L.push(`*${i.q}x ${i.t}* · ${rs(i.v==null?null:i.v*i.q)}`);i.l.forEach(x=>L.push('   '+x))});
-  L.push('',`*Subtotal: ${rs(soma())}*`+(falta()?' + bebidas':'')+(ent?' + taxa de entrega':''),'',`*Nome:* ${F.nome.value.trim()}`,`*${F.modo.value}*`+(ent?`: ${F.endereco.value.trim()}, ${F.regiao.value}`:''));
-  if(ent&&F.ref.value.trim())L.push('*Referência:* '+F.ref.value.trim());L.push('*Pagamento:* '+F.pag.value);if(F.obs.value.trim())L.push('*Observação:* '+F.obs.value.trim());
+  L.push('',`*Subtotal: ${rs(soma())}*`+(falta()?' + bebidas':'')+(ent?' + taxa de entrega':''),'',`*Nome:* ${F.nome.value.trim()}`,`*${F.modo.value}*`+(ent?`: ${ender()}, ${F.regiao.value}`:''));
+  if(ent&&loc)L.push(`*Localização${loc.m>150?' aproximada':''}:* https://maps.google.com/?q=${loc.lat},${loc.lng}`);L.push('*Pagamento:* '+F.pag.value);if(F.obs.value.trim())L.push('*Observação:* '+F.obs.value.trim());
+  dados=F.lembrar.checked?{...Object.fromEntries(['nome','modo','regiao','rua','numero','comp','pag'].map(k=>[k,F[k].value.trim()])),loc}:null;locSalva=!!(dados&&loc);try{dados?localStorage.setItem('don-dados',JSON.stringify(dados)):localStorage.removeItem('don-dados')}catch(e){}
   window.open(`https://wa.me/${CFG.whats}?text=${encodeURIComponent(L.join('\n'))}`,'_blank');fechar();avisar('Enviou o pedido no WhatsApp?','Limpar carrinho',()=>{car=[];salvar();bebidas()})};
+
+preencher();
 
 // --- abas, horário e início ---
 function trocar(a){st.aba=a;$('#aviso').hidden=true;['bebidas','pizzas','combos'].forEach(x=>{$('#'+x).hidden=x!==a;$(`[data-aba=${x}]`).setAttribute('aria-selected',x===a)});if(a==='pizzas')rolos.forEach(r=>r.ajustar());else rolos.forEach(r=>r.firmar());if(a==='combos'){rolosC.forEach(r=>r.ajustar());escalaC()}else rolosC.forEach(r=>r.firmar());if(a==='bebidas')bebidas();barra()}
