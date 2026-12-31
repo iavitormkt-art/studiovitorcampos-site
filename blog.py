@@ -237,6 +237,7 @@ def pagina(titulo, descricao, url, corpo, extra_head="", imagem=None):
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/blog.css">
 {extra_head}{MENU_CSS}
+<script src="/assets/medicao.js" defer></script>
 </head>
 <body>
 {TOPO}
